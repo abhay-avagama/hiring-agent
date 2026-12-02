@@ -46,4 +46,7 @@ test("two-letter tenants match through aliases, and terms-excluded employers are
   const coverage = marketCoverage(state, { jj: { name: "Johnson & Johnson", token: "jj.wd5.myworkdayjobs.com/jj/JJ" }, wf: { name: "Wf", token: "wf.wd1.myworkdayjobs.com/wf/WellsFargoJobs" } }, 50, [{ name: "Marriott International" }]);
   expect(coverage).toEqual(expect.objectContaining({ coveredEmployers: 2, coveredPostings: 152, excludedEmployers: 1, excludedPostings: 222 }));
   expect(coverage.uncovered.map((entry) => entry.name)).toEqual(["IBM"]);
+  const citi = { country: "in", updatedAt: "", runs: 1, hitsUsed: 1, seen: {}, employers: { citi: employer("Citigroup", 102) } };
+  const barred = marketCoverage(citi, { citi: { name: "Citi", token: "citi.wd5.myworkdayjobs.com/citi/2" } }, 50, [{ name: "Citi", token: "citi.wd5.myworkdayjobs.com/citi/2" }]);
+  expect(barred).toEqual(expect.objectContaining({ coveredEmployers: 0, excludedEmployers: 1 }));
 });

@@ -88,11 +88,13 @@ const ALIASES: Record<string, string[]> = { pricewaterhousecoopers: ["pwc"], deu
   adci: ["amazon"], asspl: ["amazon"], adsipl: ["amazon"] };
 
 /** Which of the market's employers the catalog covers, matched on slugs, names, provider tenants, and company domains. */
-export function marketCoverage(state: MarketState, catalog: Record<string, { name: string; token: string; companyDomain?: string }>, limit = 50, excluded: Array<{ name: string }> = excludedData.entries): MarketCoverage {
+export function marketCoverage(state: MarketState, catalog: Record<string, { name: string; token: string; companyDomain?: string }>, limit = 50, excluded: Array<{ name: string; token?: string }> = excludedData.entries): MarketCoverage {
   const known = new Set<string>();
   const squash = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
   // Two letters is enough here: these are slugs and provider tenants (jj, wf, db) that the aliases point at.
-  for (const [slug, entry] of Object.entries(catalog)) for (const key of [slug, entry.name, entry.token.split("/")[0]!.split(".")[0]!, (entry.companyDomain ?? "").split(".")[0]!]) { const value = squash(key); if (value.length >= 2) known.add(value); }
+  // A working catalog can still hold a board excluded since (Citi, 3 Dec); it is not coverage.
+  const barredTokens = new Set(excluded.map((entry) => entry.token?.toLowerCase()).filter(Boolean));
+  for (const [slug, entry] of Object.entries(catalog)) if (!barredTokens.has(entry.token.toLowerCase())) for (const key of [slug, entry.name, entry.token.split("/")[0]!.split(".")[0]!, (entry.companyDomain ?? "").split(".")[0]!]) { const value = squash(key); if (value.length >= 2) known.add(value); }
   // Employers we decided not to crawl (data/excluded.json) are not a gap to close; count them apart.
   const barred = new Set(excluded.map((entry) => keysFor(entry.name)[0]).filter(Boolean));
   const sum = (list: MarketEmployer[]) => list.reduce((total, employer) => total + employer.postings, 0);
