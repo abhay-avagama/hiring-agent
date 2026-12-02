@@ -209,7 +209,7 @@ export async function run(args: string[]): Promise<number> {
       const run = await sampleAdzunaMarket(appId, appKey, statePath, { country: value("--country"), maxHits: value("--max-hits") ? Number(value("--max-hits")) : undefined });
       const catalog = JSON.parse(await readFile(value("--catalog") ?? "data/companies.json", "utf8"));
       const coverage = marketCoverage(run.state, catalog, 40);
-      console.log(JSON.stringify({ run: { hits: run.hits, postingsInLastDay: run.dayTotal, newPostings: run.newPostings, newEmployers: run.newEmployers, runs: run.state.runs, hitsUsed: run.state.hitsUsed }, market: { employers: coverage.employers, postings: coverage.postings, coveredEmployers: coverage.coveredEmployers, coveredPostings: coverage.coveredPostings, coveredShare: coverage.postings ? Math.round((100 * coverage.coveredPostings) / coverage.postings) : 0 }, uncovered: coverage.uncovered }, null, 2));
+      console.log(JSON.stringify({ run: { hits: run.hits, postingsInLastDay: run.dayTotal, newPostings: run.newPostings, newEmployers: run.newEmployers, runs: run.state.runs, hitsUsed: run.state.hitsUsed }, market: { employers: coverage.employers, postings: coverage.postings, coveredEmployers: coverage.coveredEmployers, coveredPostings: coverage.coveredPostings, excludedEmployers: coverage.excludedEmployers, excludedPostings: coverage.excludedPostings, coveredShare: coverage.postings ? Math.round((100 * coverage.coveredPostings) / coverage.postings) : 0 }, uncovered: coverage.uncovered }, null, 2));
       return 0;
     }
     if (rest[0] === "resolve-employers") {

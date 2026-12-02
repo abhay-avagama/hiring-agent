@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import excludedData from "../data/excluded.json" with { type: "json" };
 import { atomicJson } from "./atomic-file.ts";
 
 /**
@@ -9,7 +10,7 @@ import { atomicJson } from "./atomic-file.ts";
  */
 export interface MarketEmployer { name: string; postings: number; firstSeen: string; lastSeen: string; cities: Record<string, number>; categories: Record<string, number> }
 export interface MarketState { country: string; updatedAt: string; runs: number; hitsUsed: number; seen: Record<string, { employer: string; created: string }>; employers: Record<string, MarketEmployer> }
-export interface MarketCoverage { employers: number; postings: number; coveredEmployers: number; coveredPostings: number; uncovered: Array<{ name: string; postings: number; cities: string[] }> }
+export interface MarketCoverage { employers: number; postings: number; coveredEmployers: number; coveredPostings: number; excludedEmployers: number; excludedPostings: number; uncovered: Array<{ name: string; postings: number; cities: string[] }> }
 type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
 
 export async function sampleAdzunaMarket(appId: string, appKey: string, statePath: string, options: { country?: string; maxHits?: number; fetcher?: Fetch; sleep?: (ms: number) => Promise<void>; now?: () => Date; delayMs?: number } = {}): Promise<{ state: MarketState; hits: number; dayTotal: number; newPostings: number; newEmployers: number }> {
@@ -72,7 +73,7 @@ export async function sampleAdzunaMarket(appId: string, appKey: string, statePat
   return { state, hits, dayTotal, newPostings, newEmployers };
 }
 
-const STOP = new Set(["the", "inc", "llc", "ltd", "limited", "pvt", "private", "corp", "corporation", "company", "co", "group", "india", "technologies", "technology", "solutions", "services", "global", "international", "plc", "llp", "and", "of", "com"]);
+const STOP = new Set(["the", "inc", "llc", "ltd", "limited", "pvt", "private", "corp", "corporation", "company", "co", "group", "india", "technologies", "technology", "solutions", "services", "global", "international", "plc", "llp", "and", "of", "com", "bank"]);
 function keysFor(name: string): string[] {
   const words = name.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(Boolean);
   const core = words.filter((word) => !STOP.has(word));
@@ -82,22 +83,29 @@ function keysFor(name: string): string[] {
   return [...new Set([full, words.join(""), ...(ALIASES[full] ?? (base[0] ? ALIASES[base[0]] : undefined) ?? []), ...(base[0] && base[0].length >= 4 ? [base[0]] : [])].filter((key) => key.length >= 2))];
 }
 /** Employers our catalog knows under a provider tenant that looks nothing like the name Adzuna shows. */
-const ALIASES: Record<string, string[]> = { pricewaterhousecoopers: ["pwc"], deutschebank: ["db"], standardchartered: ["standard"], spglobal: ["spgi"], jonesianglasalle: ["jll"], merck: ["msd"], johnsonandjohnson: ["jj"], wellsfargo: ["wf"], northropgrumman: ["ngc"], marshmclennan: ["mmc"],
+const ALIASES: Record<string, string[]> = { pricewaterhousecoopers: ["pwc"], deutschebank: ["db"], standardchartered: ["standard"], spglobal: ["spgi"], sp: ["spgi"], citigroup: ["citi"], jonesianglasalle: ["jll"], merck: ["msd"], johnsonandjohnson: ["jj"], wellsfargo: ["wf"], northropgrumman: ["ngc"], marshmclennan: ["mmc"],
   // Amazon India posts under its legal entities (ADCI - Karnataka, ASSPL - Maharashtra, ADSIPL - Telangana, ADCI HYD 13 SEZ).
   adci: ["amazon"], asspl: ["amazon"], adsipl: ["amazon"] };
 
 /** Which of the market's employers the catalog covers, matched on slugs, names, provider tenants, and company domains. */
-export function marketCoverage(state: MarketState, catalog: Record<string, { name: string; token: string; companyDomain?: string }>, limit = 50): MarketCoverage {
+export function marketCoverage(state: MarketState, catalog: Record<string, { name: string; token: string; companyDomain?: string }>, limit = 50, excluded: Array<{ name: string }> = excludedData.entries): MarketCoverage {
   const known = new Set<string>();
   const squash = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
-  for (const [slug, entry] of Object.entries(catalog)) for (const key of [slug, entry.name, entry.token.split("/")[0]!.split(".")[0]!, (entry.companyDomain ?? "").split(".")[0]!]) { const value = squash(key); if (value.length >= 3) known.add(value); }
+  // Two letters is enough here: these are slugs and provider tenants (jj, wf, db) that the aliases point at.
+  for (const [slug, entry] of Object.entries(catalog)) for (const key of [slug, entry.name, entry.token.split("/")[0]!.split(".")[0]!, (entry.companyDomain ?? "").split(".")[0]!]) { const value = squash(key); if (value.length >= 2) known.add(value); }
+  // Employers we decided not to crawl (data/excluded.json) are not a gap to close; count them apart.
+  const barred = new Set(excluded.map((entry) => keysFor(entry.name)[0]).filter(Boolean));
+  const sum = (list: MarketEmployer[]) => list.reduce((total, employer) => total + employer.postings, 0);
   const employers = Object.values(state.employers);
   const covered = employers.filter((employer) => keysFor(employer.name).some((key) => known.has(key)));
   const coveredSet = new Set(covered);
+  const skipped = employers.filter((employer) => !coveredSet.has(employer) && keysFor(employer.name).some((key) => barred.has(key)));
+  const done = new Set([...covered, ...skipped]);
   return {
-    employers: employers.length, postings: employers.reduce((sum, employer) => sum + employer.postings, 0),
-    coveredEmployers: covered.length, coveredPostings: covered.reduce((sum, employer) => sum + employer.postings, 0),
-    uncovered: employers.filter((employer) => !coveredSet.has(employer)).sort((left, right) => right.postings - left.postings).slice(0, limit)
+    employers: employers.length, postings: sum(employers),
+    coveredEmployers: covered.length, coveredPostings: sum(covered),
+    excludedEmployers: skipped.length, excludedPostings: sum(skipped),
+    uncovered: employers.filter((employer) => !done.has(employer)).sort((left, right) => right.postings - left.postings).slice(0, limit)
       .map((employer) => ({ name: employer.name, postings: employer.postings, cities: Object.entries(employer.cities).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([city]) => city) })),
   };
 }

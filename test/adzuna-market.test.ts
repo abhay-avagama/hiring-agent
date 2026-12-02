@@ -37,3 +37,13 @@ test("short names and known aliases count as covered", () => {
   expect(coverage.coveredEmployers).toBe(3);
   expect(coverage.uncovered.map((employer) => employer.name)).toEqual(["Acme"]);
 });
+
+test("two-letter tenants match through aliases, and terms-excluded employers are counted apart from the gap", () => {
+  const employer = (name: string, postings: number) => ({ name, postings, firstSeen: "", lastSeen: "", cities: {}, categories: {} });
+  const state = { country: "in", updatedAt: "", runs: 1, hitsUsed: 1, seen: {}, employers: {
+    jj: employer("Johnson & Johnson", 80), wf: employer("Wells Fargo", 72), mar: employer("Marriott Hotels Resorts", 222), ibm: employer("IBM", 303),
+  } };
+  const coverage = marketCoverage(state, { jj: { name: "Johnson & Johnson", token: "jj.wd5.myworkdayjobs.com/jj/JJ" }, wf: { name: "Wf", token: "wf.wd1.myworkdayjobs.com/wf/WellsFargoJobs" } }, 50, [{ name: "Marriott International" }]);
+  expect(coverage).toEqual(expect.objectContaining({ coveredEmployers: 2, coveredPostings: 152, excludedEmployers: 1, excludedPostings: 222 }));
+  expect(coverage.uncovered.map((entry) => entry.name)).toEqual(["IBM"]);
+});
