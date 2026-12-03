@@ -138208,5 +138208,24 @@
       "checkedAt": "2026-09-27T18:20:27.258Z",
       "canonicalSourceUrl": "https://jobs.lever.co/zeta"
     }
+  },
+  "miratech": {
+    "name": "Miratech",
+    "ats": "smartrecruiters",
+    "token": "Miratech1",
+    "sourceUrl": "https://jobs.smartrecruiters.com/Miratech1",
+    "discoveredFrom": {
+      "channel": "career_page",
+      "reference": "https://miratechgroup.com/"
+    },
+    "verification": {
+      "observedCompanyName": "Miratech",
+      "identityEvidence": "provider_board",
+      "contentType": "application/json; charset=utf-8",
+      "payloadVersion": "smartrecruiters-postings:v1",
+      "jobCount": 442,
+      "checkedAt": "2026-12-03T00:00:00.000Z",
+      "canonicalSourceUrl": "https://jobs.smartrecruiters.com/Miratech1"
+    }
   }
 }
