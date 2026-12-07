@@ -196,6 +196,7 @@
     {"ats": "workday", "token": "rehlko.wd12.myworkdayjobs.com/rehlko/Reh", "name": "Rehlko", "reason": "terms", "detail": "Terms unreadable (returns 403).", "excludedAt": "2026-12-03"},
     {"ats": "workday", "token": "sifive.wd1.myworkdayjobs.com/sifive/sifivecareers", "name": "SiFive", "reason": "terms", "detail": "Terms bar bots, crawlers and scrapers.", "excludedAt": "2026-12-03"},
     {"ats": "workday", "token": "strada.wd12.myworkdayjobs.com/strada/Careers", "name": "Strada", "reason": "terms", "detail": "Terms bar robots and spiders for any purpose.", "excludedAt": "2026-12-03"},
-    {"ats": "workday", "token": "vishay.wd3.myworkdayjobs.com/vishay/VishayCareers", "name": "Vishay", "reason": "terms", "detail": "Terms unreadable.", "excludedAt": "2026-12-03"}
+    {"ats": "workday", "token": "vishay.wd3.myworkdayjobs.com/vishay/VishayCareers", "name": "Vishay", "reason": "terms", "detail": "Terms unreadable.", "excludedAt": "2026-12-03"},
+    {"ats": "successfactors", "token": "careers.mccormick.com", "name": "McCormick", "reason": "terms", "detail": "Terms of use bar automated means, robots, spiders and scrapers without prior permission.", "excludedAt": "2026-12-07"}
   ]
 }

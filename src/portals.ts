@@ -149,4 +149,39 @@ const amazon: ProviderSpec = {
 };
 const AMAZON_FIELDS = ["id", "id_icims", "title", "city", "state", "country_code", "posted_date", "job_path", "description_short", "basic_qualifications", "preferred_qualifications"];
 
-export const PORTALS: ProviderSpec[] = [accenture, infosys, capgemini, amazon];
+/**
+ * SAP SuccessFactors career sites (Wipro, EY, TE). Their robots.txt bars /services/, where the RSS feed and the search
+ * API live, so the listing comes from /sitemap.xml: every open role in one request. Token is the site host.
+ * ponytail: the sitemap has no posting date (every lastmod is the rebuild day), and title and city come from the URL
+ * slug, so punctuation is lost ("Executive Finance Procurement L1"). The job page has the exact text if it matters.
+ */
+const SF_CITY_PREFIX = new Set(["new", "san", "santa", "los", "las", "st", "saint", "fort", "salt", "el", "la", "le", "des", "grand", "palo", "baton", "little", "north", "south", "east", "west", "port", "mount", "kuala", "sao", "são", "rio", "buenos", "hong", "abu", "tel", "ho", "navi", "greater"]);
+const SF_COUNTRIES: Record<string, string> = { IND: "India", USA: "United States" };
+export function successFactorsRow(loc: string): Rec | null {
+  const match = /\/job\/([^/]+)\/(\d+)\/?$/.exec(loc);
+  if (!match) return null;
+  let slug = match[1]!; try { slug = decodeURIComponent(slug); } catch { /* keep the raw slug */ }
+  const words = slug.split("-").filter(Boolean);
+  // The slug is "City-Title-State-Postcode": postcode parts are digits; then one state or country code.
+  let end = words.length;
+  while (end > 2 && /^\d+$/.test(words[end - 1]!)) end -= 1;
+  const code = end > 2 && /^[A-Z]{2,3}$/.test(words[end - 1]!) ? words[--end]! : "";
+  // City is one word, or two when the first is a common prefix (New York, Navi Mumbai).
+  const cityWords = end > 3 && SF_CITY_PREFIX.has(words[0]!.toLowerCase()) ? 2 : 1;
+  const city = words.slice(0, cityWords).join(" ").replace(/,$/, "").replace(/^_$/, "");
+  const title = words.slice(cityWords, end).join(" ").replace(/_/g, ".");
+  return { id: match[2]!, title, location: [city, SF_COUNTRIES[code] ?? code].filter(Boolean).join(", "), url: loc };
+}
+const successfactors: ProviderSpec = {
+  ats: "successfactors", label: "SAP SuccessFactors", hosts: [], crawlPatterns: [],
+  resolve: () => null, // employer-owned hosts: entries are added by hand, after a terms check
+  canonicalUrl: (token) => `https://${token}/search/`,
+  endpoint: (token) => `https://${token}/sitemap.xml`,
+  bodyFormat: "text",
+  jobsFromBody: (body) => (typeof body === "string" && /<urlset/i.test(body) ? [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => successFactorsRow(loc!.replace(/&amp;/g, "&"))).filter((row): row is Rec => row !== null) : null),
+  providerName: () => "",
+  payloadVersion: () => "successfactors-sitemap:v1",
+  normalize: (company, row) => job(company, str(row.id), { title: str(row.title), location: str(row.location), url: str(row.url), description: "" }),
+};
+
+export const PORTALS: ProviderSpec[] = [accenture, infosys, capgemini, amazon, successfactors];

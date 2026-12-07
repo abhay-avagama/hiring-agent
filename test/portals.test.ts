@@ -44,3 +44,17 @@ test("Amazon pages by country until its total and keeps exact posting dates", as
   expect(jobs[100]!.location).toBe("Hyderabad, TG, India"); // Telangana, not Togo
   expect(jobs[0]!.description).toContain("Basic qualifications");
 });
+
+test("SuccessFactors sites are read from the sitemap, with title and city from the job slug", async () => {
+  const sitemap = `<?xml version="1.0"?><urlset><url><loc>https://careers.acme.com/job/Bengaluru-TECHNICAL-LEAD-L1-IND-560035/1375558255/</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://careers.acme.com/acme/job/New-York-Java-Full-Stack-Developer-USA-10110/1353785055/</loc></url>
+<url><loc>https://careers.acme.com/acme/job/Pune-Application-Engineer-_NET-&amp;-Integrations-MH-411005/77/</loc></url>
+<url><loc>https://careers.acme.com/search/</loc></url></urlset>`;
+  const jobs = await fetchSourceJobs(company("successfactors", "careers.acme.com"), (async () => new Response(sitemap)) as unknown as typeof fetch);
+  expect(jobs.map((job) => [job.title, job.location, job.eligibleCountries])).toEqual([
+    ["TECHNICAL LEAD L1", "Bengaluru, India", ["IN"]],
+    ["Java Full Stack Developer", "New York, United States", ["US"]],
+    ["Application Engineer .NET & Integrations", "Pune, MH", ["IN"]],
+  ]);
+  expect(jobs[0]).toEqual(expect.objectContaining({ id: "successfactors:acme:1375558255", url: "https://careers.acme.com/job/Bengaluru-TECHNICAL-LEAD-L1-IND-560035/1375558255/" }));
+});

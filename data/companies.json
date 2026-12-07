@@ -138227,5 +138227,74 @@
       "checkedAt": "2026-12-03T00:00:00.000Z",
       "canonicalSourceUrl": "https://jobs.smartrecruiters.com/Miratech1"
     }
+  },
+  "wipro": {
+    "name": "Wipro",
+    "ats": "successfactors",
+    "token": "careers.wipro.com",
+    "companyDomain": "wipro.com",
+    "sourceUrl": "https://careers.wipro.com/search/",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "career_page",
+      "reference": "https://www.wipro.com/careers/"
+    },
+    "verification": {
+      "checkedAt": "2026-12-07T14:16:19.988003+00:00",
+      "canonicalSourceUrl": "https://careers.wipro.com/search/",
+      "observedCompanyName": "Wipro",
+      "identityEvidence": "company_site",
+      "contentType": "application/xml",
+      "payloadVersion": "successfactors-sitemap:v1",
+      "jobCount": 6174
+    }
+  },
+  "ey": {
+    "name": "EY",
+    "ats": "successfactors",
+    "token": "careers.ey.com",
+    "companyDomain": "ey.com",
+    "sourceUrl": "https://careers.ey.com/search/",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "career_page",
+      "reference": "https://www.ey.com/en_gl/careers"
+    },
+    "verification": {
+      "checkedAt": "2026-12-07T14:16:19.988003+00:00",
+      "canonicalSourceUrl": "https://careers.ey.com/search/",
+      "observedCompanyName": "EY",
+      "identityEvidence": "company_site",
+      "contentType": "application/xml",
+      "payloadVersion": "successfactors-sitemap:v1",
+      "jobCount": 9405
+    }
+  },
+  "te-connectivity": {
+    "name": "TE Connectivity",
+    "ats": "successfactors",
+    "token": "careers.te.com",
+    "companyDomain": "te.com",
+    "sourceUrl": "https://careers.te.com/search/",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "career_page",
+      "reference": "https://www.te.com/en/about-te/careers.html"
+    },
+    "verification": {
+      "checkedAt": "2026-12-07T14:16:19.988003+00:00",
+      "canonicalSourceUrl": "https://careers.te.com/search/",
+      "observedCompanyName": "TE Connectivity",
+      "identityEvidence": "company_site",
+      "contentType": "application/xml",
+      "payloadVersion": "successfactors-sitemap:v1",
+      "jobCount": 2494
+    }
   }
 }
