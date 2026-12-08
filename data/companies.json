@@ -138342,5 +138342,51 @@
       "payloadVersion": "eightfold-pcsx:v1",
       "jobCount": 518
     }
+  },
+  "hexaware": {
+    "name": "Hexaware",
+    "ats": "oraclecloud",
+    "token": "fa-etqo-saasfaprod1.fa.ocs.oraclecloud.com/CX_1",
+    "companyDomain": "hexaware.com",
+    "sourceUrl": "https://fa-etqo-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "career_page",
+      "reference": "https://jobs.hexaware.com/"
+    },
+    "verification": {
+      "checkedAt": "2026-12-08T09:03:56.500050+00:00",
+      "canonicalSourceUrl": "https://fa-etqo-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+      "observedCompanyName": "Hexaware",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 289
+    }
+  },
+  "hexaware-operations": {
+    "name": "Hexaware",
+    "ats": "oraclecloud",
+    "token": "fa-etqo-saasfaprod1.fa.ocs.oraclecloud.com/CX_2",
+    "companyDomain": "hexaware.com",
+    "sourceUrl": "https://fa-etqo-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/requisitions",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "career_page",
+      "reference": "https://jobs.hexaware.com/"
+    },
+    "verification": {
+      "checkedAt": "2026-12-08T09:03:56.500050+00:00",
+      "canonicalSourceUrl": "https://fa-etqo-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/requisitions",
+      "observedCompanyName": "Hexaware",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 14
+    }
   }
 }
