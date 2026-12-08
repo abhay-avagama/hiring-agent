@@ -58,3 +58,23 @@ test("SuccessFactors sites are read from the sitemap, with title and city from t
   ]);
   expect(jobs[0]).toEqual(expect.objectContaining({ id: "successfactors:acme:1375558255", url: "https://careers.acme.com/job/Bengaluru-TECHNICAL-LEAD-L1-IND-560035/1375558255/" }));
 });
+
+test("Eightfold reads India then the US page by page, keeps each role once, and names the country from its code", async () => {
+  process.env.EIGHTFOLD_PACE_MS = "0";
+  const urls: string[] = [];
+  const role = (id: number, place: string, codes: string[]) => ({ id, name: `Engineer ${id}`, locations: [place], standardizedLocations: codes, postedTs: 1_795_415_023, positionUrl: `/careers/job/${id}`, workLocationOption: "onsite" });
+  const fetcher = (async (url: string) => {
+    urls.push(url);
+    const query = new URL(url).searchParams;
+    const india = query.get("location") === "India";
+    const start = Number(query.get("start"));
+    const positions = india ? (start === 0 ? Array.from({ length: 10 }, (_, i) => role(i, "Bengaluru, Karnataka", ["IN"])) : [role(10, "Hyderabad, Telangana, India", ["IN"])]) : [role(3, "Bengaluru, Karnataka", ["IN"]), role(20, "Redmond, WA, United States", ["US"])];
+    return Response.json({ status: 200, data: { count: india ? 11 : 2, positions } });
+  }) as unknown as typeof fetch;
+  const jobs = await fetchSourceJobs(company("eightfold", "jobs.acme.com|acme.com"), fetcher);
+  expect(urls).toHaveLength(3);
+  expect(urls[0]).toBe("https://jobs.acme.com/api/pcsx/search?domain=acme.com&query=&location=India&start=0&num=10");
+  expect(jobs).toHaveLength(12);
+  expect(jobs[0]).toEqual(expect.objectContaining({ id: "eightfold:acme:0", location: "Bengaluru, Karnataka, India", eligibleCountries: ["IN"], url: "https://jobs.acme.com/careers/job/0", updatedAt: "2026-11-23T06:23:43.000Z" }));
+  expect(jobs.find((job) => job.id === "eightfold:acme:20")?.eligibleCountries).toEqual(["US"]);
+});

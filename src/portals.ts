@@ -184,4 +184,49 @@ const successfactors: ProviderSpec = {
   normalize: (company, row) => job(company, str(row.id), { title: str(row.title), location: str(row.location), url: str(row.url), description: "" }),
 };
 
-export const PORTALS: ProviderSpec[] = [accenture, infosys, capgemini, amazon, successfactors];
+/**
+ * Eightfold career sites (Microsoft, Qualcomm, Worley, Ascendion). robots.txt on these hosts allows /api/pcsx, the
+ * search the site itself calls. Token is "host|domain". It pages ten at a time, so only India and the US are read.
+ */
+const EIGHTFOLD_COUNTRIES = ["India", "United States"];
+const eightfoldPaceMs = () => Number(process.env.EIGHTFOLD_PACE_MS ?? 1_500); // tests set 0
+const COUNTRY_CODES: Record<string, string> = { IN: "India", US: "United States" };
+const eightfoldSearch = (token: string, location: string, start: number) => { const [host, domain] = token.split("|"); return `https://${host}/api/pcsx/search?domain=${encodeURIComponent(domain ?? "")}&query=&location=${encodeURIComponent(location)}&start=${start}&num=10`; };
+const eightfold: ProviderSpec = {
+  ats: "eightfold", label: "Eightfold", hosts: ["eightfold.ai"], crawlPatterns: [],
+  resolve: () => null, // employer-owned hosts: entries are added by hand, after a terms check
+  canonicalUrl: (token) => `https://${token.split("|")[0]}/careers?domain=${token.split("|")[1] ?? ""}`,
+  endpoint: (token) => eightfoldSearch(token, "India", 0),
+  jobsFromBody: (body) => (isRecord(body) && isRecord(body.data) ? asRecords(body.data.positions) : null),
+  providerName: () => "",
+  payloadVersion: () => "eightfold-pcsx:v1",
+  async fetchAll(token, get) {
+    const seen = new Map<string, Rec>();
+    let first = true;
+    for (const location of EIGHTFOLD_COUNTRIES) for (let start = 0; start < 3_000; start += 10) {
+      // Eightfold answers 429 to a quick run of pages from one address; a steady pace keeps every page.
+      if (!first) await new Promise((resolve) => setTimeout(resolve, eightfoldPaceMs()));
+      first = false;
+      const body = await get(eightfoldSearch(token, location, start));
+      const page = eightfold.jobsFromBody(body) ?? [];
+      for (const row of page) seen.set(str(row.id), row);
+      const total = isRecord(body) && isRecord(body.data) ? Number(body.data.count) : 0;
+      if (page.length < 10 || start + 10 >= total) break;
+    }
+    return [...seen.values()];
+  },
+  normalize(company, row) {
+    const places = Array.isArray(row.locations) ? row.locations.map(String) : [];
+    const countries = (Array.isArray(row.standardizedLocations) ? row.standardizedLocations.map(String) : []).map((code) => COUNTRY_CODES[code] ?? "").filter(Boolean);
+    const text = places.join("; ");
+    // Eightfold gives the country as a code apart from the label; append it when the label does not name it.
+    const location = [text, ...countries.filter((name) => !text.includes(name))].filter(Boolean).join(", ");
+    const posted = Number(row.postedTs);
+    return job(company, str(row.id), {
+      title: str(row.name), location, url: `https://${company.token.split("|")[0]}${str(row.positionUrl)}`,
+      ...(posted > 0 ? { updatedAt: iso(posted * 1000) } : {}), description: "", remote: /remote/i.test(str(row.workLocationOption)),
+    });
+  },
+};
+
+export const PORTALS: ProviderSpec[] = [accenture, infosys, capgemini, amazon, successfactors, eightfold];

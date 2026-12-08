@@ -138296,5 +138296,51 @@
       "payloadVersion": "successfactors-sitemap:v1",
       "jobCount": 2494
     }
+  },
+  "ascendion": {
+    "name": "Ascendion",
+    "ats": "eightfold",
+    "token": "jobs.ascendion.com|ascendion.com",
+    "companyDomain": "ascendion.com",
+    "sourceUrl": "https://jobs.ascendion.com/careers?domain=ascendion.com",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "career_page",
+      "reference": "https://ascendion.com/careers/"
+    },
+    "verification": {
+      "checkedAt": "2026-12-08T08:24:28.399328+00:00",
+      "canonicalSourceUrl": "https://jobs.ascendion.com/careers?domain=ascendion.com",
+      "observedCompanyName": "Ascendion",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "eightfold-pcsx:v1",
+      "jobCount": 191
+    }
+  },
+  "worley": {
+    "name": "Worley",
+    "ats": "eightfold",
+    "token": "jobs.worley.com|worley.com",
+    "companyDomain": "worley.com",
+    "sourceUrl": "https://jobs.worley.com/careers?domain=worley.com",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "career_page",
+      "reference": "https://www.worley.com/en/careers"
+    },
+    "verification": {
+      "checkedAt": "2026-12-08T08:24:28.399328+00:00",
+      "canonicalSourceUrl": "https://jobs.worley.com/careers?domain=worley.com",
+      "observedCompanyName": "Worley",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "eightfold-pcsx:v1",
+      "jobCount": 518
+    }
   }
 }
