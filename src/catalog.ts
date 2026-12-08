@@ -416,14 +416,17 @@ export function isTransientStatus(status: number): boolean {
 }
 
 export function retryDelayMs(response: Response, attempt: number): number {
+  // Never sooner than our own backoff: Workable answers 429 with a Retry-After that reads as zero, and taking it at
+  // its word re-sent every request at once (1,824 throttles, 0s of backoff, 185 boards lost on 8 Dec).
+  const floor = (response.status === 429 ? 2_000 : 500) * 2 ** attempt;
   const value = response.headers.get("retry-after");
   if (value !== null) {
     const seconds = Number(value);
-    if (Number.isFinite(seconds) && seconds >= 0) return Math.min(30_000, seconds * 1_000);
+    if (Number.isFinite(seconds) && seconds >= 0) return Math.min(30_000, Math.max(floor, seconds * 1_000));
     const date = Date.parse(value);
-    if (Number.isFinite(date)) return Math.min(30_000, Math.max(0, date - Date.now()));
+    if (Number.isFinite(date)) return Math.min(30_000, Math.max(floor, date - Date.now()));
   }
-  return 500 * 2 ** attempt;
+  return floor;
 }
 
 export function abortableDelay(ms: number, signal?: AbortSignal): Promise<void> {

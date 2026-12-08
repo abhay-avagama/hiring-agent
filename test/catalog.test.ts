@@ -145,6 +145,19 @@ describe("job catalog", () => {
     }
   });
 
+  test("a Retry-After of zero on a 429 still waits our own backoff", async () => {
+    const delays: number[] = [];
+    const controller = new AbortController();
+    controller.abort(new Error("stop after observing policy"));
+    await expect(fetchSourceJobs(
+      { slug: "acme", name: "Acme", ats: "workable", token: "acme" },
+      async () => new Response("busy", { status: 429, headers: { "retry-after": "0" } }),
+      controller.signal,
+      { onBackoff: ({ delayMs }) => delays.push(delayMs) },
+    )).rejects.toThrow("stop after observing policy");
+    expect(delays).toEqual([2_000]);
+  });
+
   test("disposes every response when transient failures exhaust retries", async () => {
     let cancelled = 0;
     const catalog = createCatalog({
