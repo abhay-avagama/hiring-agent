@@ -17,7 +17,7 @@ interface TransferabilityEdge {
 
 const requirementDefinitions: RequirementDefinition[] = [
   ...exactSkills([["java", "Java"]]),
-  exactSkill("go", "Go", undefined, { caseSensitive: true, excludedPhrases: ["go-to-market", "go-live", "on-the-go"] }),
+  exactSkill("go", "Go", undefined, { caseSensitive: true, excludedPhrases: ["go-to-market", "go-live", "go live", "on-the-go"] }),
   ...exactSkills([
     ["golang", "Golang"], ["python", "Python"], ["ruby", "Ruby"], ["node.js", "Node.js"],
     ["postgresql", "PostgreSQL"], ["sql", "SQL"], ["javascript", "JavaScript"], ["typescript", "TypeScript"],
@@ -65,6 +65,7 @@ export function detectRequirementTerms(value: string): string[] {
 const EVIDENCE_ALIASES: Record<string, string[]> = {
   go: ["golang"], golang: ["go"], postgresql: ["postgres"], spark: ["pyspark", "spark sql"], kubernetes: ["k8s"], "node.js": ["nodejs", "node"],
   sql: ["postgresql", "postgres", "mysql", "plsql", "pl/sql", "t-sql", "sql server", "oracle sql"],
+  "ci/cd": ["cicd", "ci / cd"],
 };
 
 export function matchesExactSkillEvidence(requirement: string, skill: string): boolean {
@@ -77,6 +78,37 @@ export function matchesExactSkillEvidence(requirement: string, skill: string): b
   // Not for Go, whose short name sits inside ordinary phrases ("go-to-market").
   return definition.canonical !== "go" && names.some((name) => new RegExp(`(?:^|[\\s/])${escapeRegex(name)}(?:$|[\\s/])`).test(normalized));
 }
+
+// Words that are also everyday English ("react to incidents", "spark interest", "angular velocity", plant
+// airflow). In a CV sentence only the capitalised name counts; a job's requirement clause keeps the usual rule.
+const PROSE_NAMES: Record<string, RegExp> = { react: /(?<![A-Za-z0-9])React(?:\.js|JS)?(?![A-Za-z0-9])/, spark: /(?<![A-Za-z0-9])(?:Spark|PySpark|pyspark)(?![A-Za-z0-9])/, angular: /(?<![A-Za-z0-9])Angular(?:JS)?(?![A-Za-z0-9])/, airflow: /(?<![A-Za-z0-9])Airflow(?![A-Za-z0-9])/ };
+// "each node", "a node in the graph": the bare word is never evidence for Node.js inside a sentence.
+const PROSE_SKIPPED_ALIASES = new Set(["node"]);
+const lineCache = new Map<string, Set<string>>();
+
+/**
+ * The requirement terms a CV sentence itself evidences, lowercased display names. The same detector, guards and
+ * longest-match rule as the job side, plus the evidence aliases (PostgreSQL for SQL, PySpark for Spark). One reader
+ * for fit, recommendations and CV tailoring, so the tools cannot disagree about a line.
+ */
+export function lineTerms(line: string): Set<string> {
+  const hit = lineCache.get(line);
+  if (hit) return hit;
+  const found = new Set(detectRequirementTerms(line).map((display) => display.toLocaleLowerCase())
+    .filter((term) => !PROSE_NAMES[term] || PROSE_NAMES[term].test(line)));
+  for (const [canonical, aliases] of Object.entries(EVIDENCE_ALIASES)) {
+    if (found.has(canonical) || !definitionsByCanonical.has(canonical)) continue;
+    const display = definitionsByCanonical.get(canonical)!.display.toLocaleLowerCase();
+    if (aliases.some((alias) => !PROSE_SKIPPED_ALIASES.has(alias) && (alias === "go" ? /(?<![A-Za-z0-9])Go(?![A-Za-z0-9-])/.test(line) : new RegExp(`(?<![a-z0-9+#])${escapeRegex(alias)}(?![a-z0-9+#])`, "i").test(line)))) found.add(display);
+  }
+  // ponytail: unbounded-looking cache, cleared at 20k lines; one recommend call reads one profile's lines.
+  if (lineCache.size > 20_000) lineCache.clear();
+  lineCache.set(line, found);
+  return found;
+}
+
+/** Whether a name is one of the shared vocabulary's requirement terms. */
+export function isRequirementTerm(name: string): boolean { return definitionsByCanonical.has(name.toLocaleLowerCase()); }
 
 export function requiresExactSkillEvidence(requirement: string): boolean {
   return definitionsByCanonical.get(requirement.toLocaleLowerCase())?.evidence === "exact_skill";

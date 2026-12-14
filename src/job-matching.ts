@@ -1,7 +1,7 @@
 import { experienceLabel, normalizeJobExperience } from "./experience.ts";
 import { validateCandidateProfileEvidence, type CandidateProfile } from "./candidate-profile.ts";
 import { isEligibleForCountry, normalizeLocation } from "./locations.ts";
-import { detectRequirementTerms, findTransferability, matchesExactSkillEvidence, requiresExactSkillEvidence, type TransferabilityKind } from "./requirement-vocabulary.ts";
+import { detectRequirementTerms, findTransferability, lineTerms, matchesExactSkillEvidence, requiresExactSkillEvidence, type TransferabilityKind } from "./requirement-vocabulary.ts";
 import type { Job, JobAge } from "./types.ts";
 import { DEFAULT_MAX_AGE_DAYS, jobAge, postedTime, withinWindow } from "./catalog.ts";
 import { evaluateScreeningRequirements, type ScreeningRequirement } from "./screening-requirements.ts";
@@ -78,14 +78,16 @@ export function matchJobs(profile: CandidateProfile, intent: CandidateIntent, jo
       filteredOut.push({ jobId: job.id, reasons: rejectionReasons });
       continue;
     }
-    const jobRequirements = detectedRequirements(job);
+    const { terms: jobRequirements, alternatives } = detectedRequirements(job);
     const screeningRequirements = evaluateScreeningRequirements(profile, job);
     const supported = supportedRequirements(profile, jobRequirements);
     const transferable = transferableRequirements(profile, jobRequirements, supported);
     const skillFocus = uniqueTerms(intent.requiredSkills ?? []).filter((skill) => includesPhrase(`${job.title}\n${job.description}`, skill));
     const gapCandidates = [...jobRequirements, ...skillFocus, ...screeningRequirements.filter((item) => item.status !== "supported").map((item) => item.requirement)];
     const gaps = [...new Set(gapCandidates)].filter((requirement) =>
-      !hasExplicitEvidence(profile, requirement) && !transferable.some((item) => equalSkill(item.requirement, requirement)),
+      !hasExplicitEvidence(profile, requirement) && !transferable.some((item) => equalSkill(item.requirement, requirement))
+      // "Docker and/or Kubernetes": one proven alternative answers the clause.
+      && !(alternatives.get(requirement.toLocaleLowerCase()) ?? []).some((other) => hasExplicitEvidence(profile, other)),
     );
     const roleTargets = intent.roles?.length ? intent.roles : inferredRoleTargets(profile);
     const titleExpansions = matchTitleExpansions(roleFamilies, job);
@@ -317,7 +319,12 @@ function keywordPercent(profile: CandidateProfile, job: Job, screening: Screenin
 
 const keywordStopWords = new Set(["engineer", "engineering", "developer", "development", "senior", "staff", "principal", "lead", "technology"]);
 
-function detectedRequirements(job: Job): string[] {
+/**
+ * The vocabulary terms a job requires, and for each term asked for only as one of a list ("Docker and/or Kubernetes",
+ * "Airbyte, Airflow or Databricks Workflows") the other terms that would answer the same clause. A term the job
+ * also requires on its own elsewhere has no alternatives.
+ */
+function detectedRequirements(job: Job): { terms: string[]; alternatives: Map<string, string[]> } {
   const positive = /\b(?:required?|must|need(?:ed)?|minimum|proficien(?:t|cy)|experience (?:in|with)|strong|solid|hands-on|expertise (?:in|with)|skilled (?:in|with)|working knowledge)\b/i;
   const negative = /\b(?:no|not|without|optional|nice to have|preferred)\b/i;
   const clauses = nonOptionalSectionText(job.description).split(/[.!?\n;]+|\b(?:while|whereas|but)\b/i).flatMap((segment) =>
@@ -327,7 +334,37 @@ function detectedRequirements(job: Job): string[] {
     clauses.filter((segment) => positive.test(segment) && !negative.test(segment)).join("\n"),
     requiredSectionText(job.description),
   ].join("\n");
-  return detectRequirementTerms(requirementText);
+  const terms = detectRequirementTerms(requirementText);
+  const alternatives = new Map<string, string[]>();
+  const { lists, rest } = alternativeLists(requirementText);
+  for (const members of lists) for (const member of members) alternatives.set(member.toLocaleLowerCase(), members.filter((other) => other !== member));
+  for (const standalone of detectRequirementTerms(rest)) alternatives.delete(standalone.toLocaleLowerCase());
+  return { terms, alternatives };
+}
+
+/**
+ * "A, B or C" and "A and/or B" lists in requirement text: the vocabulary terms each list names, and the text with
+ * those lists blanked out (what is left is what the job requires on its own).
+ */
+function alternativeLists(text: string): { lists: string[][]; rest: string } {
+  const lists: string[][] = [];
+  let rest = text;
+  for (const match of text.matchAll(/\s+(?:and\/or|or)\s+/gi)) {
+    const before = text.slice(0, match.index);
+    const after = text.slice(match.index + match[0].length);
+    // The list opens after the last "with", "such as", "like", "including", "and", colon, bracket or line break.
+    const opener = [...before.matchAll(/\b(?:with|such as|like|including|and)\b|[:;(\n]/gi)].pop();
+    const start = opener ? opener.index + opener[0].length : 0;
+    // The last item is a name, so at most three words: run-on ads ("... or Python Experience in building
+    // products using microservices") must not pull the next sentence into the list.
+    const item = /^[^,;)\n]*?(?=[,;)\n]|\s+(?:and|for|to)\b|$)/i.exec(after)?.[0]?.split(/\s+/).slice(0, 3).join(" ") ?? "";
+    const end = match.index + match[0].length + item.length;
+    const members = detectRequirementTerms(text.slice(start, end));
+    if (members.length < 2) continue;
+    lists.push(members);
+    rest = rest.slice(0, start) + " ".repeat(end - start) + rest.slice(end);
+  }
+  return { lists, rest };
 }
 
 function requiredSectionText(value: string): string {
@@ -404,10 +441,14 @@ function hasExplicitEvidence(profile: CandidateProfile, requirement: string): bo
   return explicitEvidence(profile, requirement).length > 0;
 }
 
+// The candidate's own statements: a tool named in one of these is evidence the same as a Skills entry.
+const STATEMENT_KINDS = new Set(["experience_statement", "outcome", "project", "project_statement"]);
 function explicitEvidence(profile: CandidateProfile, requirement: string): CandidateProfile["facts"] {
+  const term = requirement.toLocaleLowerCase();
   return profile.facts.filter((fact) => requiresExactSkillEvidence(requirement)
-    ? fact.kind === "skill" && matchesExactSkillEvidence(requirement, fact.value)
-    : fact.kind !== "certification" && includesPhrase(fact.value, requirement));
+    ? (fact.kind === "skill" && matchesExactSkillEvidence(requirement, fact.value)) || (STATEMENT_KINDS.has(fact.kind) && lineTerms(fact.value).has(term))
+    // Phrases ("Data warehouses") also count under their aliases ("data warehouse").
+    : fact.kind !== "certification" && (includesPhrase(fact.value, requirement) || lineTerms(fact.value).has(term)));
 }
 
 function inferredRoleTargets(profile: CandidateProfile): string[] {

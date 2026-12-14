@@ -1,7 +1,8 @@
 import type { ResumeInput } from "./candidate-profile.ts";
 import type { AnalyzeJobFitResult } from "./job-fit-analysis.ts";
 import { assertKnownKeys, isRecord } from "./intent-validation.ts";
-import { detectRequirementTerms } from "./requirement-vocabulary.ts";
+import type { CandidateFact } from "./candidate-profile.ts";
+import { detectRequirementTerms, isRequirementTerm, lineTerms, matchesExactSkillEvidence } from "./requirement-vocabulary.ts";
 import type { Job } from "./types.ts";
 
 export type ResumeOptimizationOutput = "suggestions" | "unified_diff" | "revised_markdown";
@@ -50,11 +51,6 @@ const EXTRA_TERMS: Term[] = [
   { display: "SonarQube", job: word("sonarqube"), evidence: [word("sonarqube")] },
   { display: "REST APIs", job: /\bREST(?:ful)?\b(?:\s+[A-Za-z]+){0,2}?\s+(?:APIs?|services)\b/i, evidence: [/\bREST(?:ful)?\b(?:\s+[A-Za-z]+){0,2}?\s+(?:APIs?|services)\b/i] },
 ];
-/** Another name a CV uses for the same thing. */
-const EVIDENCE_ALIASES: Record<string, string[]> = {
-  SQL: ["PostgreSQL", "Postgres", "MySQL", "SQL Server", "T-SQL", "PL/SQL"], PostgreSQL: ["Postgres"], Kubernetes: ["K8s"],
-  "Node.js": ["NodeJS", "Node"], Golang: ["Go"], React: ["React.js", "ReactJS"], "CI/CD": ["CI / CD", "CICD"],
-};
 /** A close neighbour the CV may have instead: worth emphasising, never worth claiming. */
 const ADJACENT: Record<string, string[]> = {
   FastAPI: ["Flask", "Django"], "CI/CD": ["GitHub Actions", "GitLab CI", "Jenkins", "CircleCI"],
@@ -73,19 +69,19 @@ export function createResumeOptimizer(options: ResumeOptimizerOptions) {
       const lines = profile.facts.filter((fact) => LINE_KINDS.has(fact.kind));
       // A skill entry counts only when it is short: a long "skill" is prose, and may be text planted to look like one.
       const skills = profile.facts.filter((fact) => fact.kind === "skill" && fact.value.split(/\s+/).length <= 4);
-      const evidenced = (term: Term, text: string) => term.evidence.some((pattern) => pattern.test(text));
+      const evidenced = (term: Term, fact: CandidateFact) => evidences(term, fact);
       const status: ResumeTerm[] = terms.map((term) => {
         const jobQuote = quote(jobText, term.job);
-        const proof = [...lines, ...skills].find((fact) => evidenced(term, fact.value));
+        const proof = [...lines, ...skills].find((fact) => evidenced(term, fact));
         if (proof) return { term: term.display, status: "supported", cvEvidence: proof.value, jobQuote };
-        const near = (ADJACENT[term.display] ?? []).map((name) => evidenceTerm(name)).flatMap((neighbour) => [...lines, ...skills].filter((fact) => evidenced(neighbour, fact.value)).slice(0, 1));
+        const near = (ADJACENT[term.display] ?? []).map((name) => evidenceTerm(name)).flatMap((neighbour) => [...lines, ...skills].filter((fact) => evidenced(neighbour, fact)).slice(0, 1));
         return near.length ? { term: term.display, status: "adjacent", cvEvidence: near[0]!.value, jobQuote } : { term: term.display, status: "missing", jobQuote };
       });
       const byName = new Map(terms.map((term) => [term.display, term]));
       const suggestions: ResumeSuggestion[] = [];
       for (const line of lines) {
-        const mirror = status.filter((item) => item.status === "supported" && evidenced(byName.get(item.term)!, line.value)).map((item) => item.term);
-        const related = status.filter((item) => item.status === "adjacent" && (ADJACENT[item.term] ?? []).some((name) => evidenced(evidenceTerm(name), line.value))).map((item) => item.term);
+        const mirror = status.filter((item) => item.status === "supported" && evidenced(byName.get(item.term)!, line)).map((item) => item.term);
+        const related = status.filter((item) => item.status === "adjacent" && (ADJACENT[item.term] ?? []).some((name) => evidenced(evidenceTerm(name), line))).map((item) => item.term);
         if (!mirror.length && !related.length) continue;
         const first = byName.get(mirror[0] ?? related[0]!)!;
         suggestions.push({ factId: line.id, before: line.value, mirror, related, keep: keepers(line.value), jobQuote: quote(jobText, first.job) });
@@ -117,7 +113,20 @@ function evidenceTerm(display: string): Term {
   if (extra) return extra;
   // "Go" is an ordinary English word; only the capitalised name counts.
   const flags = display === "Go" ? "" : "i";
-  return { display, job: word(display, flags), evidence: [display, ...(EVIDENCE_ALIASES[display] ?? [])].map((name) => word(name, name === "Go" ? "" : "i")) };
+  return { display, job: word(display, flags), evidence: [word(display, flags)] };
+}
+
+/**
+ * Whether a resume fact proves a term. Vocabulary terms go through the shared reader that fit and recommendations
+ * use (prose guards, aliases), so the tools agree about a line; the optimizer-only terms keep their own patterns
+ * until they join the vocabulary.
+ */
+function evidences(term: Term, fact: CandidateFact): boolean {
+  if (!EXTRA_TERMS.includes(term) && isRequirementTerm(term.display)) {
+    const name = term.display.toLocaleLowerCase();
+    return fact.kind === "skill" ? matchesExactSkillEvidence(term.display, fact.value) || lineTerms(fact.value).has(name) : lineTerms(fact.value).has(name);
+  }
+  return term.evidence.some((pattern) => pattern.test(fact.value));
 }
 
 /** The job sentence that names the term, short enough to quote. */

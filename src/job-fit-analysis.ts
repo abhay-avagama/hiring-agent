@@ -3,6 +3,7 @@ import { matchJobs, type CandidateIntent, type JobMatch, type SupportedRequireme
 import { assertKnownKeys, isRecord, validateCandidateIntent } from "./intent-validation.ts";
 import type { Job } from "./types.ts";
 import { evaluateScreeningRequirements, type ScreeningRequirement } from "./screening-requirements.ts";
+import { isRequirementTerm } from "./requirement-vocabulary.ts";
 
 export interface AnalyzeJobFitInput { jobId: string; resume: ResumeInput; intent?: CandidateIntent }
 export interface JobFitReason {
@@ -39,7 +40,9 @@ export function createJobFitAnalyzer(options: JobFitAnalyzerOptions) {
       const profile = parseCandidateProfile(input.resume);
       const job = await options.getJob(input.jobId);
       if (!job) throw new JobFitAnalysisError("job_not_found", `Unknown job: ${input.jobId}`, "jobId");
-      const intent = input.intent ?? {};
+      // One job the candidate chose: its age is not a reason to refuse it. Search's 30-day default used to filter the
+      // job out of its own analysis and crash (42% of a random live sample, 15 Dec). An explicit maxAgeDays still applies.
+      const intent: CandidateIntent = { maxAgeDays: 0, ...(input.intent ?? {}) };
       const filtered = matchJobs(profile, intent, [job], 1);
       const relevance = filtered.matches[0] ?? matchJobs(profile, softIntent(intent), [job], 1).matches[0]!;
       const screening = evaluateScreeningRequirements(profile, job);
@@ -50,7 +53,13 @@ export function createJobFitAnalyzer(options: JobFitAnalyzerOptions) {
       const certificationRequirements = [...structured.supported.map((item) => item.requirement), ...structured.unsupported]
         .filter((item) => item.toLocaleLowerCase().endsWith(" certification"));
       const matchingGaps = relevance.gaps.filter((gap) => !certificationRequirements.some((item) => item.toLocaleLowerCase() === `${gap.toLocaleLowerCase()} certification`));
-      const unsupported = compactRequirements(unique([...matchingGaps, ...structured.unsupported])
+      const unsupported = compactRequirements(unique([...matchingGaps, ...structured.unsupported].flatMap((requirement) => {
+        // "Docker or Kubernetes" from a must-have sentence: met when either is; otherwise each is its own gap.
+        const options = requirement.split(/\s+(?:and\/or|or)\s+/i).map((option) => option.trim()).filter(Boolean);
+        // Only lists of known tools: "Bachelor's or master's degree in ..." is one requirement, not alternatives.
+        if (options.length < 2 || !options.every(isRequirementTerm)) return [requirement];
+        return options.some((option) => resolved.has(option.toLocaleLowerCase())) ? [] : options;
+      }))
         .filter((requirement) => !resolved.has(requirement.toLocaleLowerCase()))
         .filter((requirement) => !supported.some((item) => item.requirement.toLocaleLowerCase() === `${requirement.toLocaleLowerCase()} certification`)));
       const hardRisks = filtered.filteredOut.flatMap((candidate) => candidate.reasons.map(describeFilterRisk));
@@ -127,7 +136,7 @@ function explicitRequirementLabels(text: string): string[] {
     const value = suffix ?? must;
     if (!value || /\b(?:authorized|authorization)\s+to\s+work\b/i.test(value)) continue;
     for (const atom of value.split(/,|\band\b/i)) {
-      const label = atom.trim().replace(/^(?:a|an|the|minimum of)\s+/i, "").replace(/^(?:experience|proficiency)\s+(?:with|in)\s+/i, "").trim();
+      const label = atom.trim().replace(/^(?:a|an|the|minimum of)\s+/i, "").replace(/^(?:(?:hands-on|strong|solid|proven|practical)\s+)?(?:experience|proficiency|knowledge)\s+(?:with|in|of)\s+/i, "").trim();
       if (label.length >= 2) labels.push(label[0]!.toUpperCase() + label.slice(1));
     }
   }
