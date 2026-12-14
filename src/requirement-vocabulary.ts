@@ -80,8 +80,8 @@ export function matchesExactSkillEvidence(requirement: string, skill: string): b
 }
 
 // Words that are also everyday English ("react to incidents", "spark interest", "angular velocity", plant
-// airflow). In a CV sentence only the capitalised name counts; a job's requirement clause keeps the usual rule.
-const PROSE_NAMES: Record<string, RegExp> = { react: /(?<![A-Za-z0-9])React(?:\.js|JS)?(?![A-Za-z0-9])/, spark: /(?<![A-Za-z0-9])(?:Spark|PySpark|pyspark)(?![A-Za-z0-9])/, angular: /(?<![A-Za-z0-9])Angular(?:JS)?(?![A-Za-z0-9])/, airflow: /(?<![A-Za-z0-9])Airflow(?![A-Za-z0-9])/ };
+// airflow, "this spring"). In a CV sentence only the capitalised name counts; a job's requirement clause keeps the usual rule.
+const PROSE_NAMES: Record<string, RegExp> = { react: /(?<![A-Za-z0-9])React(?:\.js|JS)?(?![A-Za-z0-9])/, spark: /(?<![A-Za-z0-9])(?:Spark|PySpark|pyspark)(?![A-Za-z0-9])/, angular: /(?<![A-Za-z0-9])Angular(?:JS)?(?![A-Za-z0-9])/, airflow: /(?<![A-Za-z0-9])Airflow(?![A-Za-z0-9])/, spring: /(?<![A-Za-z0-9])Spring(?![A-Za-z0-9])/ };
 // "each node", "a node in the graph": the bare word is never evidence for Node.js inside a sentence.
 const PROSE_SKIPPED_ALIASES = new Set(["node"]);
 const lineCache = new Map<string, Set<string>>();
@@ -99,7 +99,8 @@ export function lineTerms(line: string): Set<string> {
   for (const [canonical, aliases] of Object.entries(EVIDENCE_ALIASES)) {
     if (found.has(canonical) || !definitionsByCanonical.has(canonical)) continue;
     const display = definitionsByCanonical.get(canonical)!.display.toLocaleLowerCase();
-    if (aliases.some((alias) => !PROSE_SKIPPED_ALIASES.has(alias) && (alias === "go" ? /(?<![A-Za-z0-9])Go(?![A-Za-z0-9-])/.test(line) : new RegExp(`(?<![a-z0-9+#])${escapeRegex(alias)}(?![a-z0-9+#])`, "i").test(line)))) found.add(display);
+    // "go" goes through the detector above (its go-live/go-to-market masks), never a raw pattern.
+    if (aliases.some((alias) => !PROSE_SKIPPED_ALIASES.has(alias) && (alias === "go" ? found.has("go") : new RegExp(`(?<![a-z0-9+#])${escapeRegex(alias)}(?![a-z0-9+#])`, "i").test(line)))) found.add(display);
   }
   // ponytail: unbounded-looking cache, cleared at 20k lines; one recommend call reads one profile's lines.
   if (lineCache.size > 20_000) lineCache.clear();

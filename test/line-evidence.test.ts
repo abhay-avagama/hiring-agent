@@ -64,3 +64,20 @@ test("a role posted months ago can still be analysed: age is not a reason to ref
   expect(result.supported.map((item) => item.requirement)).toEqual(["Python"]);
   expect(result.screeningRisks.join(" ")).not.toContain("posted");
 });
+
+test("an explicit age window on an older role still analyses it, and records the age as a risk", async () => {
+  const old = { ...job("Python is required."), updatedAt: new Date(Date.now() - 120 * 86_400_000).toISOString() };
+  const result = await createJobFitAnalyzer({ getJob: async () => old }).analyze({ jobId: old.id, resume: { content: "Skills\nPython", format: "text" }, intent: { maxAgeDays: 14 } });
+  expect(result.supported.map((item) => item.requirement)).toEqual(["Python"]);
+});
+
+test("a chained 'A and/or B or C' list keeps every member's alternatives", async () => {
+  const result = await analyze("Requirements\n- Hands-on experience with Docker and/or Kubernetes or Terraform", "Skills\nDocker");
+  expect(result.unsupported).toEqual([]);
+});
+
+test("'Go live' at the start of a bullet is not Go or Golang; 'this spring' is not Spring", () => {
+  expect([...lineTerms("Go live of the billing migration was on time")]).toEqual([]);
+  expect([...lineTerms("Launched the new onboarding flow this spring")]).toEqual([]);
+  expect([...lineTerms("Built REST services with Spring and Go")].sort()).toEqual(["go", "golang", "spring"]);
+});

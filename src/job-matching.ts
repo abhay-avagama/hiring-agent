@@ -337,7 +337,11 @@ function detectedRequirements(job: Job): { terms: string[]; alternatives: Map<st
   const terms = detectRequirementTerms(requirementText);
   const alternatives = new Map<string, string[]>();
   const { lists, rest } = alternativeLists(requirementText);
-  for (const members of lists) for (const member of members) alternatives.set(member.toLocaleLowerCase(), members.filter((other) => other !== member));
+  // Merge, never overwrite: "Docker and/or Kubernetes or Terraform" yields overlapping lists.
+  for (const members of lists) for (const member of members) {
+    const key = member.toLocaleLowerCase();
+    alternatives.set(key, [...new Set([...(alternatives.get(key) ?? []), ...members.filter((other) => other !== member)])]);
+  }
   for (const standalone of detectRequirementTerms(rest)) alternatives.delete(standalone.toLocaleLowerCase());
   return { terms, alternatives };
 }
@@ -353,7 +357,8 @@ function alternativeLists(text: string): { lists: string[][]; rest: string } {
     const before = text.slice(0, match.index);
     const after = text.slice(match.index + match[0].length);
     // The list opens after the last "with", "such as", "like", "including", "and", colon, bracket or line break.
-    const opener = [...before.matchAll(/\b(?:with|such as|like|including|and)\b|[:;(\n]/gi)].pop();
+    // "and" inside "and/or" is part of the connector, not an opener.
+    const opener = [...before.matchAll(/\b(?:with|such as|like|including|and(?!\/or))\b|[:;(\n]/gi)].pop();
     const start = opener ? opener.index + opener[0].length : 0;
     // The last item is a name, so at most three words: run-on ads ("... or Python Experience in building
     // products using microservices") must not pull the next sentence into the list.

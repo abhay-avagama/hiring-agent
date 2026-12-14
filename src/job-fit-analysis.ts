@@ -237,7 +237,9 @@ function invalidFitInput(field: string, message: string): JobFitAnalysisError {
 
 function softIntent(intent: CandidateIntent): CandidateIntent {
   const { countries: _countries, locations: _locations, remote: _remote, excludedCountries: _excludedCountries, excludedLocations: _excludedLocations, excludedRoles: _excludedRoles, excludedTerms: _excludedTerms, ...soft } = intent;
-  return soft;
+  // The fallback must always find the job: an explicit window on an older role is recorded as a risk by the
+  // filtered pass, not allowed to empty this one (it crashed on relevance.supported).
+  return { ...soft, maxAgeDays: 0 };
 }
 
 function describeFilterRisk(reason: string): string {
