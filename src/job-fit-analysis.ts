@@ -253,6 +253,7 @@ function describeFilterRisk(reason: string): string {
     remote_required: "Job is not explicitly remote",
     non_remote_required: "Job does not satisfy explicit non-remote intent",
     excluded_term: `Job contains an excluded term: ${detail}`,
+    posted_too_old: `Job was posted longer ago than the requested window (${(detail ?? "").replace(/d$/, " days")})`,
   };
   return descriptions[kind ?? ""] ?? reason;
 }
