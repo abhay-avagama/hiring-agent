@@ -91519,8 +91519,8 @@
   "nxp": {
     "name": "NXP Semiconductors",
     "ats": "workday",
-    "token": "nxp.wd3.myworkdayjobs.com/nxp/careers",
-    "sourceUrl": "https://nxp.wd3.myworkdayjobs.com/en-US/careers",
+    "token": "nxp.myworkdayjobs.com/nxp/careers",
+    "sourceUrl": "https://nxp.myworkdayjobs.com/careers",
     "discoveredFrom": {
       "channel": "dataset",
       "reference": "common-crawl-workday-host:nxp"
