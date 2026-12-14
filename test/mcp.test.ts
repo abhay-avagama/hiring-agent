@@ -212,7 +212,7 @@ test("analyze_job_fit runs selected-job evidence analysis through MCP without cr
   expect(JSON.parse(errorResult.content[0]!.text).error).toEqual(expect.objectContaining({ code: "job_not_found", field: "jobId" }));
 });
 
-test("optimize_resume returns a grounded revision through MCP without overwriting the input", async () => {
+test("optimize_resume returns a grounded rewrite brief through MCP without overwriting the input", async () => {
   const job: Job = {
     id: "greenhouse:acme:3", company: "Acme", title: "Backend Engineer", location: "Bengaluru, India", remote: false, workMode: "onsite",
     eligibleCountries: ["IN"], excludedCountries: [], eligibleRegions: [], eligibilityConfidence: "explicit", url: "https://example.test/3",
@@ -223,15 +223,15 @@ test("optimize_resume returns a grounded revision through MCP without overwritin
   const catalog: Catalog = { search: async () => [], get: async () => null };
   const workflows = { prepareJobSearch: async () => ({ status: "ready" as const, nextAction: "ready" as const, networkAttempted: false, sources: { catalog: 0, indexed: 0, fresh: 0, stale: 0, missing: 0, pending: 0 }, coverage: { snapshotUpdatedAt: "2026-08-21T00:00:00.000Z", countries: [] } }), getJobCoverage: async () => ({ snapshotUpdatedAt: "2026-08-21T00:00:00.000Z", countries: [] }), recommend: async () => { throw new Error("recommend should not run"); }, analyzeJobFit: analyzer.analyze, optimizeResume: optimizer.optimize, prepareInterview: async () => { throw new Error("interview preparation should not run"); } };
   const handler = createMcpHandler(createToolHandler(catalog, workflows));
-  const original = "Skills\nJava";
+  const original = "Experience\nBuilt payment services in Java at Acme\nSkills\nJava";
   const response = await handler({ jsonrpc: "2.0", id: 40, method: "tools/call", params: { name: "optimize_resume", arguments: { jobId: job.id, resume: { content: original, format: "text" }, output: "revised_markdown" } } });
   if (!response || !("result" in response)) throw new Error("Expected MCP result");
   const rpc = response.result as { content: Array<{ text: string }>; isError: boolean };
-  const payload = JSON.parse(rpc.content[0]!.text) as { content: string; suggestions: Array<{ proposedText: string }>; gaps: string[]; originalOverwritten: boolean };
+  const payload = JSON.parse(rpc.content[0]!.text) as { suggestions: Array<{ before: string; mirror: string[] }>; gaps: string[]; instructions: string; originalOverwritten: boolean };
   expect(rpc.isError).toBe(false);
-  expect(payload.content).toContain("- Java");
-  expect(payload.content).toEndWith(original);
-  expect(payload.content).not.toContain("Kubernetes");
-  expect(payload.gaps).toContain("Kubernetes");
+  expect(payload.suggestions).toEqual([expect.objectContaining({ before: "Built payment services in Java at Acme", mirror: ["Java"] })]);
+  expect(payload.suggestions.flatMap((item) => item.mirror)).not.toContain("Kubernetes");
+  expect(payload.gaps).toEqual(["Kubernetes"]);
+  expect(payload.instructions).toContain("whole revised resume");
   expect(payload.originalOverwritten).toBe(false);
 });

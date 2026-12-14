@@ -23,6 +23,6 @@ Use `prepare_job_search` to bootstrap the private local index and set honest cou
 ## Tailor an application
 
 1. Supply the selected job ID and resume content to `optimize_resume`; never pass an arbitrary filesystem path.
-2. Use `suggestions` for review, `unified_diff` for a patch, or `revised_markdown` for complete proposed content.
-3. Present the tool's evidence references and unsupported gaps without adding claims or independently rewriting its output.
+2. Ask for `suggestions` (Before -> After), `unified_diff`, or `revised_markdown` (the whole revised resume).
+3. Write the new wording yourself from the brief, following its `instructions`: use only each line's `mirror` wording, keep every `keep` item, and never add a `gaps` term. Present adjacent and missing terms as talking points, not resume lines.
 4. Ask the user to verify every proposed change. Never navigate to a submission flow, fill an application form, or submit an application.

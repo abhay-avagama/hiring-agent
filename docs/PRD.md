@@ -153,7 +153,7 @@ Produces a proposed job-specific revision, never an application submission.
 }
 ```
 
-Every proposed claim must link back to evidence already present in the supplied resume. Unsupported requirements are reported as gaps and must never be inserted as candidate experience. The tool returns content to the MCP host; it does not overwrite the original resume.
+Returns a rewrite brief, not rewritten text (since 0.1.81): per resume line, the job wording that line already proves (`mirror`), close matches to emphasise but not claim (`related`), figures and names to keep (`keep`), plus `terms` (supported / adjacent / missing) and `gaps` (adjacent + missing, never to be added). The MCP host's model writes the new wording from it, following `instructions`; `output` only changes how it is presented (Before -> After, a diff, or the whole revised resume). No LLM runs on our side and the resume never leaves the call. The original resume is never overwritten.
 
 ### Existing `search_jobs`
 

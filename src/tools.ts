@@ -203,7 +203,7 @@ export function createToolHandler(catalog: Catalog, workflows: JobWorkflows, opt
     {
       name: "optimize_resume",
       title: "Optimize a resume for one job",
-      description: "Propose a revision of a resume for one specific job, as suggestions, a unified diff or revised markdown. It rewrites emphasis and wording only: the original is never overwritten and no claim the resume does not already support is added. Use it after analyze_job_fit has shown which gaps are real. The resume is parsed in memory for this call and never stored.",
+      description: "Brief for tailoring a resume to one job. Returns the resume lines worth rewording, the job wording each line can honestly use (mirror), the figures and names to keep, close matches to emphasise but not claim (related), and gaps the resume cannot claim. You write the rewritten lines from it and show them Before -> After (or as a diff / whole revised resume, per output), following `instructions`; never add a gaps term. The original is never overwritten. The resume is parsed in memory for this call and never stored.",
       inputSchema: {
         type: "object",
         properties: {
@@ -214,14 +214,14 @@ export function createToolHandler(catalog: Catalog, workflows: JobWorkflows, opt
         required: ["jobId", "resume", "output"], additionalProperties: false,
       },
       outputSchema: output({
-        output: { type: "string", enum: ["suggestions", "unified_diff", "revised_markdown"], description: "Which form was produced" },
-        suggestions: { type: "array", items: { type: "object", additionalProperties: true }, description: "Each proposed change with the evidence behind it" },
-        content: { type: "string", description: "The diff or rewritten resume, when that form was asked for" },
-        gaps: { type: "array", items: { type: "string" }, description: "What the resume cannot honestly claim, and so was left alone" },
-        job: jobSchema("The job the revision targets"),
-        profile: { type: "object", additionalProperties: true },
+        output: { type: "string", enum: ["suggestions", "unified_diff", "revised_markdown"], description: "How the host is asked to present the rewrite" },
+        suggestions: { type: "array", items: { type: "object", additionalProperties: true }, description: "Per resume line: before, mirror (job wording it may use), related (close matches, never claimed), keep (figures and names), jobQuote" },
+        terms: { type: "array", items: { type: "object", additionalProperties: true }, description: "Each term the job names: supported, adjacent or missing, with the resume evidence and a short job quote" },
+        gaps: { type: "array", items: { type: "string" }, description: "Adjacent and missing terms: what the resume cannot honestly claim, so the rewrite must not add them" },
+        instructions: { type: "string", description: "How to write and present the rewrite" },
+        job: { type: "object", additionalProperties: true, description: "id, title, company and url of the job the rewrite targets" },
         originalOverwritten: { type: "boolean", description: "Always false: the candidate's resume is never modified in place" },
-      }, ["output", "suggestions", "originalOverwritten"]),
+      }, ["output", "suggestions", "gaps", "instructions", "originalOverwritten"]),
     },
     {
       name: "prepare_interview",
