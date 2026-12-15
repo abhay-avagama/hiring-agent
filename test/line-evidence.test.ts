@@ -80,5 +80,26 @@ test("a chained 'A and/or B or C' list keeps every member's alternatives", async
 test("'Go live' at the start of a bullet is not Go or Golang; 'this spring' is not Spring", () => {
   expect([...lineTerms("Go live of the billing migration was on time")]).toEqual([]);
   expect([...lineTerms("Launched the new onboarding flow this spring")]).toEqual([]);
-  expect([...lineTerms("Built REST services with Spring and Go")].sort()).toEqual(["go", "golang", "spring"]);
+  expect([...lineTerms("Built REST services with Spring and Go")].sort()).toEqual(["go", "golang", "rest apis", "spring"]);
+});
+
+test("Flask or Django is related evidence for FastAPI, never proof of it", async () => {
+  const result = await analyze("Hands-on experience with FastAPI is required.", "Experience\nBackend Engineer, Acme\n- Built the payments API in Flask");
+  expect(result.supported).toEqual([]);
+  expect(result.partiallySupported.map((item) => item.requirement)).toEqual(["FastAPI"]);
+  expect(result.unsupported).toEqual([]);
+});
+
+test("a CI system named in a bullet is CI/CD evidence by relation; with none named, CI/CD stays a gap", async () => {
+  const related = await analyze("Experience with CI/CD is required.", "Experience\nEngineer, Acme\n- Wrote unit tests and set up CI on GitHub Actions");
+  expect(related.partiallySupported.map((item) => item.requirement)).toEqual(["CI/CD"]);
+  const none = await analyze("Experience with CI/CD is required.", "Experience\nEngineer, Acme\n- Wrote unit tests for the billing service");
+  expect(none.unsupported).toEqual(["CI/CD"]);
+});
+
+test("REST APIs need the capitalised name; Flask is never lab glassware", () => {
+  expect([...lineTerms("Designed RESTful backend APIs for partners")]).toEqual(["rest apis"]);
+  expect([...lineTerms("Moved the rest of our services to the new cluster")]).toEqual([]);
+  expect([...lineTerms("Prepared standards in a volumetric flask")]).toEqual([]);
+  expect([...lineTerms("Served the model behind Flask and FastAPI")].sort()).toEqual(["fastapi", "flask"]);
 });

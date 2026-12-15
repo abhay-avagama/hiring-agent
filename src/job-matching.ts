@@ -463,10 +463,11 @@ function inferredRoleTargets(profile: CandidateProfile): string[] {
 }
 
 function transferableRequirements(profile: CandidateProfile, requirements: string[], supported: SupportedRequirement[]): TransferableRequirement[] {
-  const skills = profile.facts.filter((fact) => fact.kind === "skill");
+  // Skill entries and CV lines: "Built pipelines in GitHub Actions" is CI/CD tooling evidence as much as a Skills entry.
+  const facts = profile.facts.filter((fact) => fact.kind === "skill" || STATEMENT_KINDS.has(fact.kind));
   return requirements.flatMap((requirement) => {
     if (supported.some((item) => equalSkill(item.requirement, requirement))) return [];
-    const match = findTransferability(requirement, skills);
+    const match = findTransferability(requirement, facts);
     return match ? [{ requirement, ...match }] : [];
   });
 }

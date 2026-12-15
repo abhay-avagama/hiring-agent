@@ -2,7 +2,7 @@ import type { ResumeInput } from "./candidate-profile.ts";
 import type { AnalyzeJobFitResult } from "./job-fit-analysis.ts";
 import { assertKnownKeys, isRecord } from "./intent-validation.ts";
 import type { CandidateFact } from "./candidate-profile.ts";
-import { detectRequirementTerms, isRequirementTerm, lineTerms, matchesExactSkillEvidence } from "./requirement-vocabulary.ts";
+import { detectRequirementTerms, lineTerms, matchesExactSkillEvidence } from "./requirement-vocabulary.ts";
 import type { Job } from "./types.ts";
 
 export type ResumeOptimizationOutput = "suggestions" | "unified_diff" | "revised_markdown";
@@ -37,20 +37,7 @@ export class ResumeOptimizationError extends Error {
   constructor(readonly code: "invalid_resume_optimization_input", message: string, readonly field?: string) { super(message); }
 }
 
-interface Term { display: string; job: RegExp; evidence: RegExp[] }
-const word = (value: string, flags = "i") => new RegExp(`(?<![A-Za-z0-9+#])${value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9+#])`, flags);
-// Terms the shared vocabulary lacks. Optimizer-only for now, so fit and recommendation scores do not move.
-// ponytail: hand list, tech-heavy; promote into requirement-vocabulary.ts with a recommend_jobs score diff.
-const EXTRA_TERMS: Term[] = [
-  { display: "FastAPI", job: word("fastapi"), evidence: [word("fastapi")] },
-  // Case-sensitive and not "volumetric flask": lab and pharma postings use the word for glassware.
-  { display: "Flask", job: /(?<!Volumetric |volumetric |conical |Conical )\bFlask\b/, evidence: [/\bFlask\b/] },
-  { display: "Django", job: word("django"), evidence: [word("django")] },
-  { display: "GitLab", job: word("gitlab"), evidence: [word("gitlab")] },
-  { display: "GitHub Actions", job: word("github actions"), evidence: [word("github actions")] },
-  { display: "SonarQube", job: word("sonarqube"), evidence: [word("sonarqube")] },
-  { display: "REST APIs", job: /\bREST(?:ful)?\b(?:\s+[A-Za-z]+){0,2}?\s+(?:APIs?|services)\b/i, evidence: [/\bREST(?:ful)?\b(?:\s+[A-Za-z]+){0,2}?\s+(?:APIs?|services)\b/i] },
-];
+interface Term { display: string }
 /** A close neighbour the CV may have instead: worth emphasising, never worth claiming. */
 const ADJACENT: Record<string, string[]> = {
   FastAPI: ["Flask", "Django"], "CI/CD": ["GitHub Actions", "GitLab CI", "Jenkins", "CircleCI"],
@@ -71,7 +58,7 @@ export function createResumeOptimizer(options: ResumeOptimizerOptions) {
       const skills = profile.facts.filter((fact) => fact.kind === "skill" && fact.value.split(/\s+/).length <= 4);
       const evidenced = (term: Term, fact: CandidateFact) => evidences(term, fact);
       const status: ResumeTerm[] = terms.map((term) => {
-        const jobQuote = quote(jobText, term.job);
+        const jobQuote = quote(jobText, term.display);
         const proof = [...lines, ...skills].find((fact) => evidenced(term, fact));
         if (proof) return { term: term.display, status: "supported", cvEvidence: proof.value, jobQuote };
         const near = (ADJACENT[term.display] ?? []).map((name) => evidenceTerm(name)).flatMap((neighbour) => [...lines, ...skills].filter((fact) => evidenced(neighbour, fact)).slice(0, 1));
@@ -84,7 +71,7 @@ export function createResumeOptimizer(options: ResumeOptimizerOptions) {
         const related = status.filter((item) => item.status === "adjacent" && (ADJACENT[item.term] ?? []).some((name) => evidenced(evidenceTerm(name), line))).map((item) => item.term);
         if (!mirror.length && !related.length) continue;
         const first = byName.get(mirror[0] ?? related[0]!)!;
-        suggestions.push({ factId: line.id, before: line.value, mirror, related, keep: keepers(line.value), jobQuote: quote(jobText, first.job) });
+        suggestions.push({ factId: line.id, before: line.value, mirror, related, keep: keepers(line.value), jobQuote: quote(jobText, first.display) });
       }
       return {
         job: { id: job.id, title: job.title, company: job.company, url: job.url },
@@ -99,22 +86,8 @@ export function createResumeOptimizer(options: ResumeOptimizerOptions) {
   };
 }
 
-function jobTerms(jobText: string): Term[] {
-  const extra = EXTRA_TERMS.filter((term) => term.job.test(jobText));
-  const shared = detectRequirementTerms(jobText)
-    .filter((display) => display !== "RESTful services" || !extra.some((term) => term.display === "REST APIs"))
-    .filter((display) => !extra.some((term) => term.display.toLowerCase() === display.toLowerCase()))
-    .map((display) => evidenceTerm(display));
-  return [...shared, ...extra];
-}
-
-function evidenceTerm(display: string): Term {
-  const extra = EXTRA_TERMS.find((term) => term.display === display);
-  if (extra) return extra;
-  // "Go" is an ordinary English word; only the capitalised name counts.
-  const flags = display === "Go" ? "" : "i";
-  return { display, job: word(display, flags), evidence: [word(display, flags)] };
-}
+function jobTerms(jobText: string): Term[] { return detectRequirementTerms(jobText).map((display) => evidenceTerm(display)); }
+function evidenceTerm(display: string): Term { return { display }; }
 
 /**
  * Whether a resume fact proves a term. Vocabulary terms go through the shared reader that fit and recommendations
@@ -122,16 +95,13 @@ function evidenceTerm(display: string): Term {
  * until they join the vocabulary.
  */
 function evidences(term: Term, fact: CandidateFact): boolean {
-  if (!EXTRA_TERMS.includes(term) && isRequirementTerm(term.display)) {
-    const name = term.display.toLocaleLowerCase();
-    return fact.kind === "skill" ? matchesExactSkillEvidence(term.display, fact.value) || lineTerms(fact.value).has(name) : lineTerms(fact.value).has(name);
-  }
-  return term.evidence.some((pattern) => pattern.test(fact.value));
+  const name = term.display.toLocaleLowerCase();
+  return fact.kind === "skill" ? matchesExactSkillEvidence(term.display, fact.value) || lineTerms(fact.value).has(name) : lineTerms(fact.value).has(name);
 }
 
 /** The job sentence that names the term, short enough to quote. */
-function quote(text: string, pattern: RegExp): string {
-  const sentence = text.split(/(?<=[.!?])\s+|\n+/).find((part) => pattern.test(part)) ?? "";
+function quote(text: string, display: string): string {
+  const sentence = text.split(/(?<=[.!?])\s+|\n+/).find((part) => detectRequirementTerms(part).includes(display)) ?? "";
   return sentence.length > 200 ? `${sentence.slice(0, 197).trimEnd()}...` : sentence.trim();
 }
 

@@ -1,11 +1,11 @@
-export type TransferabilityKind = "backend_programming" | "frontend_programming" | "data_engineering" | "cloud_infrastructure";
+export type TransferabilityKind = "backend_programming" | "frontend_programming" | "data_engineering" | "cloud_infrastructure" | "delivery_tooling";
 
 interface RequirementDefinition {
   canonical: string;
   display: string;
   aliases?: string[];
   evidence: "exact_skill" | "fact_phrase";
-  matching?: { caseSensitive?: boolean; excludedPhrases?: string[]; excludedPatterns?: string[] };
+  matching?: { caseSensitive?: boolean; excludedPhrases?: string[]; excludedPatterns?: string[]; patterns?: string[] };
 }
 
 interface TransferabilityEdge {
@@ -26,7 +26,16 @@ const requirementDefinitions: RequirementDefinition[] = [
     ["docker", "Docker"], ["terraform", "Terraform"], ["kafka", "Kafka"], ["databricks", "Databricks"], ["redis", "Redis"],
     ["mongodb", "MongoDB"], ["linux", "Linux"], ["nosql", "NoSQL"], ["c++", "C++"], ["machine learning", "Machine learning"],
     ["jenkins", "Jenkins"], ["spring boot", "Spring Boot"],
+    ["fastapi", "FastAPI"], ["django", "Django"], ["gitlab", "GitLab"], ["github actions", "GitHub Actions"], ["sonarqube", "SonarQube"],
+    ["circleci", "CircleCI"],
   ]),
+  // Case-sensitive, and never lab glassware: pharma and lab postings say "volumetric flask".
+  exactSkill("flask", "Flask", undefined, { caseSensitive: true, excludedPhrases: ["volumetric flask", "conical flask", "erlenmeyer flask"] }),
+  // REST only in capitals ("the rest of our services" is not an API), up to two words before APIs or services
+  // ("RESTful backend APIs"). Never a bare "rest".
+  exactSkill("rest apis", "REST APIs", ["rest api", "restful api", "restful apis", "restful services", "rest services", "restful web services"], {
+    patterns: [String.raw`\b(?:REST|RESTful|Restful)(?:\s+[A-Za-z]+){0,2}?\s+(?:APIs?|[Ss]ervices)\b`],
+  }),
   exactSkill("react", "React", ["react.js", "reactjs"]),
   exactSkill("spring", "Spring", undefined, {
     excludedPatterns: [String.raw`\bspring(?:\s*[/,&-]\s*(?:fall|summer|winter))*\s+(?:semester\s+)?(?:19|20)\d{2}\b`],
@@ -39,12 +48,15 @@ const requirementDefinitions: RequirementDefinition[] = [
   phrase("high-volume messaging", "High-volume messaging"),
   phrase("streaming platforms", "Streaming platforms", ["streaming platform"]),
   phrase("transaction processing", "Transaction processing", ["transaction-processing"]),
-  phrase("restful services", "RESTful services"),
   phrase("microservices", "Microservices"),
 ];
 
-// Empty by default. Every future edge requires a durable rationale and public-behavior tests.
-const transferabilityEdges: TransferabilityEdge[] = [];
+// Every edge needs a durable rationale and public-behavior tests. Partial credit only: the requirement is still not
+// claimed, and the fit says which skill it rests on.
+const transferabilityEdges: TransferabilityEdge[] = [
+  { target: "fastapi", sources: ["flask", "django"], via: "backend_programming", rationale: "Python web frameworks with the same request/routing/ORM model; a Flask or Django engineer ramps on FastAPI in days." },
+  { target: "ci/cd", sources: ["github actions", "gitlab", "jenkins", "circleci"], via: "delivery_tooling", rationale: "Each is a CI/CD system: building pipelines in one is CI/CD experience under a product name." },
+];
 
 const definitionsByCanonical = new Map(requirementDefinitions.map((definition) => [definition.canonical, definition]));
 
@@ -115,11 +127,13 @@ export function requiresExactSkillEvidence(requirement: string): boolean {
   return definitionsByCanonical.get(requirement.toLocaleLowerCase())?.evidence === "exact_skill";
 }
 
-export function findTransferability(requirement: string, skills: Array<{ id: string; value: string }>): { via: TransferabilityKind; factIds: string[] } | undefined {
+/** Related evidence for a requirement through an edge: a skill entry or a CV line naming a source, read by the shared matcher. */
+export function findTransferability(requirement: string, facts: Array<{ id: string; value: string; kind?: string }>): { via: TransferabilityKind; factIds: string[] } | undefined {
   const edge = transferabilityEdges.find((candidate) => candidate.target === requirement.toLocaleLowerCase());
   if (!edge) return undefined;
-  const facts = skills.filter((skill) => edge.sources.includes(skill.value.toLocaleLowerCase()));
-  return facts.length ? { via: edge.via, factIds: facts.map((fact) => fact.id) } : undefined;
+  const evidences = (fact: { value: string; kind?: string }, source: string) => ((fact.kind === undefined || fact.kind === "skill") && matchesExactSkillEvidence(source, fact.value)) || lineTerms(fact.value).has(source);
+  const matched = facts.filter((fact) => edge.sources.some((source) => evidences(fact, source)));
+  return matched.length ? { via: edge.via, factIds: matched.map((fact) => fact.id) } : undefined;
 }
 
 function exactSkills(values: Array<[canonical: string, display: string]>): RequirementDefinition[] {
@@ -134,7 +148,13 @@ function phrase(canonical: string, display: string, aliases?: string[]): Require
   return { canonical, display, aliases, evidence: "fact_phrase" };
 }
 
+/** Stands in for a definition's own patterns in the term list, so they go through the same masks and longest match. */
+const PATTERN_TERM = "\u0000pattern";
 function matchingTerms(definition: RequirementDefinition): string[] {
+  if (definition.matching?.patterns) return [...matchingTermsPlain(definition), PATTERN_TERM];
+  return matchingTermsPlain(definition);
+}
+function matchingTermsPlain(definition: RequirementDefinition): string[] {
   const base = definition.matching?.caseSensitive ? [definition.display, ...(definition.aliases ?? [])] : [definition.canonical, ...(definition.aliases ?? [])];
   return [...new Set(base.flatMap((term) => [term, term.replace(/-/gu, " "), term.replace(/ /gu, "-")]))];
 }
@@ -143,6 +163,9 @@ function findOccurrences(value: string, term: string, definition: RequirementDef
   let searchable = value;
   for (const excluded of definition.matching?.excludedPhrases ?? []) searchable = maskMatches(searchable, new RegExp(escapeRegex(excluded), "giu"));
   for (const pattern of definition.matching?.excludedPatterns ?? []) searchable = maskMatches(searchable, new RegExp(pattern, "giu"));
+  if (term === PATTERN_TERM) {
+    return (definition.matching?.patterns ?? []).flatMap((pattern) => [...searchable.matchAll(new RegExp(pattern, "gu"))].map((match) => ({ definition, start: match.index, end: match.index + match[0].length, length: match[0].length })));
+  }
   const escaped = escapeRegex(term);
   const flags = definition.matching?.caseSensitive ? "gu" : "giu";
   const matches = searchable.matchAll(new RegExp(`(^|[^a-z0-9+#])(${escaped})(?=$|[^a-z0-9+#])`, flags));
