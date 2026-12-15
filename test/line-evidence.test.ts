@@ -88,6 +88,9 @@ test("Flask or Django is related evidence for FastAPI, never proof of it", async
   expect(result.supported).toEqual([]);
   expect(result.partiallySupported.map((item) => item.requirement)).toEqual(["FastAPI"]);
   expect(result.unsupported).toEqual([]);
+  const claims = result.assessment.reasons.map((reason) => reason.claim);
+  expect(claims).toContain("FastAPI is not on the resume; related backend programming evidence supports it in part");
+  expect(claims.join(" ")).not.toContain("FastAPI is supported");
 });
 
 test("a CI system named in a bullet is CI/CD evidence by relation; with none named, CI/CD stays a gap", async () => {

@@ -145,8 +145,15 @@ function explicitRequirementLabels(text: string): string[] {
 
 function assessmentReasons(job: Job, profile: CandidateProfile, matchingReasons: string[], risks: string[], supported: SupportedRequirement[], partial: PartiallySupportedRequirement[]): JobFitReason[] {
   const result: JobFitReason[] = [];
-  for (const item of [...supported, ...partial]) {
+  for (const item of supported) {
     result.push({ claim: `${item.requirement} is supported to the stated degree by resume evidence`, candidateFactIds: item.factIds, jobEvidence: jobDescriptionEvidence(job, item.requirement) });
+  }
+  // Partial credit never reads as support: it says what the resume shows instead.
+  for (const item of partial) {
+    const claim = item.via === "experience_below_requirement"
+      ? `${item.requirement} is partly supported: the resume shows less experience than the posting asks for`
+      : `${item.requirement} is not on the resume; related ${item.via.replace(/_/g, " ")} evidence supports it in part`;
+    result.push({ claim, candidateFactIds: item.factIds, jobEvidence: jobDescriptionEvidence(job, item.requirement) });
   }
   for (const reason of matchingReasons.filter((value) => value.includes("title") || value.startsWith("seniority"))) {
     const resumeGroundedIds = reason.startsWith("seniority")
