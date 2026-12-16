@@ -4,6 +4,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { discoverCommonCrawlSources } from "../src/common-crawl-discovery.ts";
 
+type Fetch = (input: string | URL) => Promise<Response>;
+/** A one-page index: the page-count question answers 1, every other request goes to the fake. */
+const onePage = (fetch: Fetch): Fetch => async (input) => new URL(String(input)).searchParams.has("showNumPages") ? Response.json({ pages: 1 }) : fetch(input);
+
 test("Common Crawl URL discovery canonicalizes ATS leads without promoting unknown identities", async () => {
   const directory = await mkdtemp(join(tmpdir(), "openings-common-crawl-"));
   const candidatesPath = join(directory, "candidates.json");
@@ -15,7 +19,7 @@ test("Common Crawl URL discovery canonicalizes ATS leads without promoting unkno
 
   const report = await discoverCommonCrawlSources(candidatesPath, reportPath, {
     country: "IN", registryPath,
-    fetch: async (input) => {
+    fetch: onePage(async (input) => {
       const url = String(input);
       if (url.endsWith("collinfo.json")) return Response.json([{ id: "CC-MAIN-TEST", "cdx-api": "https://index.test/CC-MAIN-TEST-index" }]);
       if (url.includes("jobs.lever.co")) return new Response([
@@ -26,7 +30,7 @@ test("Common Crawl URL discovery canonicalizes ATS leads without promoting unkno
       if (url.includes("myworkdayjobs")) return new Response(JSON.stringify({ url: "https://mastercard.wd1.myworkdayjobs.com/en-US/CorporateCareers/job/Pune-India/Engineer_R-1" }));
       if (url.includes("recruitee.com")) return new Response(JSON.stringify({ url: "https://transperfect.recruitee.com/o/software-engineer" }));
       return new Response("");
-    },
+    }),
   });
 
   expect(report).toEqual(expect.objectContaining({ country: "IN", urlsSeen: 6, sourcesFound: 5, alreadyKnown: 1, unresolved: 4, rejected: 0, truncated: false, registryAdded: 4 }));
@@ -81,9 +85,7 @@ test("a region with no captures is an empty pattern, not a failed run", async ()
     fetch: async (input) => {
       const url = String(input);
       if (url.endsWith("collinfo.json")) return Response.json([{ id: "CC-MAIN-TEST", "cdx-api": "https://index.test/CC-MAIN-TEST-index" }]);
-      if (url.includes("us2.oraclecloud.com")) {
-        return new Response(JSON.stringify({ url: "https://ebuu.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/1" }) + "\n");
-      }
+      if (url.includes("us2.oraclecloud.com")) return onePage(async () => new Response(JSON.stringify({ url: "https://ebuu.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/1" }) + "\n"))(input);
       return new Response("not found", { status: 404 });   // every other region is empty
     },
   });
@@ -111,7 +113,7 @@ test("one refused pattern does not discard the patterns that answered", async ()
     fetch: async (input) => {
       const url = String(input);
       if (url.endsWith("collinfo.json")) return Response.json([{ id: "T", "cdx-api": "https://index.test/T-index" }]);
-      if (url.includes("us2.oraclecloud.com")) return new Response(JSON.stringify({ url: "https://ebuu.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/1" }) + "\n");
+      if (url.includes("us2.oraclecloud.com")) return onePage(async () => new Response(JSON.stringify({ url: "https://ebuu.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/1" }) + "\n"))(input);
       return new Response("gateway timeout", { status: 504 });
     },
   });
@@ -129,4 +131,53 @@ test("a sweep where every pattern is refused is an error, not a quiet zero", asy
       ? Response.json([{ id: "T", "cdx-api": "https://index.test/T-index" }])
       : new Response("gateway timeout", { status: 504 }),
   })).rejects.toThrow(/refused every pattern/);
+});
+
+/** A paged index for Ashby: `pages` pages, page N holding board-N, with optional per-page status overrides. */
+function pagedAshby(pages: number, status: Record<number, number> = {}) {
+  const requests: URL[] = [];
+  const fetch: Fetch = async (input) => {
+    const url = new URL(String(input));
+    requests.push(url);
+    if (url.searchParams.has("showNumPages")) return Response.json({ pages, pageSize: 1, blocks: pages });
+    const page = Number(url.searchParams.get("page"));
+    if (status[page]) return new Response("gateway timeout", { status: status[page] });
+    return new Response(`${JSON.stringify({ url: `https://jobs.ashbyhq.com/board-${page}/abc` })}\n${JSON.stringify({ url: `https://jobs.ashbyhq.com/board-${page}` })}\n`);
+  };
+  return { requests, fetch };
+}
+async function sweepAshby(fetch: Fetch, maxPages?: number) {
+  const directory = await mkdtemp(join(tmpdir(), "openings-cc-pages-"));
+  await writeFile(join(directory, "candidates.json"), "[]");
+  return discoverCommonCrawlSources(join(directory, "candidates.json"), join(directory, "report.json"), {
+    provider: "ashby", indexUrl: "https://index.test/T-index", registryPath: join(directory, "leads.json"), retryDelayMs: 0, pageDelayMs: 0, maxPages, fetch,
+  });
+}
+
+test("a pattern spread over several index pages is read page by page, not cut off at the first answer", async () => {
+  const { requests, fetch } = pagedAshby(3);
+  const report = await sweepAshby(fetch);
+  expect(report.leads.map((lead) => lead.token).sort()).toEqual(["board-0", "board-1", "board-2"]);
+  expect(report.truncated).toBe(false);
+  const pageReads = requests.filter((url) => url.searchParams.has("page"));
+  expect(pageReads.map((url) => url.searchParams.get("page"))).toEqual(["0", "1", "2"]);
+  for (const url of pageReads) {
+    expect(url.searchParams.get("limit")).toBeNull();
+    expect(url.searchParams.get("filter")).toBe("status:200");
+  }
+});
+
+test("a pattern with more pages than the cap reads the cap and says it was truncated", async () => {
+  const { requests, fetch } = pagedAshby(5);
+  const report = await sweepAshby(fetch, 2);
+  expect(report.leads.map((lead) => lead.token).sort()).toEqual(["board-0", "board-1"]);
+  expect(report.truncatedPatterns).toEqual(["jobs.ashbyhq.com/*"]);
+  expect(requests.filter((url) => url.searchParams.has("page"))).toHaveLength(2);
+});
+
+test("a page that fails part-way keeps the pages already read, even when it is the provider's only pattern", async () => {
+  const { fetch } = pagedAshby(3, { 1: 504 });
+  const report = await sweepAshby(fetch);
+  expect(report.leads.map((lead) => lead.token)).toEqual(["board-0"]);
+  expect(report.failedPatterns).toEqual([{ pattern: "jobs.ashbyhq.com/*", status: 504 }]);
 });

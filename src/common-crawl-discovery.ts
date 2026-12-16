@@ -10,7 +10,14 @@ import { assertArtifactFile } from "./artifact-path.ts";
 type Fetch = (input: string | URL, init?: RequestInit) => Promise<Response>;
 interface Options {
   /** Backoff between index retries. Only set in tests, where real seconds are dead time. */
-  retryDelayMs?: number; country?: string; fetch?: Fetch; indexUrl?: string; registryPath?: string; provider?: Ats; indexRecordLimit?: number; sampleTokenLimit?: number; excludeTokens?: string[] }
+  retryDelayMs?: number;
+  /** Pause between page reads; the public index sheds load with 504s. Only lowered in tests. */
+  pageDelayMs?: number;
+  /** Pages read per pattern when walking the whole index (the default). Beyond it the pattern is reported truncated. */
+  maxPages?: number;
+  /** Set it and each pattern is one request capped at this many records instead of a full page walk (bounded Recruitee runs). */
+  indexRecordLimit?: number;
+  country?: string; fetch?: Fetch; indexUrl?: string; registryPath?: string; provider?: Ats; sampleTokenLimit?: number; excludeTokens?: string[] }
 interface Lead { sourceUrl: string; ats: string; token: string; discoveredFrom: { channel: "dataset"; reference: string } }
 interface Collection { id?: unknown; "cdx-api"?: unknown }
 
@@ -51,12 +58,18 @@ const providerPatterns: Record<Ats, string[]> = {
 const patterns = Object.values(providerPatterns).flat();
 export function commonCrawlPatterns(provider: Ats): readonly string[] { return providerPatterns[provider]; }
 const recordsPerPattern = 10_000;
+const defaultMaxPages = 25;
+
+type PatternRead = { lines: string[]; truncated: boolean; empty?: true; failedStatus?: number };
 
 export async function discoverCommonCrawlSources(candidatesPath: string, reportPath: string, options: Options = {}): Promise<CommonCrawlDiscoveryReport> {
   if (options.provider === "recruitee") await assertArtifactFile(reportPath);
   const country = options.country?.toUpperCase();
   if (country && !/^[A-Z]{2}$/.test(country)) throw new Error("country must be a two-letter code");
+  const bounded = options.indexRecordLimit !== undefined;
   const indexRecordLimit = options.indexRecordLimit ?? recordsPerPattern;
+  const maxPages = options.maxPages ?? defaultMaxPages;
+  if (!Number.isInteger(maxPages) || maxPages < 1) throw new Error("maxPages must be a positive integer");
   if (!Number.isInteger(indexRecordLimit) || indexRecordLimit < 1 || indexRecordLimit > recordsPerPattern) throw new Error(`indexRecordLimit must be an integer from 1 to ${recordsPerPattern}`);
   const sampleTokenLimit = options.sampleTokenLimit;
   if (sampleTokenLimit !== undefined && (!Number.isInteger(sampleTokenLimit) || sampleTokenLimit < 1 || sampleTokenLimit > indexRecordLimit)) throw new Error("sampleTokenLimit must be a positive integer no greater than indexRecordLimit");
@@ -73,33 +86,14 @@ export async function discoverCommonCrawlSources(candidatesPath: string, reportP
   let indexRecordsExamined = 0;
 
   for (const pattern of options.provider ? providerPatterns[options.provider] : patterns) {
-    const query = new URL(index);
-    query.searchParams.set("url", pattern);
-    query.searchParams.set("output", "json");
-    query.searchParams.set("filter", "status:200");
-    query.searchParams.set("collapse", "urlkey");
-    query.searchParams.set("fl", "url");
-    query.searchParams.set("limit", String(indexRecordLimit));
-    let response = await fetcher(query);
-    for (let attempt = 1; !response.ok && response.status >= 500 && attempt <= 3; attempt += 1) { // the index server sheds load with 502s; back off and retry
-      await response.body?.cancel().catch(() => undefined);
-      await new Promise((resolve) => setTimeout(resolve, attempt * (options.retryDelayMs ?? 5_000)));
-      response = await fetcher(query);
-    }
-    // The index answers 404 when a pattern matched nothing at all. That is an empty region, not a broken run.
-    if (response.status === 404) { await response.body?.cancel().catch(() => undefined); emptyPatterns.push(pattern); continue; }
-    // Anything else that survived the retries is this pattern's problem, not the run's. A sparse pattern asked
-    // for too many records times out (collapse and filter make the index do real work), and throwing there
-    // discarded every pattern that had already answered. A partial sweep is worth keeping; only a sweep where
-    // nothing at all succeeded is a failure.
-    if (!response.ok) {
-      await response.body?.cancel().catch(() => undefined);
-      failedPatterns.push({ pattern, status: response.status });
-      continue;
-    }
-    const lines = (await response.text()).split(/\r?\n/).filter(Boolean).slice(0, indexRecordLimit);
+    const read = await readPattern(fetcher, index, pattern, bounded ? indexRecordLimit : undefined, maxPages, options.retryDelayMs ?? 5_000, options.pageDelayMs ?? 1_500);
+    if (read.empty) { emptyPatterns.push(pattern); continue; }
+    // A refused pattern, or a page that failed partway, is reported and the sweep goes on. Throwing there discarded
+    // every pattern that had already answered; the pages already read are kept.
+    if (read.failedStatus !== undefined) failedPatterns.push({ pattern, status: read.failedStatus });
+    if (read.truncated) truncatedPatterns.push(pattern);
+    const lines = read.lines;
     indexRecordsExamined += lines.length;
-    if (lines.length >= indexRecordLimit) truncatedPatterns.push(pattern);
     for (const line of lines) {
       let value: unknown;
       try { value = JSON.parse(line); } catch { rejections.push({ value: line, reason: "invalid_index_record" }); continue; }
@@ -113,7 +107,7 @@ export async function discoverCommonCrawlSources(candidatesPath: string, reportP
 
   // Every pattern refused is a broken sweep, not an empty one, and must not be reported as a quiet zero.
   const attempted = options.provider ? providerPatterns[options.provider] : patterns;
-  if (failedPatterns.length === attempted.length && attempted.length > 0) {
+  if (failedPatterns.length === attempted.length && attempted.length > 0 && indexRecordsExamined === 0) {
     throw new Error(`Common Crawl index refused every pattern: ${failedPatterns.map((f) => `${f.pattern} HTTP ${f.status}`).join(", ")}`);
   }
 
@@ -142,6 +136,56 @@ export async function discoverCommonCrawlSources(candidatesPath: string, reportP
   });
   await atomicJson(reportPath, report);
   return report;
+}
+
+/**
+ * One pattern's index records. A capped read is one request (the index stops at the cap, and a capped answer is
+ * truncated). Otherwise the index says how many pages the pattern spans and each is read in turn: a single
+ * capped request saw only the first 10,000 records, which cut Ashby and Workday off part-way (Aug 2026 sweep).
+ */
+async function readPattern(fetcher: Fetch, index: string, pattern: string, limit: number | undefined, maxPages: number, retryDelayMs: number, pageDelayMs: number): Promise<PatternRead> {
+  const ask = async (params: Record<string, string>) => {
+    const query = new URL(index);
+    query.searchParams.set("url", pattern);
+    query.searchParams.set("output", "json");
+    for (const [key, value] of Object.entries(params)) query.searchParams.set(key, value);
+    let response = await fetcher(query);
+    for (let attempt = 1; !response.ok && response.status >= 500 && attempt <= 3; attempt += 1) { // the index server sheds load with 502s; back off and retry
+      await response.body?.cancel().catch(() => undefined);
+      await new Promise((resolve) => setTimeout(resolve, attempt * retryDelayMs));
+      response = await fetcher(query);
+    }
+    if (!response.ok) await response.body?.cancel().catch(() => undefined);
+    return response;
+  };
+  const records = { filter: "status:200", collapse: "urlkey", fl: "url" };
+  const linesOf = async (response: Response) => (await response.text()).split(/\r?\n/).filter(Boolean);
+
+  if (limit !== undefined) {
+    const response = await ask({ ...records, limit: String(limit) });
+    // The index answers 404 when a pattern matched nothing at all. That is an empty region, not a broken run.
+    if (response.status === 404) return { lines: [], truncated: false, empty: true };
+    if (!response.ok) return { lines: [], truncated: false, failedStatus: response.status };
+    const lines = (await linesOf(response)).slice(0, limit);
+    return { lines, truncated: lines.length >= limit };
+  }
+
+  const count = await ask({ showNumPages: "true" });
+  if (count.status === 404) return { lines: [], truncated: false, empty: true };
+  if (!count.ok) return { lines: [], truncated: false, failedStatus: count.status };
+  const value: unknown = await count.json().catch(() => undefined);
+  const pages = isRecord(value) ? value.pages : undefined;
+  if (typeof pages !== "number" || !Number.isInteger(pages) || pages < 0) return { lines: [], truncated: false, failedStatus: count.status };
+  if (pages === 0) return { lines: [], truncated: false, empty: true };
+  const lines: string[] = [];
+  for (let page = 0; page < Math.min(pages, maxPages); page += 1) {
+    if (page > 0) await new Promise((resolve) => setTimeout(resolve, pageDelayMs));
+    const response = await ask({ ...records, page: String(page) });
+    if (response.status === 404) continue; // collapse and filter can leave a page with nothing
+    if (!response.ok) return { lines, truncated: pages > maxPages, failedStatus: response.status };
+    lines.push(...await linesOf(response));
+  }
+  return { lines, truncated: pages > maxPages };
 }
 
 async function latestIndex(fetcher: Fetch): Promise<string> {
