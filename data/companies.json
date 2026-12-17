@@ -139148,5 +139148,212 @@
       "payloadVersion": "oracle-recruiting-ce:v1",
       "jobCount": 655
     }
+  },
+  "arcadis": {
+    "name": "Arcadis",
+    "ats": "oraclecloud",
+    "token": "ebcs.fa.em2.oraclecloud.com/CX_1",
+    "companyDomain": "arcadis.com",
+    "sourceUrl": "https://ebcs.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:39:00.140673+00:00",
+      "canonicalSourceUrl": "https://ebcs.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+      "observedCompanyName": "Arcadis",
+      "identityEvidence": "job_content",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 1000
+    }
+  },
+  "oceaneering": {
+    "name": "Oceaneering International",
+    "ats": "oraclecloud",
+    "token": "ebfr.fa.us2.oraclecloud.com/jobs",
+    "companyDomain": "oceaneering.com",
+    "sourceUrl": "https://ebfr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobs/requisitions",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:39:00.140673+00:00",
+      "canonicalSourceUrl": "https://ebfr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobs/requisitions",
+      "observedCompanyName": "Oceaneering International",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 283
+    }
+  },
+  "onity-group": {
+    "name": "Onity Group",
+    "ats": "oraclecloud",
+    "token": "ebhz.fa.us2.oraclecloud.com/Onity",
+    "companyDomain": "onitygroup.com",
+    "sourceUrl": "https://ebhz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Onity/requisitions",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:39:00.140673+00:00",
+      "canonicalSourceUrl": "https://ebhz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Onity/requisitions",
+      "observedCompanyName": "Onity Group",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 7
+    }
+  },
+  "dnv": {
+    "name": "DNV",
+    "ats": "oraclecloud",
+    "token": "ecyq.fa.em2.oraclecloud.com/CX_1",
+    "companyDomain": "dnv.com",
+    "sourceUrl": "https://ecyq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:39:00.140673+00:00",
+      "canonicalSourceUrl": "https://ecyq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+      "observedCompanyName": "DNV",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 237
+    }
+  },
+  "yum-brands": {
+    "name": "Yum! Brands",
+    "ats": "oraclecloud",
+    "token": "eczd.fa.us2.oraclecloud.com/CX_1",
+    "companyDomain": "yum.com",
+    "sourceUrl": "https://eczd.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:39:00.140673+00:00",
+      "canonicalSourceUrl": "https://eczd.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+      "observedCompanyName": "Yum! Brands",
+      "identityEvidence": "job_content",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 147
+    }
+  },
+  "icu-medical": {
+    "name": "ICU Medical",
+    "ats": "oraclecloud",
+    "token": "eduu.fa.us2.oraclecloud.com/CX_1",
+    "companyDomain": "icumed.com",
+    "sourceUrl": "https://eduu.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:39:00.140673+00:00",
+      "canonicalSourceUrl": "https://eduu.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+      "observedCompanyName": "ICU Medical",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 106
+    }
+  },
+  "galadari-brothers": {
+    "name": "Galadari Brothers",
+    "ats": "oraclecloud",
+    "token": "efcs.fa.em3.oraclecloud.com/CX_1",
+    "companyDomain": "galadaribrothers.com",
+    "sourceUrl": "https://efcs.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:39:00.140673+00:00",
+      "canonicalSourceUrl": "https://efcs.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+      "observedCompanyName": "Galadari Brothers",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 35
+    }
+  },
+  "first-abu-dhabi-bank": {
+    "name": "First Abu Dhabi Bank",
+    "ats": "oraclecloud",
+    "token": "ehjd.fa.em2.oraclecloud.com/fabCareers",
+    "companyDomain": "bankfab.com",
+    "sourceUrl": "https://ehjd.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/fabCareers/requisitions",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:39:00.140673+00:00",
+      "canonicalSourceUrl": "https://ehjd.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/fabCareers/requisitions",
+      "observedCompanyName": "First Abu Dhabi Bank",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 98
+    }
+  },
+  "garrett-motion": {
+    "name": "Garrett Motion",
+    "ats": "oraclecloud",
+    "token": "ehth.fa.em2.oraclecloud.com/CX_2001",
+    "companyDomain": "garrettmotion.com",
+    "sourceUrl": "https://ehth.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/requisitions",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:39:00.140673+00:00",
+      "canonicalSourceUrl": "https://ehth.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/requisitions",
+      "observedCompanyName": "Garrett Motion",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 76
+    }
   }
 }
