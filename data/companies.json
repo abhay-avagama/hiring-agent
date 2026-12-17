@@ -139355,5 +139355,205 @@
       "payloadVersion": "oracle-recruiting-ce:v1",
       "jobCount": 76
     }
+  },
+  "bdo-usa": {
+    "name": "BDO USA",
+    "ats": "oraclecloud",
+    "token": "ebqb.fa.us2.oraclecloud.com/CX_1",
+    "companyDomain": "bdo.com",
+    "sourceUrl": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:50:49.953726+00:00",
+      "canonicalSourceUrl": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+      "observedCompanyName": "BDO USA",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 600
+    }
+  },
+  "bdo-usa-campus": {
+    "name": "BDO USA (Campus)",
+    "ats": "oraclecloud",
+    "token": "ebqb.fa.us2.oraclecloud.com/CX_1001",
+    "companyDomain": "bdo.com",
+    "sourceUrl": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/requisitions",
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:50:49.953726+00:00",
+      "canonicalSourceUrl": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/requisitions",
+      "observedCompanyName": "BDO USA (Campus)",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 50
+    }
+  },
+  "bluemercury": {
+    "name": "Bluemercury",
+    "ats": "oraclecloud",
+    "token": "ebwh.fa.us2.oraclecloud.com/CX_4001",
+    "companyDomain": "bluemercury.com",
+    "sourceUrl": "https://ebwh.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/requisitions",
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:50:49.953726+00:00",
+      "canonicalSourceUrl": "https://ebwh.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/requisitions",
+      "observedCompanyName": "Bluemercury",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 296
+    }
+  },
+  "shaner-hotels": {
+    "name": "Shaner Hotels",
+    "ats": "oraclecloud",
+    "token": "ebwv.fa.us2.oraclecloud.com/CX_1",
+    "companyDomain": "shanercorp.com",
+    "sourceUrl": "https://ebwv.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:50:49.953726+00:00",
+      "canonicalSourceUrl": "https://ebwv.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+      "observedCompanyName": "Shaner Hotels",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 279
+    }
+  },
+  "michael-baker-international": {
+    "name": "Michael Baker International",
+    "ats": "oraclecloud",
+    "token": "ebxs.fa.us2.oraclecloud.com/CX_2",
+    "companyDomain": "mbakerintl.com",
+    "sourceUrl": "https://ebxs.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/requisitions",
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:50:49.953726+00:00",
+      "canonicalSourceUrl": "https://ebxs.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/requisitions",
+      "observedCompanyName": "Michael Baker International",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 279
+    }
+  },
+  "adventist-health": {
+    "name": "Adventist Health",
+    "ats": "oraclecloud",
+    "token": "ecvz.fa.us2.oraclecloud.com/CX_1",
+    "companyDomain": "adventisthealth.org",
+    "sourceUrl": "https://ecvz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:50:49.953726+00:00",
+      "canonicalSourceUrl": "https://ecvz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+      "observedCompanyName": "Adventist Health",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 1000
+    }
+  },
+  "invited": {
+    "name": "Invited",
+    "ats": "oraclecloud",
+    "token": "ecwl.fa.us2.oraclecloud.com/CX",
+    "companyDomain": "invitedclubs.com",
+    "sourceUrl": "https://ecwl.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/requisitions",
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:50:49.953726+00:00",
+      "canonicalSourceUrl": "https://ecwl.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/requisitions",
+      "observedCompanyName": "Invited",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 600
+    }
+  },
+  "estes-express-lines": {
+    "name": "Estes Express Lines",
+    "ats": "oraclecloud",
+    "token": "ecwr.fa.us2.oraclecloud.com/work4estes",
+    "companyDomain": "estes-express.com",
+    "sourceUrl": "https://ecwr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/work4estes/requisitions",
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:50:49.953726+00:00",
+      "canonicalSourceUrl": "https://ecwr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/work4estes/requisitions",
+      "observedCompanyName": "Estes Express Lines",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 387
+    }
+  },
+  "pike-corporation": {
+    "name": "Pike Corporation",
+    "ats": "oraclecloud",
+    "token": "edyo.fa.us2.oraclecloud.com/CX",
+    "companyDomain": "pike.com",
+    "sourceUrl": "https://edyo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/requisitions",
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:50:49.953726+00:00",
+      "canonicalSourceUrl": "https://edyo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/requisitions",
+      "observedCompanyName": "Pike Corporation",
+      "identityEvidence": "job_content",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 600
+    }
+  },
+  "vanderbilt-university": {
+    "name": "Vanderbilt University",
+    "ats": "oraclecloud",
+    "token": "ecsr.fa.us2.oraclecloud.com/CX_1",
+    "companyDomain": "vanderbilt.edu",
+    "sourceUrl": "https://ecsr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:50:49.953726+00:00",
+      "canonicalSourceUrl": "https://ecsr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+      "observedCompanyName": "Vanderbilt University",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 141
+    }
   }
 }
