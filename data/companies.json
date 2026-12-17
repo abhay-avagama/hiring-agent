@@ -115141,21 +115141,26 @@
     }
   },
   "standardchartered": {
-    "name": "Standardchartered",
-    "ats": "workable",
-    "token": "standardchartered",
-    "sourceUrl": "https://apply.workable.com/standardchartered/",
+    "name": "Standard Chartered",
+    "ats": "successfactors",
+    "token": "jobs.standardchartered.com",
+    "companyDomain": "sc.com",
+    "sourceUrl": "https://jobs.standardchartered.com/search/",
+    "cohorts": [
+      "IN"
+    ],
     "discoveredFrom": {
-      "channel": "directory",
-      "reference": "workable:standardchartered"
+      "channel": "career_page",
+      "reference": "https://www.sc.com/en/careers/"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
-      "payloadVersion": "workable:directory",
-      "jobCount": 0,
-      "checkedAt": "2026-10-06T12:36:33.903798+00:00",
-      "canonicalSourceUrl": "https://apply.workable.com/standardchartered/"
+      "checkedAt": "2026-12-17T19:25:33.542173+00:00",
+      "canonicalSourceUrl": "https://jobs.standardchartered.com/search/",
+      "observedCompanyName": "Standard Chartered",
+      "identityEvidence": "company_site",
+      "contentType": "application/xml",
+      "payloadVersion": "successfactors-sitemap:v1",
+      "jobCount": 1079
     }
   },
   "startuphr": {
@@ -139109,6 +139114,75 @@
       "jobCount": 9,
       "checkedAt": "2026-12-17T19:16:08.559Z",
       "canonicalSourceUrl": "https://jobs.ashbyhq.com/dayhoff-labs"
+    }
+  },
+  "deloitte-south-asia": {
+    "name": "Deloitte South Asia",
+    "ats": "successfactors",
+    "token": "southasiacareers.deloitte.com",
+    "companyDomain": "deloitte.com",
+    "sourceUrl": "https://southasiacareers.deloitte.com/search/",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "career_page",
+      "reference": "https://www.deloitte.com/in/en/careers.html"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:25:33.542173+00:00",
+      "canonicalSourceUrl": "https://southasiacareers.deloitte.com/search/",
+      "observedCompanyName": "Deloitte South Asia",
+      "identityEvidence": "company_site",
+      "contentType": "application/xml",
+      "payloadVersion": "successfactors-sitemap:v1",
+      "jobCount": 2468
+    }
+  },
+  "birlasoft": {
+    "name": "Birlasoft",
+    "ats": "successfactors",
+    "token": "jobs.birlasoft.com",
+    "companyDomain": "birlasoft.com",
+    "sourceUrl": "https://jobs.birlasoft.com/search/",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "career_page",
+      "reference": "https://www.birlasoft.com/careers"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:25:33.542173+00:00",
+      "canonicalSourceUrl": "https://jobs.birlasoft.com/search/",
+      "observedCompanyName": "Birlasoft",
+      "identityEvidence": "company_site",
+      "contentType": "application/xml",
+      "payloadVersion": "successfactors-sitemap:v1",
+      "jobCount": 619
+    }
+  },
+  "nokia": {
+    "name": "Nokia",
+    "ats": "oraclecloud",
+    "token": "fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/CX_1",
+    "companyDomain": "nokia.com",
+    "sourceUrl": "https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "career_page",
+      "reference": "https://jobs.nokia.com/"
+    },
+    "verification": {
+      "checkedAt": "2026-12-17T19:25:33.542173+00:00",
+      "canonicalSourceUrl": "https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+      "observedCompanyName": "Nokia",
+      "identityEvidence": "company_site",
+      "contentType": "application/json",
+      "payloadVersion": "oracle-recruiting-ce:v1",
+      "jobCount": 655
     }
   }
 }
