@@ -121,6 +121,11 @@ test("Oracle Cloud Recruiting resolves a career site, pages newest first, and st
   const { resolveProviderSource, providerSpec } = await import("../src/providers.ts");
   const resolved = resolveProviderSource("https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions");
   expect(resolved).toEqual(expect.objectContaining({ ats: "oraclecloud", token: "jpmc.fa.oraclecloud.com/CX_1" }));
+  // JPMorgan moved CX_1 -> CX_1001 in Dec 2026: the site code is read from the link, never assumed.
+  expect(resolveProviderSource("https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210620456")?.token).toBe("jpmc.fa.oraclecloud.com/CX_1001");
+  expect(resolveProviderSource("https://ehpv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/requisitions")?.structuredEndpoint).toContain("siteNumber=CX_2001");
+  expect(resolveProviderSource("https://hdjq.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?siteNumber=CX_5001")?.token).toBe("hdjq.fa.us2.oraclecloud.com/CX_5001");
+  expect(resolveProviderSource("https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/requisitions")).toBeNull(); // no code: no guess
   const spec = providerSpec("oraclecloud")!;
   const today = new Date().toISOString().slice(0, 10);
   const old = new Date(Date.now() - 90 * 86_400_000).toISOString().slice(0, 10);
