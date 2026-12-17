@@ -1,7 +1,9 @@
 import excludedData from "../data/excluded.json" with { type: "json" };
 import { atomicJson } from "./atomic-file.ts";
+import { fetchSourceJobs } from "./catalog.ts";
 import { readEnrichmentRegistry, mergeEnrichmentLeads, type EnrichmentLead, type LeadAttempt } from "./enrichment-registry.ts";
 import { withFileLock } from "./file-lock.ts";
+import { isEligibleForCountry } from "./locations.ts";
 import { providerSpec } from "./providers.ts";
 import { resolveSource } from "./source-verification.ts";
 import type { Ats, Company, SourceVerification } from "./types.ts";
@@ -35,6 +37,8 @@ export interface BoardVerificationOptions {
   timeoutMs?: number;
   /** Days before a board that permanently failed is probed again. */
   cooldownDays?: number;
+  /** Keep a board only when one of its jobs is eligible for one of these countries (ISO codes, e.g. IN, US). */
+  requireCountries?: string[];
 }
 
 export interface BoardVerificationReport {
@@ -44,7 +48,7 @@ export interface BoardVerificationReport {
   skipped: { inCatalog: number; coolingDown: number; unsupported: number; deferred: number; excluded: number };
   verified: number;
   added: string[];
-  rejected: Array<{ sourceKey: string; reason: "unreachable" | "invalid_payload" | "empty_board" | "duplicate_slug"; detail: string }>;
+  rejected: Array<{ sourceKey: string; reason: "unreachable" | "invalid_payload" | "empty_board" | "duplicate_slug" | "no_country_jobs"; detail: string }>;
   catalogSize: number;
 }
 
@@ -95,6 +99,16 @@ export async function verifyBoards(registryPath: string, catalogPath: string, op
           const probe = await probeBoard(lead, fetcher, timeoutMs);
           const name = probe.providerName || lead.companyMatches[0]?.companyName || humanize(lead.token);
           const source = resolveSource(lead.sourceUrl)!;
+          // A board that answers is not yet a board worth crawling: most Common Crawl leads are small boards with no
+          // India or US role, and each one costs the crawl a request every cycle. The probe reads only the listing,
+          // so the gate crawls the board once with the crawler's own code and asks the same question search does.
+          let cohorts: string[] | undefined;
+          if (options.requireCountries?.length) {
+            const jobs = await fetchSourceJobs({ slug: lead.token, name, ats: lead.ats, token: source.token } as Company, fetcher, AbortSignal.timeout(timeoutMs * 4));
+            const found = options.requireCountries.filter((code) => jobs.some((job) => isEligibleForCountry(job, code)));
+            if (!found.length) throw new BoardError("no_country_jobs", `No job eligible for ${options.requireCountries.join(" or ")} in ${jobs.length}`);
+            if (found.includes("IN")) cohorts = ["IN"];
+          }
           const slug = uniqueSlug(lead, usedSlugs);
           if (!slug) {
             rejected.push({ sourceKey: lead.sourceKey, reason: "duplicate_slug", detail: `Catalog slug already used for ${lead.token}` });
@@ -103,7 +117,7 @@ export async function verifyBoards(registryPath: string, catalogPath: string, op
           }
           usedSlugs.add(slug);
           catalog[slug] = {
-            name, ats: lead.ats, token: source.token, sourceUrl: source.canonicalSourceUrl,
+            name, ats: lead.ats, token: source.token, sourceUrl: source.canonicalSourceUrl, ...(cohorts ? { cohorts } : {}),
             discoveredFrom: lead.discoveredFrom[0] ?? { channel: "dataset", reference: registryPath },
             verification: { observedCompanyName: name, identityEvidence: "provider_board", contentType: probe.contentType, payloadVersion: probe.payloadVersion, jobCount: probe.jobCount, checkedAt: attemptedAt, canonicalSourceUrl: source.canonicalSourceUrl },
           };
@@ -136,7 +150,7 @@ export function looksLikeTestBoard(token: string): boolean {
 }
 
 class BoardError extends Error {
-  constructor(readonly reason: "unreachable" | "invalid_payload" | "empty_board", message: string) { super(message); }
+  constructor(readonly reason: "unreachable" | "invalid_payload" | "empty_board" | "no_country_jobs", message: string) { super(message); }
 }
 
 async function probeBoard(lead: EnrichmentLead, fetcher: Fetch, timeoutMs: number): Promise<{ providerName: string; contentType: string; payloadVersion: string; jobCount: number }> {

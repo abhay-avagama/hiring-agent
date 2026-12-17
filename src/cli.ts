@@ -41,7 +41,7 @@ Usage:
   openings snapshot export [--input FILE] [--output-dir PATH]
   openings coverage report --country CODE [--snapshot FILE] [--catalog FILE] [--candidates FILE] [--registry FILE] [--output FILE] [--as-of ISO]
   openings sources discover-subdomains SEEDS.json [--output FILE] [--limit N] [--delay-ms N] [--report FILE]
-  openings sources verify-boards REGISTRY.json [--output FILE] [--limit N] [--concurrency N] [--report FILE]
+  openings sources verify-boards REGISTRY.json [--output FILE] [--limit N] [--concurrency N] [--report FILE] [--require-country CODE]...
   openings sources verify CANDIDATES.json [--output FILE] [--state-file FILE] [--concurrency N] [--workday-concurrency N] [--limit N] [--require-country CODE] [--registry FILE] [--retry-deferred]
   openings sources discover FEED.json [--country CODE] [--registry FILE] [--output FILE] [--catalog FILE] [--report FILE]
   openings sources discover-yc --country CODE [--registry FILE] [--output FILE] [--catalog FILE] [--report FILE]
@@ -333,7 +333,7 @@ export async function run(args: string[]): Promise<number> {
     if (rest[0] === "verify-boards") {
       const parsed = parseVerifyBoards(rest.slice(1));
       if (typeof parsed === "string") return fail(parsed);
-      const report = await verifyBoards(parsed.registry, parsed.output, { limit: parsed.limit, concurrency: parsed.concurrency });
+      const report = await verifyBoards(parsed.registry, parsed.output, { limit: parsed.limit, concurrency: parsed.concurrency, requireCountries: parsed.requireCountries });
       if (parsed.report) await atomicJson(parsed.report, report);
       console.log(JSON.stringify(report, null, 2));
       return 0;
@@ -745,22 +745,24 @@ function parseDiscoverSubdomains(args: string[]): { seeds: string; output: strin
   return { seeds, output, limit, delayMs, report };
 }
 
-function parseVerifyBoards(args: string[]): { registry: string; output: string; limit?: number; concurrency?: number; report?: string } | string {
+function parseVerifyBoards(args: string[]): { registry: string; output: string; limit?: number; concurrency?: number; report?: string; requireCountries: string[] } | string {
   const registry = args[0];
   if (!registry || registry.startsWith("--")) return "sources verify-boards requires a registry JSON file";
   let output = "data/companies.json";
   let limit: number | undefined;
   let concurrency: number | undefined;
   let report: string | undefined;
+  const requireCountries: string[] = [];
   for (let index = 1; index < args.length; index += 1) {
     const arg = args[index];
-    if (arg === "--output") output = args[++index] ?? output;
+    if (arg === "--require-country") { const code = parseCountry(args[++index]); if (!code) return "--require-country requires a two-letter country code"; requireCountries.push(code); }
+    else if (arg === "--output") output = args[++index] ?? output;
     else if (arg === "--report") report = args[++index];
     else if (arg === "--limit") { limit = Number(args[++index]); if (!Number.isInteger(limit) || limit < 1) return "--limit must be a positive integer"; }
     else if (arg === "--concurrency") { concurrency = Number(args[++index]); if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 50) return "--concurrency must be an integer from 1 to 50"; }
     else return `Unknown option: ${arg}`;
   }
-  return { registry, output, limit, concurrency, report };
+  return { registry, output, limit, concurrency, report, requireCountries };
 }
 
 function parseSourceVerification(args: string[]) {

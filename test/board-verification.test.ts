@@ -137,3 +137,32 @@ test("the shipped catalog holds no excluded board, and sources verify refuses on
   const result = await verifyCandidates([{ companyName: "EXL", companyDomain: "exlservice.com", sourceUrl: "https://fa-ewjt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/requisitions", discoveredFrom: { channel: "career_page", reference: "https://www.exlservice.com/careers" } }], { fetch: async () => { throw new Error("must not be fetched"); } } as never);
   expect(result.rejected.map((entry) => entry.reason)).toEqual(["excluded"]);
 });
+
+test("--require-country keeps a board only when one of its jobs is eligible there, and cools the rest down", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "boards-country-"));
+  const registry = join(dir, "leads.json"); const catalog = join(dir, "companies.json");
+  await writeFile(registry, JSON.stringify({ version: 1, updatedAt: "2026-12-01T00:00:00.000Z", leads: [
+    lead("greenhouse", "punehq", "https://job-boards.greenhouse.io/punehq"),
+    lead("greenhouse", "nyshop", "https://job-boards.greenhouse.io/nyshop"),
+    lead("greenhouse", "berlinonly", "https://job-boards.greenhouse.io/berlinonly"),
+  ] }));
+  await writeFile(catalog, "{}");
+  const job = (id: number, location: string) => ({ id, title: "Engineer", company_name: "Co", location: { name: location }, absolute_url: `https://job-boards.greenhouse.io/x/jobs/${id}`, updated_at: "2026-12-01T00:00:00Z", content: "Build things." });
+  const fetch = async (input: string | URL) => {
+    const url = String(input);
+    if (url.includes("punehq")) return Response.json({ jobs: [job(1, "Pune, Maharashtra, India")] });
+    if (url.includes("nyshop")) return Response.json({ jobs: [job(2, "New York, NY, United States")] });
+    if (url.includes("berlinonly")) return Response.json({ jobs: [job(3, "Berlin, Germany")] });
+    return new Response("unexpected", { status: 500 });
+  };
+  const report = await verifyBoards(registry, catalog, { now: () => new Date("2026-12-18T00:00:00.000Z"), fetch, requireCountries: ["IN", "US"] });
+  expect(report.added).toEqual(["nyshop", "punehq"]);
+  expect(report.rejected.map((entry) => [entry.sourceKey, entry.reason])).toEqual([["greenhouse:berlinonly", "no_country_jobs"]]);
+  const written = JSON.parse(await readFile(catalog, "utf8")) as Record<string, { cohorts?: string[] }>;
+  expect(written.punehq?.cohorts).toEqual(["IN"]);
+  expect(written.nyshop?.cohorts).toBeUndefined();
+  // The rejected board waits out the cooldown instead of being crawled again the next night.
+  const again = await verifyBoards(registry, catalog, { now: () => new Date("2026-12-19T00:00:00.000Z"), fetch, requireCountries: ["IN", "US"] });
+  expect(again.selected).toBe(0);
+  expect(again.skipped.coolingDown).toBe(1);
+});
