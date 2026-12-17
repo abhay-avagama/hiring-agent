@@ -113,11 +113,23 @@ const US_STATE_PREFIX = /^([A-Z]{2})\s*-\s*(?=[A-Za-z])/;
  */
 const US_COUNTRY_STATE_PREFIX = /^US\s*-\s*([A-Z]{2})\s*-\s*(?=[A-Za-z0-9])/;
 
+/**
+ * US places written without a country or a two-letter state: "Springfield, Massachusetts", "San Francisco", "New York
+ * City". About 44,000 live roles (Dec 2026) carried no country at all because of this, so no US search could find them.
+ * Georgia is left out (a country too); the metros are ones no other country shares a name with (San Jose is
+ * Costa Rica's capital, Birmingham and Cambridge are British).
+ */
+const US_STATE_NAMES = /\b(Jersey City|Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming)\b/g;
+const US_METROS = /\b(San Francisco|SF Bay Area|Bay Area|Silicon Valley|New York City|NYC|Brooklyn|Manhattan|Boston|Seattle|Chicago|Los Angeles|San Diego|Palo Alto|Mountain View|Sunnyvale|Menlo Park|Redwood City|Santa Clara|Cupertino|Austin|Denver|Atlanta|Philadelphia|Pittsburgh|Miami|Dallas|Houston|Phoenix|Salt Lake City|Nashville|Raleigh|Minneapolis|Detroit)\b/i;
+
 function detectCountries(location: string): string[] {
   const byName: string[] = [];
   const byCode: string[] = [];
+  // "New Mexico", "New Jersey" and Jersey City are American, not Mexico and Jersey: country names are read with them taken out.
+  const withoutStates = location.replace(US_STATE_NAMES, " ");
+  const namesUsState = withoutStates !== location;
   for (const rule of countryRules()) {
-    if (rule.location.test(location)) byName.push(rule.code);
+    if (rule.location.test(withoutStates)) byName.push(rule.code);
     else if (rule.codeLocation.test(location)) byCode.push(rule.code);
   }
   // "Indianapolis, IN" is Indiana, not India: a bare code in the US "City, ST" position is a state unless a country name
@@ -131,6 +143,7 @@ function detectCountries(location: string): string[] {
   if (byName.includes("US")) return [...new Set([...byName, ...byCode.filter((code) => !US_STATE_CODES.has(code))])];
   // "Hyderabad, TG, India": a bare code next to a named India is an Indian state (TG Telangana, KA Karnataka), not Togo or Kazakhstan.
   if (byName.includes("IN") || INDIA_PATTERN.test(location)) return [...new Set([...byName, ...byCode.filter((code) => !INDIA_STATE_CODES.has(code))])];
+  if (byName.length === 0 && byCode.length === 0 && (namesUsState || US_METROS.test(location))) return ["US"];
   return [...new Set([...byName, ...byCode])];
 }
 

@@ -59,3 +59,20 @@ test("genuinely Indian locations are still India", () => {
     expect(classifyJob(job(location)).eligibleCountries).toContain("IN");
   }
 });
+
+test("US places written without a country or state code are the United States", () => {
+  for (const location of ["San Francisco", "New York City", "Greater Seattle Area", "Springfield, Massachusetts", "Austin, Texas",
+                          "Albuquerque, New Mexico", "Newark, New Jersey", "Seattle, Washington", "Boston", "Palo Alto"]) {
+    expect(classifyJob(job(location)).eligibleCountries).toEqual(["US"]);
+  }
+  // A named country still wins, and shared or foreign names stay what they were.
+  expect(classifyJob(job("Mexico City, Mexico")).eligibleCountries).toEqual(["MX"]);
+  expect(classifyJob(job("Tbilisi, Georgia")).eligibleCountries).toEqual(["GE"]);
+  expect(classifyJob(job("San Jose, Costa Rica")).eligibleCountries).toEqual(["CR"]);
+  expect(classifyJob(job("London")).eligibleCountries).toEqual([]);
+  expect(classifyJob(job("Bengaluru")).eligibleCountries).toEqual(["IN"]);
+  expect(classifyJob(job("Indiana")).eligibleCountries).toEqual(["US"]);
+  expect(classifyJob(job("Toronto, Ontario")).eligibleCountries).toEqual([]);
+  expect(classifyJob(job("Jersey City, NJ")).eligibleCountries).toEqual(["US"]);
+  expect(classifyJob(job("Saint Helier, Jersey")).eligibleCountries).toEqual(["JE"]);
+});
