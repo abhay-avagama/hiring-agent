@@ -114924,24 +114924,6 @@
       "canonicalSourceUrl": "https://apply.workable.com/nykaa/"
     }
   },
-  "persistent-systems": {
-    "name": "Persistent Systems",
-    "ats": "workable",
-    "token": "persistent-systems",
-    "sourceUrl": "https://apply.workable.com/persistent-systems/",
-    "discoveredFrom": {
-      "channel": "directory",
-      "reference": "workable:persistent-systems"
-    },
-    "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
-      "payloadVersion": "workable:directory",
-      "jobCount": 0,
-      "checkedAt": "2026-10-06T12:36:33.903798+00:00",
-      "canonicalSourceUrl": "https://apply.workable.com/persistent-systems/"
-    }
-  },
   "planys": {
     "name": "Planys",
     "ats": "workable",
@@ -115120,24 +115102,6 @@
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://apply.workable.com/smartsoc/"
-    }
-  },
-  "sonata-software": {
-    "name": "Sonata Software",
-    "ats": "workable",
-    "token": "sonata-software",
-    "sourceUrl": "https://apply.workable.com/sonata-software/",
-    "discoveredFrom": {
-      "channel": "directory",
-      "reference": "workable:sonata-software"
-    },
-    "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
-      "payloadVersion": "workable:directory",
-      "jobCount": 0,
-      "checkedAt": "2026-10-06T12:36:33.903798+00:00",
-      "canonicalSourceUrl": "https://apply.workable.com/sonata-software/"
     }
   },
   "standardchartered": {

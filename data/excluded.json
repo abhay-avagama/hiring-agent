@@ -199,6 +199,7 @@
     {"ats": "workday", "token": "vishay.wd3.myworkdayjobs.com/vishay/VishayCareers", "name": "Vishay", "reason": "terms", "detail": "Terms unreadable.", "excludedAt": "2026-12-03"},
     {"ats": "successfactors", "token": "careers.mccormick.com", "name": "McCormick", "reason": "terms", "detail": "Terms of use bar automated means, robots, spiders and scrapers without prior permission.", "excludedAt": "2026-12-07"},
     {"ats": "successfactors", "token": "careers.hcltech.com", "name": "HCLTech", "reason": "terms", "detail": "Terms bar manual or automated software that crawls or spiders any web page.", "excludedAt": "2026-12-18"},
-    {"ats": "oraclecloud", "token": "edbz.fa.us2.oraclecloud.com/CX", "name": "Texas Instruments", "reason": "terms", "detail": "Terms bar data mining, robots and similar scraping or extraction methods.", "excludedAt": "2026-12-18"}
+    {"ats": "oraclecloud", "token": "edbz.fa.us2.oraclecloud.com/CX", "name": "Texas Instruments", "reason": "terms", "detail": "Terms bar data mining, robots and similar scraping or extraction methods.", "excludedAt": "2026-12-18"},
+    {"ats": "eightfold", "token": "careers.qualcomm.com|qualcomm.com", "name": "Qualcomm", "reason": "terms", "detail": "Terms s.7.2 bars extracting the Platform's information; treated as an anti-extraction clause.", "excludedAt": "2026-12-18"}
   ]
 }
