@@ -108279,11 +108279,11 @@
   "jpmorganchase": {
     "name": "JPMorganChase",
     "ats": "oraclecloud",
-    "token": "jpmc.fa.oraclecloud.com/CX_1",
+    "token": "jpmc.fa.oraclecloud.com/CX_1001",
     "cohorts": [
       "IN"
     ],
-    "sourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions",
+    "sourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/requisitions",
     "discoveredFrom": {
       "channel": "company_site",
       "reference": "https://careers.jpmorgan.com/"
@@ -108295,7 +108295,7 @@
       "payloadVersion": "oracle-recruiting-ce:v1",
       "jobCount": 7447,
       "checkedAt": "2026-09-17T10:47:14.367307Z",
-      "canonicalSourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions"
+      "canonicalSourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/requisitions"
     }
   },
   "tatacapital": {

@@ -275,6 +275,13 @@ export function workdayCountryFacets(facets: unknown): Map<string, WorkdayCountr
   return found;
 }
 
+// Page 0's total is a snapshot, and a 12-18k tenant takes minutes to page: roles closed meanwhile leave the end
+// a few short (CVS Health 18420 of 18423, Lowe's 12477 of 12478 on 17 Dec), and an exact check quarantined both.
+// 0.2% of the total, rounded down; a short page far from the end still throws.
+export function workdayAllowedShortfall(expected: number): number {
+  return Math.floor(expected * 0.002); // 0 under 500 jobs: a small board pages in seconds and stays exact
+}
+
 async function fetchWorkdayJobs(company: Company, fetcher: Fetch, signal?: AbortSignal, observer?: FetchJobsObserver): Promise<Job[]> {
   const source = parseWorkdayToken(company.token);
   const endpoint = `https://${source.host}/wday/cxs/${encodeURIComponent(source.tenant)}/${encodeURIComponent(source.site)}/jobs`;
@@ -333,7 +340,7 @@ async function fetchWorkdayJobs(company: Company, fetcher: Fetch, signal?: Abort
       const index = cursor++;
       const offset = offsets[index]!;
       const result = await page(offset);
-      if (result.jobs.length === 0 && offset < first.total) throw new Error(`${company.name} Workday source truncated at offset ${offset} of ${first.total}`);
+      if (result.jobs.length === 0 && first.total - offset > workdayAllowedShortfall(first.total)) throw new Error(`${company.name} Workday source truncated at offset ${offset} of ${first.total}`);
       pages[index] = result.jobs;
       pageUnusable[index] = result.unusable ?? 0;
     }
@@ -345,7 +352,8 @@ async function fetchWorkdayJobs(company: Company, fetcher: Fetch, signal?: Abort
   const unusable = (first.unusable ?? 0) + pages.reduce((sum, _, index) => sum + (pageUnusable[index] ?? 0), 0);
   const expected = first.total - unusable;
   const jobs = [first.jobs, ...pages].flat().slice(0, expected);
-  if (jobs.length !== expected) throw new Error(`${company.name} Workday source returned ${jobs.length} of ${expected} jobs`);
+  if (expected - jobs.length > workdayAllowedShortfall(expected)) throw new Error(`${company.name} Workday source returned ${jobs.length} of ${expected} jobs`);
+  if (jobs.length < expected) console.error(`${company.name} Workday source returned ${jobs.length} of ${expected} jobs, within tolerance`);
   // Two reasons to run a country pass with the tenant's own filter: past 2,000 postings the unfiltered listing stops,
   // and multi-location postings read "2 Locations" there, so their countries are invisible without the filter.
   const countryFacets = workdayCountryFacets(first.facets);

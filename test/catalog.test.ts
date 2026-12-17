@@ -412,3 +412,19 @@ test("a Workday posting with no externalPath is skipped, not fatal to the whole 
   expect(jobs.map((job) => job.title).sort()).toEqual(["Analyst", "Engineer"]);
   for (const job of jobs) expect(job.url).toContain("myworkdayjobs.com");
 });
+
+test("a big Workday tenant that closes a few roles mid-crawl is read, while a real truncation still fails", async () => {
+  const company: Company = { slug: "globex", name: "Globex", ats: "workday", token: "globex.wd1.myworkdayjobs.com/globex/External" };
+  // `total` is what page 0 claims; `served` is how many postings exist by the time later pages are read.
+  const board = (total: number, served: number, emptyFrom = Infinity) => (async (_url: string, init: RequestInit) => {
+    const { offset, limit } = JSON.parse(String(init.body)) as { offset: number; limit: number };
+    const end = offset >= emptyFrom ? offset : Math.min(offset + limit, served);
+    const jobPostings = Array.from({ length: Math.max(0, end - offset) }, (_, i) => ({ title: "Engineer", externalPath: `/job/Pune/Engineer_R-${offset + i}`, locationsText: "Pune", postedOn: "Posted Today" }));
+    return Response.json({ total, jobPostings });
+  }) as unknown as typeof fetch;
+  expect((await fetchSourceJobs(company, board(18_423, 18_420))).length).toBe(18_420); // CVS: last page empty
+  expect((await fetchSourceJobs(company, board(12_478, 12_477))).length).toBe(12_477); // Lowe's: one short
+  await expect(fetchSourceJobs(company, board(1_000, 990))).rejects.toThrow("returned 990 of 1000 jobs");
+  await expect(fetchSourceJobs(company, board(18_423, 18_423, 20))).rejects.toThrow("truncated at offset 20 of 18423");
+  await expect(fetchSourceJobs(company, board(5, 4))).rejects.toThrow("returned 4 of 5 jobs");
+});
