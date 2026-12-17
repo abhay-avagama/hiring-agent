@@ -7,7 +7,7 @@
     "url": "https://github.com/abhay-avagama/hiring-agent",
     "source": "github"
   },
-  "version": "0.1.91",
+  "version": "0.1.92",
   "remotes": [
     {
       "type": "streamable-http",
