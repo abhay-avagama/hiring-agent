@@ -1,6 +1,7 @@
 {
   "version": 1,
   "comment": "Sources that must never enter the catalog, and why. Verification consults this before admitting a board, so a decision taken once is not quietly undone by the next discovery run. Removing a row from data/companies.json does not survive: the lead stays in the registry and the next verification re-admits it.",
+  "policy": "Exclude only when terms bar automated access (bots, crawlers, scrapers, data mining, extraction) or cannot be read (403/blocked). Clauses that only limit copying or republishing do not exclude: Openings links to the employer's posting. A site with no terms page at all is fine when robots.txt allows the board and the board is public with no login (decided 18 Dec 2026).",
   "entries": [
     {
       "ats": "oraclecloud",
