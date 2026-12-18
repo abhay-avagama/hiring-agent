@@ -1,8 +1,46 @@
+import { readFileSync } from "node:fs";
 import companyData from "../data/companies.json";
 import { createCatalog } from "./catalog.ts";
-import type { Ats, Company } from "./types.ts";
+import { ALL_PROVIDERS, type Ats, type Company } from "./types.ts";
 
-export const companies: Company[] = Object.entries(companyData).map(([slug, value]) => ({
+type CatalogEntry = (typeof companyData)[keyof typeof companyData];
+
+/**
+ * The catalog the crawler, search and the aggregator see. Normally the one shipped in this package; with
+ * OPENINGS_CATALOG set, a complete runtime file (shipped boards plus the ones the nightly gate admitted), so a
+ * verified board is crawled the next morning instead of waiting for a release. Data checks only, never a network
+ * call, never a crash: a file that is unreadable, malformed or smaller than the shipped catalog (stale) is ignored.
+ */
+export function loadCatalogData(path = process.env.OPENINGS_CATALOG, bundled: Record<string, unknown> = companyData): Record<string, CatalogEntry> {
+  if (!path) return bundled as Record<string, CatalogEntry>;
+  let parsed: unknown;
+  try { parsed = JSON.parse(readFileSync(path, "utf8")); } catch (error) {
+    console.error(`OPENINGS_CATALOG ${path} unreadable, using the shipped catalog: ${error instanceof Error ? error.message : error}`);
+    return bundled as Record<string, CatalogEntry>;
+  }
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+    console.error(`OPENINGS_CATALOG ${path} is not a catalog object, using the shipped catalog`);
+    return bundled as Record<string, CatalogEntry>;
+  }
+  const known = new Set<string>(ALL_PROVIDERS);
+  const valid: Record<string, CatalogEntry> = {};
+  let dropped = 0;
+  for (const [slug, value] of Object.entries(parsed as Record<string, unknown>)) {
+    const entry = value as Record<string, unknown> | null;
+    if (entry && typeof entry.name === "string" && entry.name && typeof entry.token === "string" && entry.token && typeof entry.ats === "string" && known.has(entry.ats)) valid[slug] = entry as unknown as CatalogEntry;
+    else dropped += 1;
+  }
+  if (dropped) console.error(`OPENINGS_CATALOG ${path}: dropped ${dropped} malformed entr${dropped === 1 ? "y" : "ies"}`);
+  if (Object.keys(valid).length < Object.keys(bundled).length) {
+    console.error(`OPENINGS_CATALOG ${path} has ${Object.keys(valid).length} boards, fewer than the ${Object.keys(bundled).length} shipped: stale, using the shipped catalog`);
+    return bundled as Record<string, CatalogEntry>;
+  }
+  return valid;
+}
+
+/** Catalog entries keyed by slug, as Company records. The aggregator uses it to reload OPENINGS_CATALOG. */
+export function toCompanies(data: Record<string, CatalogEntry>): Company[] {
+  return Object.entries(data).map(([slug, value]) => ({
   slug,
   name: value.name,
   ats: value.ats as Ats,
@@ -13,7 +51,10 @@ export const companies: Company[] = Object.entries(companyData).map(([slug, valu
   discoveredFrom: "discoveredFrom" in value ? value.discoveredFrom as Company["discoveredFrom"] : undefined,
   verification: "verification" in value ? value.verification as Company["verification"] : undefined,
   domainEvidence: "domainEvidence" in value ? value.domainEvidence as Company["domainEvidence"] : undefined,
-}));
+  }));
+}
+
+export const companies: Company[] = toCompanies(loadCatalogData());
 
 export const catalog = createCatalog({ companies });
 export { createCatalog, searchJobs } from "./catalog.ts";
