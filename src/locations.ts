@@ -198,13 +198,15 @@ function descriptionEligibilityPattern(country: string): RegExp {
 let cachedCountryRules: CountryRule[] | undefined;
 function countryRules(): CountryRule[] {
   if (cachedCountryRules) return cachedCountryRules;
-  cachedCountryRules = countryMatchers().map(([code, country]) => ({
+  cachedCountryRules = countryMatchers().map(([code, country]) => { const codeAlt = code === "GB" ? "GB|UK" : code; return {
     code,
     location: new RegExp(country, "i"),
-    codeLocation: new RegExp(`(?:^|[,(/-]\\s*)${code === "GB" ? "(?:GB|UK)" : code}(?=\\s*(?:$|[,)/-]))`, "i"),
+    // A code glued between two hyphenated words is part of a place name, not a country: Barrow-In-Furness is not
+    // India, Saint-Martin-De-Ré not Germany. "IN - Pune", "Pune-IN" and "IN-Pune" still read as codes.
+    codeLocation: new RegExp(`(?:^|[,(/-]\\s*)(?!(?<=\\p{L}-)(?:${codeAlt})-\\p{L})(?:${codeAlt})(?=\\s*(?:$|[,)/-]))`, "iu"),
     exclusion: new RegExp(`\\b(not available|unavailable|excluding|except|cannot hire|can't hire|unable to hire|do not hire|does not hire)\\b.{0,80}(?:${country})|(?:${country}).{0,40}\\b(excluded|not eligible|not supported)\\b`, "i"),
     eligibility: descriptionEligibilityPattern(country),
-  }));
+  }; });
   return cachedCountryRules;
 }
 

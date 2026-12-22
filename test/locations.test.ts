@@ -76,3 +76,14 @@ test("US places written without a country or state code are the United States", 
   expect(classifyJob(job("Jersey City, NJ")).eligibleCountries).toEqual(["US"]);
   expect(classifyJob(job("Saint Helier, Jersey")).eligibleCountries).toEqual(["JE"]);
 });
+
+test("a two-letter code inside a hyphenated place name is not a country", () => {
+  // "Barrow-In-Furness" was filed under India; the same shape would put other towns under DE, IT or AT.
+  for (const [location, country] of [["Barrow-In-Furness, Cumbria, United Kingdom", "IN"], ["Saint-Martin-De-Ré, France", "DE"],
+                                     ["Villa-It-Sur-Mer, Spain", "IT"], ["Pont-At-Aven, France", "AT"]] as const) {
+    expect(classifyJob(job(location)).eligibleCountries).not.toContain(country);
+  }
+  expect(classifyJob(job("Barrow-In-Furness, Cumbria, United Kingdom")).eligibleCountries).toEqual(["GB"]);
+  for (const location of ["IN - Pune", "Pune-IN", "IN-Pune", "Pune, IN"]) expect(classifyJob(job(location)).eligibleCountries).toContain("IN");
+  expect(classifyJob(job("Berlin-DE")).eligibleCountries).toContain("DE");
+});
