@@ -218,10 +218,11 @@ describe("job catalog", () => {
     expect(await catalog.search({ query: "data", remote: true, maxAgeDays: 0 })).toEqual([
       expect.objectContaining({ id: "ashby:gamma:job-7", remote: true }),
     ]);
-    expect(request).toEqual([
-      "https://api.ashbyhq.com/posting-api/job-board/gamma",
-      undefined,
-    ]);
+    // A plain GET: no method, no body, only the crawler's user agent.
+    expect(request?.[0]).toBe("https://api.ashbyhq.com/posting-api/job-board/gamma");
+    expect(request?.[1]?.method).toBeUndefined();
+    expect(request?.[1]?.body).toBeUndefined();
+    expect([...new Headers(request?.[1]?.headers).keys()]).toEqual(["user-agent"]);
   });
 
   test("gets a full job by stable id and rejects unknown ids", async () => {
@@ -428,4 +429,14 @@ test("a big Workday tenant that closes a few roles mid-crawl is read, while a re
   await expect(fetchSourceJobs(company, board(1_000, 990))).rejects.toThrow("returned 990 of 1000 jobs");
   await expect(fetchSourceJobs(company, board(18_423, 18_423, 20))).rejects.toThrow("truncated at offset 20 of 18423");
   await expect(fetchSourceJobs(company, board(5, 4))).rejects.toThrow("returned 4 of 5 jobs");
+});
+
+test("board requests carry the crawler's user agent unless the caller set one", async () => {
+  const { identified, CRAWLER_USER_AGENT } = await import("../src/catalog.ts");
+  const seen: (string | null)[] = [];
+  const f = identified(async (_u, init) => { seen.push(new Headers(init?.headers).get("user-agent")); return new Response("{}"); });
+  await f("https://x.test/a");
+  await f("https://x.test/b", { headers: { accept: "application/json" } });
+  await f("https://x.test/c", { headers: { "User-Agent": "custom" } });
+  expect(seen).toEqual([CRAWLER_USER_AGENT, CRAWLER_USER_AGENT, "custom"]);
 });

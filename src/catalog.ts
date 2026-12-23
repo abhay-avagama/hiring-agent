@@ -9,6 +9,16 @@ import { jobFacets } from "./job-facets.ts";
 
 type Fetch = (input: string | URL, init?: RequestInit) => Promise<Response>;
 
+/** Every request to an employer's board says who is asking; a header the caller set wins. Some terms (Uber's) allow crawlers that identify themselves. */
+export const CRAWLER_USER_AGENT = "OpeningsBot/1.0 (+https://jobopenings.now)";
+export function identified(fetcher: Fetch): Fetch {
+  return (input, init) => {
+    const headers = new Headers(init?.headers);
+    if (!headers.has("user-agent")) headers.set("user-agent", CRAWLER_USER_AGENT);
+    return fetcher(input, { ...init, headers });
+  };
+}
+
 export interface Catalog {
   search(query: SearchQuery): Promise<JobSummary[]>;
   get(id: string): Promise<Job | null>;
@@ -204,7 +214,8 @@ export interface FetchJobsObserver {
   pacingNow?: () => number;
   pacingSleep?: (delayMs: number, signal?: AbortSignal) => Promise<void>;
 }
-export async function fetchSourceJobs(company: Company, fetcher: Fetch = globalThis.fetch, signal?: AbortSignal, observer?: FetchJobsObserver): Promise<Job[]> {
+export async function fetchSourceJobs(company: Company, rawFetcher: Fetch = globalThis.fetch, signal?: AbortSignal, observer?: FetchJobsObserver): Promise<Job[]> {
+  const fetcher = identified(rawFetcher);
   if (company.ats === "workday") return fetchWorkdayJobs(company, fetcher, signal, observer);
   if (company.ats === "jobposting") {
     if (!company.companyDomain) throw new Error(`${company.name} company site source has no company domain`);
@@ -482,7 +493,8 @@ export function workdayPostedAt(label: string | undefined, now: number = Date.no
 }
 
 /** The full description for a job whose listing carried none (Workday and providers with a detail endpoint); "" when there is no detail source. */
-export async function fetchJobDescription(company: Company, job: Job, fetcher: Fetch): Promise<string> {
+export async function fetchJobDescription(company: Company, job: Job, rawFetcher: Fetch): Promise<string> {
+  const fetcher = identified(rawFetcher);
   if (company.ats === "workday") return fetchWorkdayDescription(company, job.url, fetcher);
   const spec = providerSpec(company.ats);
   return spec?.detail ? spec.detail(company, job, jsonGetter(fetcher, company.name)) : "";
