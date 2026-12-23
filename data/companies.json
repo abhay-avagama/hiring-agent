@@ -83543,7 +83543,7 @@
     }
   },
   "leptonsoftware-daadeff4-b51f-49dc-9965-e1a8701fdbb0": {
-    "name": "LEPTON SOFTWARE",
+    "name": "Lepton Software",
     "ats": "keka",
     "token": "leptonsoftware/daadeff4-b51f-49dc-9965-e1a8701fdbb0",
     "sourceUrl": "https://leptonsoftware.keka.com/careers",
@@ -83552,14 +83552,15 @@
       "reference": "https://leptonsoftware.keka.com/careers"
     },
     "verification": {
-      "observedCompanyName": "LEPTON SOFTWARE",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Lepton Software",
+      "identityEvidence": "named_by_review",
       "contentType": "application/json; charset=utf-8",
       "payloadVersion": "keka-embedjobs:v1",
       "jobCount": 17,
       "checkedAt": "2026-09-08T09:48:03.130Z",
       "canonicalSourceUrl": "https://leptonsoftware.keka.com/careers"
-    }
+    },
+    "companyDomain": "leptonsoftware.com"
   },
   "lera": {
     "name": "Lera Technologies Pvt. Ltd.",
@@ -109038,24 +109039,6 @@
       "canonicalSourceUrl": "https://deloro.breezy.hr"
     }
   },
-  "mti-efc42e758443": {
-    "name": "Mti Efc42E758443",
-    "ats": "breezy",
-    "token": "mti-efc42e758443",
-    "sourceUrl": "https://mti-efc42e758443.breezy.hr",
-    "discoveredFrom": {
-      "channel": "directory",
-      "reference": "breezy:mti-efc42e758443"
-    },
-    "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
-      "payloadVersion": "breezy:directory",
-      "jobCount": 2,
-      "checkedAt": "2026-10-06T12:36:33.903798+00:00",
-      "canonicalSourceUrl": "https://mti-efc42e758443.breezy.hr"
-    }
-  },
   "abusix": {
     "name": "Abusix",
     "ats": "ashby",
@@ -112566,24 +112549,6 @@
       "canonicalSourceUrl": "https://faction-technology-inc.breezy.hr"
     }
   },
-  "faithful-america-c44c3a187796": {
-    "name": "Faithful America C44C3A187796",
-    "ats": "breezy",
-    "token": "faithful-america-c44c3a187796",
-    "sourceUrl": "https://faithful-america-c44c3a187796.breezy.hr",
-    "discoveredFrom": {
-      "channel": "directory",
-      "reference": "breezy:faithful-america-c44c3a187796"
-    },
-    "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
-      "payloadVersion": "breezy:directory",
-      "jobCount": 0,
-      "checkedAt": "2026-10-06T12:36:33.903798+00:00",
-      "canonicalSourceUrl": "https://faithful-america-c44c3a187796.breezy.hr"
-    }
-  },
   "fancy-apartments-llc": {
     "name": "Fancy Apartments Llc",
     "ats": "breezy",
@@ -114184,24 +114149,6 @@
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://kryptoscape.breezy.hr"
-    }
-  },
-  "204951305985924": {
-    "name": "204951305985924",
-    "ats": "greenhouse",
-    "token": "204951305985924",
-    "sourceUrl": "https://job-boards.greenhouse.io/204951305985924",
-    "discoveredFrom": {
-      "channel": "directory",
-      "reference": "greenhouse:204951305985924"
-    },
-    "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
-      "payloadVersion": "greenhouse:directory",
-      "jobCount": 0,
-      "checkedAt": "2026-10-06T12:36:33.903798+00:00",
-      "canonicalSourceUrl": "https://job-boards.greenhouse.io/204951305985924"
     }
   },
   "2uinlinepromotions": {
@@ -118224,7 +118171,7 @@
     }
   },
   "10decoders-8a08095f-29fa-4856-ac19-f693dcf00ad1": {
-    "name": "10Decoders 8A08095F 29Fa 4856 Ac19 F693Dcf00Ad1",
+    "name": "10decoders",
     "ats": "keka",
     "token": "10decoders/8a08095f-29fa-4856-ac19-f693dcf00ad1",
     "sourceUrl": "https://10decoders.keka.com/careers/api/embedjobs/default/active/8a08095f-29fa-4856-ac19-f693dcf00ad1",
@@ -118233,16 +118180,17 @@
       "reference": "keka:10decoders/8a08095f-29fa-4856-ac19-f693dcf00ad1"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "10decoders",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://10decoders.keka.com/careers/api/embedjobs/default/active/8a08095f-29fa-4856-ac19-f693dcf00ad1"
-    }
+    },
+    "companyDomain": "10decoders.com"
   },
   "a1apps-b4b91c55-863d-4891-af15-86a55078ff77": {
-    "name": "A1Apps B4B91C55 863D 4891 Af15 86A55078Ff77",
+    "name": "A1Apps",
     "ats": "keka",
     "token": "a1apps/b4b91c55-863d-4891-af15-86a55078ff77",
     "sourceUrl": "https://a1apps.keka.com/careers/api/embedjobs/default/active/b4b91c55-863d-4891-af15-86a55078ff77",
@@ -118251,16 +118199,17 @@
       "reference": "keka:a1apps/b4b91c55-863d-4891-af15-86a55078ff77"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "A1Apps",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://a1apps.keka.com/careers/api/embedjobs/default/active/b4b91c55-863d-4891-af15-86a55078ff77"
-    }
+    },
+    "companyDomain": "a1apps.co"
   },
   "adit-752186db-2f68-4760-b592-92a970824f77": {
-    "name": "Adit 752186Db 2F68 4760 B592 92A970824F77",
+    "name": "Adit",
     "ats": "keka",
     "token": "adit/752186db-2f68-4760-b592-92a970824f77",
     "sourceUrl": "https://adit.keka.com/careers/api/embedjobs/default/active/752186db-2f68-4760-b592-92a970824f77",
@@ -118269,16 +118218,17 @@
       "reference": "keka:adit/752186db-2f68-4760-b592-92a970824f77"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Adit",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://adit.keka.com/careers/api/embedjobs/default/active/752186db-2f68-4760-b592-92a970824f77"
-    }
+    },
+    "companyDomain": "adit.com"
   },
   "ahinternational-3f4f9ce6-cedf-481f-a3fe-89506864": {
-    "name": "Ahinternational 3F4F9Ce6 Cedf 481F A3Fe 89506864",
+    "name": "AH International",
     "ats": "keka",
     "token": "ahinternational/3f4f9ce6-cedf-481f-a3fe-8950686498c0",
     "sourceUrl": "https://ahinternational.keka.com/careers/api/embedjobs/default/active/3f4f9ce6-cedf-481f-a3fe-8950686498c0",
@@ -118287,16 +118237,17 @@
       "reference": "keka:ahinternational/3f4f9ce6-cedf-481f-a3fe-8950686498c0"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "AH International",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://ahinternational.keka.com/careers/api/embedjobs/default/active/3f4f9ce6-cedf-481f-a3fe-8950686498c0"
-    }
+    },
+    "companyDomain": "ahinternational.in"
   },
   "alphamindxaddmind-18679122-e6c1-4d5d-a460-5bb6ba": {
-    "name": "Alphamindxaddmind 18679122 E6C1 4D5D A460 5Bb6Ba",
+    "name": "AlphaMind",
     "ats": "keka",
     "token": "alphamindxaddmind/18679122-e6c1-4d5d-a460-5bb6ba60c9b0",
     "sourceUrl": "https://alphamindxaddmind.keka.com/careers/api/embedjobs/default/active/18679122-e6c1-4d5d-a460-5bb6ba60c9b0",
@@ -118305,34 +118256,16 @@
       "reference": "keka:alphamindxaddmind/18679122-e6c1-4d5d-a460-5bb6ba60c9b0"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "AlphaMind",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://alphamindxaddmind.keka.com/careers/api/embedjobs/default/active/18679122-e6c1-4d5d-a460-5bb6ba60c9b0"
     }
   },
-  "alter-e93fa14e-4b79-49f7-af38-dc3c2384752b": {
-    "name": "Alter E93Fa14E 4B79 49F7 Af38 Dc3C2384752B",
-    "ats": "keka",
-    "token": "alter/e93fa14e-4b79-49f7-af38-dc3c2384752b",
-    "sourceUrl": "https://alter.keka.com/careers/api/embedjobs/default/active/e93fa14e-4b79-49f7-af38-dc3c2384752b",
-    "discoveredFrom": {
-      "channel": "directory",
-      "reference": "keka:alter/e93fa14e-4b79-49f7-af38-dc3c2384752b"
-    },
-    "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
-      "payloadVersion": "keka:directory",
-      "jobCount": 0,
-      "checkedAt": "2026-10-06T12:36:33.903798+00:00",
-      "canonicalSourceUrl": "https://alter.keka.com/careers/api/embedjobs/default/active/e93fa14e-4b79-49f7-af38-dc3c2384752b"
-    }
-  },
   "anand-a51997cd-5fde-40aa-babc-1888a2fabe88": {
-    "name": "Anand A51997Cd 5Fde 40Aa Babc 1888A2Fabe88",
+    "name": "Anand Systems",
     "ats": "keka",
     "token": "anand/a51997cd-5fde-40aa-babc-1888a2fabe88",
     "sourceUrl": "https://anand.keka.com/careers/api/embedjobs/a51997cd-5fde-40aa-babc-1888a2fabe88",
@@ -118341,16 +118274,17 @@
       "reference": "keka:anand/a51997cd-5fde-40aa-babc-1888a2fabe88"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Anand Systems",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://anand.keka.com/careers/api/embedjobs/a51997cd-5fde-40aa-babc-1888a2fabe88"
-    }
+    },
+    "companyDomain": "anandsystems.com"
   },
   "anubhutiorganization-e03e1bc4-3007-4b9c-bd54-a84": {
-    "name": "Anubhutiorganization E03E1Bc4 3007 4B9C Bd54 A84",
+    "name": "Anubhuti",
     "ats": "keka",
     "token": "anubhutiorganization/e03e1bc4-3007-4b9c-bd54-a845229ba8ad",
     "sourceUrl": "https://anubhutiorganization.keka.com/careers/api/embedjobs/default/active/e03e1bc4-3007-4b9c-bd54-a845229ba8ad",
@@ -118359,8 +118293,8 @@
       "reference": "keka:anubhutiorganization/e03e1bc4-3007-4b9c-bd54-a845229ba8ad"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Anubhuti",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
@@ -118368,7 +118302,7 @@
     }
   },
   "arthanergy-3607207e-8c86-4b58-9d1b-c84ace257ff1": {
-    "name": "Arthanergy 3607207E 8C86 4B58 9D1B C84Ace257Ff1",
+    "name": "Artha Group",
     "ats": "keka",
     "token": "arthanergy/3607207e-8c86-4b58-9d1b-c84ace257ff1",
     "sourceUrl": "https://arthanergy.keka.com/careers/api/embedjobs/default/active/3607207e-8c86-4b58-9d1b-c84ace257ff1",
@@ -118377,16 +118311,17 @@
       "reference": "keka:arthanergy/3607207e-8c86-4b58-9d1b-c84ace257ff1"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Artha Group",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://arthanergy.keka.com/careers/api/embedjobs/default/active/3607207e-8c86-4b58-9d1b-c84ace257ff1"
-    }
+    },
+    "companyDomain": "arthagroup.in"
   },
   "atica-9068a8ca-152c-4bd1-8031-2a5037acdecb": {
-    "name": "Atica 9068A8Ca 152C 4Bd1 8031 2A5037Acdecb",
+    "name": "Atica",
     "ats": "keka",
     "token": "atica/9068a8ca-152c-4bd1-8031-2a5037acdecb",
     "sourceUrl": "https://atica.keka.com/careers/api/embedjobs/9068a8ca-152c-4bd1-8031-2a5037acdecb",
@@ -118395,16 +118330,17 @@
       "reference": "keka:atica/9068a8ca-152c-4bd1-8031-2a5037acdecb"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Atica",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://atica.keka.com/careers/api/embedjobs/9068a8ca-152c-4bd1-8031-2a5037acdecb"
-    }
+    },
+    "companyDomain": "aticaglobal.com"
   },
   "badiliold-4cd2b1aa-cc64-4b59-ad9e-6f176172645c": {
-    "name": "Badiliold 4Cd2B1Aa Cc64 4B59 Ad9E 6F176172645C",
+    "name": "Badili",
     "ats": "keka",
     "token": "badiliold/4cd2b1aa-cc64-4b59-ad9e-6f176172645c",
     "sourceUrl": "https://badiliold.keka.com/careers/api/embedjobs/default/active/4cd2b1aa-cc64-4b59-ad9e-6f176172645c",
@@ -118413,16 +118349,17 @@
       "reference": "keka:badiliold/4cd2b1aa-cc64-4b59-ad9e-6f176172645c"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Badili",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://badiliold.keka.com/careers/api/embedjobs/default/active/4cd2b1aa-cc64-4b59-ad9e-6f176172645c"
-    }
+    },
+    "companyDomain": "badili.ke"
   },
   "beebommedia-e4b02583-b5ea-4804-941d-17c8f17d4f7a": {
-    "name": "Beebommedia E4B02583 B5Ea 4804 941D 17C8F17D4F7A",
+    "name": "Beebom",
     "ats": "keka",
     "token": "beebommedia/e4b02583-b5ea-4804-941d-17c8f17d4f7a",
     "sourceUrl": "https://beebommedia.keka.com/careers/api/embedjobs/default/active/e4b02583-b5ea-4804-941d-17c8f17d4f7a",
@@ -118431,16 +118368,17 @@
       "reference": "keka:beebommedia/e4b02583-b5ea-4804-941d-17c8f17d4f7a"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Beebom",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://beebommedia.keka.com/careers/api/embedjobs/default/active/e4b02583-b5ea-4804-941d-17c8f17d4f7a"
-    }
+    },
+    "companyDomain": "beebom.com"
   },
   "bhive-b8d56ccb-ddf4-4e1a-9ce7-65da3642707e": {
-    "name": "Bhive B8D56Ccb Ddf4 4E1A 9Ce7 65Da3642707E",
+    "name": "BHIVE Workspace",
     "ats": "keka",
     "token": "bhive/b8d56ccb-ddf4-4e1a-9ce7-65da3642707e",
     "sourceUrl": "https://bhive.keka.com/careers/api/embedjobs/b8d56ccb-ddf4-4e1a-9ce7-65da3642707e",
@@ -118449,16 +118387,17 @@
       "reference": "keka:bhive/b8d56ccb-ddf4-4e1a-9ce7-65da3642707e"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "BHIVE Workspace",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://bhive.keka.com/careers/api/embedjobs/b8d56ccb-ddf4-4e1a-9ce7-65da3642707e"
-    }
+    },
+    "companyDomain": "bhiveworkspace.com"
   },
   "bitespeed-8f984ea5-1320-4a47-ab18-1742fb379873": {
-    "name": "Bitespeed 8F984Ea5 1320 4A47 Ab18 1742Fb379873",
+    "name": "BiteSpeed",
     "ats": "keka",
     "token": "bitespeed/8f984ea5-1320-4a47-ab18-1742fb379873",
     "sourceUrl": "https://bitespeed.keka.com/careers/api/embedjobs/8f984ea5-1320-4a47-ab18-1742fb379873",
@@ -118467,16 +118406,17 @@
       "reference": "keka:bitespeed/8f984ea5-1320-4a47-ab18-1742fb379873"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "BiteSpeed",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://bitespeed.keka.com/careers/api/embedjobs/8f984ea5-1320-4a47-ab18-1742fb379873"
-    }
+    },
+    "companyDomain": "bitespeed.co"
   },
   "bizhero-0fa1028b-ca3d-4d2a-80a4-f98b79382865": {
-    "name": "Bizhero 0Fa1028B Ca3D 4D2A 80A4 F98B79382865",
+    "name": "NowPurchase",
     "ats": "keka",
     "token": "bizhero/0fa1028b-ca3d-4d2a-80a4-f98b79382865",
     "sourceUrl": "https://bizhero.keka.com/careers/api/embedjobs/default/active/0fa1028b-ca3d-4d2a-80a4-f98b79382865",
@@ -118485,16 +118425,17 @@
       "reference": "keka:bizhero/0fa1028b-ca3d-4d2a-80a4-f98b79382865"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "NowPurchase",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://bizhero.keka.com/careers/api/embedjobs/default/active/0fa1028b-ca3d-4d2a-80a4-f98b79382865"
-    }
+    },
+    "companyDomain": "nowpurchase.com"
   },
   "blitznow-13e8b67d-1258-4080-bd6e-07359a0662a7": {
-    "name": "Blitznow 13E8B67D 1258 4080 Bd6E 07359A0662A7",
+    "name": "Blitz",
     "ats": "keka",
     "token": "blitznow/13e8b67d-1258-4080-bd6e-07359a0662a7",
     "sourceUrl": "https://blitznow.keka.com/careers/api/embedjobs/default/active/13e8b67d-1258-4080-bd6e-07359a0662a7",
@@ -118503,16 +118444,17 @@
       "reference": "keka:blitznow/13e8b67d-1258-4080-bd6e-07359a0662a7"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Blitz",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://blitznow.keka.com/careers/api/embedjobs/default/active/13e8b67d-1258-4080-bd6e-07359a0662a7"
-    }
+    },
+    "companyDomain": "blitznow.in"
   },
   "brilliant-5a76004e-acdb-49c3-8733-607a2c0d44e4": {
-    "name": "Brilliant 5A76004E Acdb 49C3 8733 607A2C0D44E4",
+    "name": "Brilliant National School",
     "ats": "keka",
     "token": "brilliant/5a76004e-acdb-49c3-8733-607a2c0d44e4",
     "sourceUrl": "https://brilliant.keka.com/careers/api/embedjobs/default/active/5a76004e-acdb-49c3-8733-607a2c0d44e4",
@@ -118521,8 +118463,8 @@
       "reference": "keka:brilliant/5a76004e-acdb-49c3-8733-607a2c0d44e4"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Brilliant National School",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
@@ -118530,7 +118472,7 @@
     }
   },
   "burlington-5dd79bd9-88b5-478d-9129-08610f885f2b": {
-    "name": "Burlington 5Dd79Bd9 88B5 478D 9129 08610F885F2B",
+    "name": "Burlington English",
     "ats": "keka",
     "token": "burlington/5dd79bd9-88b5-478d-9129-08610f885f2b",
     "sourceUrl": "https://burlington.keka.com/careers/api/embedjobs/default/active/5dd79bd9-88b5-478d-9129-08610f885f2b",
@@ -118539,16 +118481,17 @@
       "reference": "keka:burlington/5dd79bd9-88b5-478d-9129-08610f885f2b"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Burlington English",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://burlington.keka.com/careers/api/embedjobs/default/active/5dd79bd9-88b5-478d-9129-08610f885f2b"
-    }
+    },
+    "companyDomain": "burlingtonenglish.in"
   },
   "caterpillar-ed1c3bee-7794-4c77-9586-fb078ace2d3c": {
-    "name": "Caterpillar Ed1C3Bee 7794 4C77 9586 Fb078Ace2D3C",
+    "name": "Group Bayport",
     "ats": "keka",
     "token": "caterpillar/ed1c3bee-7794-4c77-9586-fb078ace2d3c",
     "sourceUrl": "https://caterpillar.keka.com/careers/api/embedjobs/ed1c3bee-7794-4c77-9586-fb078ace2d3c",
@@ -118557,16 +118500,17 @@
       "reference": "keka:caterpillar/ed1c3bee-7794-4c77-9586-fb078ace2d3c"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Group Bayport",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://caterpillar.keka.com/careers/api/embedjobs/ed1c3bee-7794-4c77-9586-fb078ace2d3c"
-    }
+    },
+    "companyDomain": "groupbayport.com"
   },
   "clickpost-42bf3653-c3dc-44a3-83ce-17358c3e01ea": {
-    "name": "Clickpost 42Bf3653 C3Dc 44A3 83Ce 17358C3E01Ea",
+    "name": "ClickPost",
     "ats": "keka",
     "token": "clickpost/42bf3653-c3dc-44a3-83ce-17358c3e01ea",
     "sourceUrl": "https://clickpost.keka.com/careers/api/embedjobs/default/active/42bf3653-c3dc-44a3-83ce-17358c3e01ea",
@@ -118575,16 +118519,17 @@
       "reference": "keka:clickpost/42bf3653-c3dc-44a3-83ce-17358c3e01ea"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "ClickPost",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://clickpost.keka.com/careers/api/embedjobs/default/active/42bf3653-c3dc-44a3-83ce-17358c3e01ea"
-    }
+    },
+    "companyDomain": "clickpost.ai"
   },
   "cloudkaptan-5fafb6a6-1d3f-42d5-8bc0-22179b50fa68": {
-    "name": "Cloudkaptan 5Fafb6A6 1D3F 42D5 8Bc0 22179B50Fa68",
+    "name": "CloudKaptan",
     "ats": "keka",
     "token": "cloudkaptan/5fafb6a6-1d3f-42d5-8bc0-22179b50fa68",
     "sourceUrl": "https://cloudkaptan.keka.com/careers/api/embedjobs/default/active/5fafb6a6-1d3f-42d5-8bc0-22179b50fa68",
@@ -118593,16 +118538,17 @@
       "reference": "keka:cloudkaptan/5fafb6a6-1d3f-42d5-8bc0-22179b50fa68"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "CloudKaptan",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://cloudkaptan.keka.com/careers/api/embedjobs/default/active/5fafb6a6-1d3f-42d5-8bc0-22179b50fa68"
-    }
+    },
+    "companyDomain": "cloudkaptan.com"
   },
   "comprinno-1f7a7e3f-2b83-448c-a9f3-368f72583618": {
-    "name": "Comprinno 1F7A7E3F 2B83 448C A9F3 368F72583618",
+    "name": "Comprinno",
     "ats": "keka",
     "token": "comprinno/1f7a7e3f-2b83-448c-a9f3-368f72583618",
     "sourceUrl": "https://comprinno.keka.com/careers/api/embedjobs/1f7a7e3f-2b83-448c-a9f3-368f72583618",
@@ -118611,16 +118557,17 @@
       "reference": "keka:comprinno/1f7a7e3f-2b83-448c-a9f3-368f72583618"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Comprinno",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://comprinno.keka.com/careers/api/embedjobs/1f7a7e3f-2b83-448c-a9f3-368f72583618"
-    }
+    },
+    "companyDomain": "comprinno.tech"
   },
   "crepdogcrew-2258a3af-2cd7-45b2-83df-9a19696144ee": {
-    "name": "Crepdogcrew 2258A3Af 2Cd7 45B2 83Df 9A19696144Ee",
+    "name": "Crepdog Crew",
     "ats": "keka",
     "token": "crepdogcrew/2258a3af-2cd7-45b2-83df-9a19696144ee",
     "sourceUrl": "https://crepdogcrew.keka.com/careers/api/embedjobs/default/active/2258a3af-2cd7-45b2-83df-9a19696144ee",
@@ -118629,16 +118576,17 @@
       "reference": "keka:crepdogcrew/2258a3af-2cd7-45b2-83df-9a19696144ee"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Crepdog Crew",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://crepdogcrew.keka.com/careers/api/embedjobs/default/active/2258a3af-2cd7-45b2-83df-9a19696144ee"
-    }
+    },
+    "companyDomain": "crepdogcrew.com"
   },
   "dashtech-87b374fd-c015-4b80-b3c6-40008fc8dc2e": {
-    "name": "Dashtech 87B374Fd C015 4B80 B3C6 40008Fc8Dc2E",
+    "name": "Dash Technologies",
     "ats": "keka",
     "token": "dashtech/87b374fd-c015-4b80-b3c6-40008fc8dc2e",
     "sourceUrl": "https://dashtech.keka.com/careers/api/embedjobs/default/active/87b374fd-c015-4b80-b3c6-40008fc8dc2e",
@@ -118647,16 +118595,17 @@
       "reference": "keka:dashtech/87b374fd-c015-4b80-b3c6-40008fc8dc2e"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Dash Technologies",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://dashtech.keka.com/careers/api/embedjobs/default/active/87b374fd-c015-4b80-b3c6-40008fc8dc2e"
-    }
+    },
+    "companyDomain": "dashtechinc.com"
   },
   "dayalgroup-fbaa59d0-b067-46a5-bdc7-9be663779896": {
-    "name": "Dayalgroup Fbaa59D0 B067 46A5 Bdc7 9Be663779896",
+    "name": "Dayal InfoSystems",
     "ats": "keka",
     "token": "dayalgroup/fbaa59d0-b067-46a5-bdc7-9be663779896",
     "sourceUrl": "https://dayalgroup.keka.com/careers/api/embedjobs/default/active/fbaa59d0-b067-46a5-bdc7-9be663779896",
@@ -118665,34 +118614,17 @@
       "reference": "keka:dayalgroup/fbaa59d0-b067-46a5-bdc7-9be663779896"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Dayal InfoSystems",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://dayalgroup.keka.com/careers/api/embedjobs/default/active/fbaa59d0-b067-46a5-bdc7-9be663779896"
-    }
-  },
-  "denken-a2025046-76f1-49b8-abfb-9b2553a751c6": {
-    "name": "Denken A2025046 76F1 49B8 Abfb 9B2553A751C6",
-    "ats": "keka",
-    "token": "denken/a2025046-76f1-49b8-abfb-9b2553a751c6",
-    "sourceUrl": "https://denken.keka.com/careers/api/embedjobs/default/active/a2025046-76f1-49b8-abfb-9b2553a751c6",
-    "discoveredFrom": {
-      "channel": "directory",
-      "reference": "keka:denken/a2025046-76f1-49b8-abfb-9b2553a751c6"
     },
-    "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
-      "payloadVersion": "keka:directory",
-      "jobCount": 0,
-      "checkedAt": "2026-10-06T12:36:33.903798+00:00",
-      "canonicalSourceUrl": "https://denken.keka.com/careers/api/embedjobs/default/active/a2025046-76f1-49b8-abfb-9b2553a751c6"
-    }
+    "companyDomain": "dayalgroup.com"
   },
   "dhan-7669ff3a-2b35-4442-9bac-9f9ae4b718b3": {
-    "name": "Dhan 7669Ff3A 2B35 4442 9Bac 9F9Ae4B718B3",
+    "name": "Dhan",
     "ats": "keka",
     "token": "dhan/7669ff3a-2b35-4442-9bac-9f9ae4b718b3",
     "sourceUrl": "https://dhan.keka.com/careers/api/embedjobs/7669ff3a-2b35-4442-9bac-9f9ae4b718b3",
@@ -118701,16 +118633,17 @@
       "reference": "keka:dhan/7669ff3a-2b35-4442-9bac-9f9ae4b718b3"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Dhan",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://dhan.keka.com/careers/api/embedjobs/7669ff3a-2b35-4442-9bac-9f9ae4b718b3"
-    }
+    },
+    "companyDomain": "dhan.co"
   },
   "digimantra-4afc43d4-25cb-4c33-a518-ec3b55020392": {
-    "name": "Digimantra 4Afc43D4 25Cb 4C33 A518 Ec3B55020392",
+    "name": "DigiMantra",
     "ats": "keka",
     "token": "digimantra/4afc43d4-25cb-4c33-a518-ec3b55020392",
     "sourceUrl": "https://digimantra.keka.com/careers/api/embedjobs/default/active/4afc43d4-25cb-4c33-a518-ec3b55020392",
@@ -118719,16 +118652,17 @@
       "reference": "keka:digimantra/4afc43d4-25cb-4c33-a518-ec3b55020392"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "DigiMantra",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://digimantra.keka.com/careers/api/embedjobs/default/active/4afc43d4-25cb-4c33-a518-ec3b55020392"
-    }
+    },
+    "companyDomain": "digimantra.com"
   },
   "dmudubai-4341e0f9-1755-414b-bba4-6d9752705457": {
-    "name": "Dmudubai 4341E0F9 1755 414B Bba4 6D9752705457",
+    "name": "De Montfort University Dubai",
     "ats": "keka",
     "token": "dmudubai/4341e0f9-1755-414b-bba4-6d9752705457",
     "sourceUrl": "https://dmudubai.keka.com/careers/api/embedjobs/default/active/4341e0f9-1755-414b-bba4-6d9752705457",
@@ -118737,16 +118671,17 @@
       "reference": "keka:dmudubai/4341e0f9-1755-414b-bba4-6d9752705457"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "De Montfort University Dubai",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://dmudubai.keka.com/careers/api/embedjobs/default/active/4341e0f9-1755-414b-bba4-6d9752705457"
-    }
+    },
+    "companyDomain": "dmu.ac.uk"
   },
   "eccentric-18984f3b-2a4c-4e49-a5d3-a76401276d43": {
-    "name": "Eccentric 18984F3B 2A4C 4E49 A5D3 A76401276D43",
+    "name": "Eccentric",
     "ats": "keka",
     "token": "eccentric/18984f3b-2a4c-4e49-a5d3-a76401276d43",
     "sourceUrl": "https://eccentric.keka.com/careers/api/embedjobs/default/active/18984f3b-2a4c-4e49-a5d3-a76401276d43",
@@ -118755,16 +118690,17 @@
       "reference": "keka:eccentric/18984f3b-2a4c-4e49-a5d3-a76401276d43"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Eccentric",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://eccentric.keka.com/careers/api/embedjobs/default/active/18984f3b-2a4c-4e49-a5d3-a76401276d43"
-    }
+    },
+    "companyDomain": "weareeccentric.com"
   },
   "eccouncil-672bee38-2b8d-4e2a-82c1-b777fd7c5945": {
-    "name": "Eccouncil 672Bee38 2B8D 4E2A 82C1 B777Fd7C5945",
+    "name": "EC-Council",
     "ats": "keka",
     "token": "eccouncil/672bee38-2b8d-4e2a-82c1-b777fd7c5945",
     "sourceUrl": "https://eccouncil.keka.com/careers/api/embedjobs/672bee38-2b8d-4e2a-82c1-b777fd7c5945",
@@ -118773,16 +118709,17 @@
       "reference": "keka:eccouncil/672bee38-2b8d-4e2a-82c1-b777fd7c5945"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "EC-Council",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://eccouncil.keka.com/careers/api/embedjobs/672bee38-2b8d-4e2a-82c1-b777fd7c5945"
-    }
+    },
+    "companyDomain": "eccouncil.org"
   },
   "elesaganter-e2542478-9670-4bb2-931f-09dd022acf83": {
-    "name": "Elesaganter E2542478 9670 4Bb2 931F 09Dd022Acf83",
+    "name": "Elesa+Ganter India",
     "ats": "keka",
     "token": "elesaganter/e2542478-9670-4bb2-931f-09dd022acf83",
     "sourceUrl": "https://elesaganter.keka.com/careers/api/embedjobs/e2542478-9670-4bb2-931f-09dd022acf83",
@@ -118791,16 +118728,17 @@
       "reference": "keka:elesaganter/e2542478-9670-4bb2-931f-09dd022acf83"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Elesa+Ganter India",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://elesaganter.keka.com/careers/api/embedjobs/e2542478-9670-4bb2-931f-09dd022acf83"
-    }
+    },
+    "companyDomain": "elesa-ganter.in"
   },
   "eloelo-2529a96e-6553-4589-8ddc-3352d52978cf": {
-    "name": "Eloelo 2529A96E 6553 4589 8Ddc 3352D52978Cf",
+    "name": "Eloelo",
     "ats": "keka",
     "token": "eloelo/2529a96e-6553-4589-8ddc-3352d52978cf",
     "sourceUrl": "https://eloelo.keka.com/careers/api/embedjobs/default/active/2529a96e-6553-4589-8ddc-3352d52978cf",
@@ -118809,16 +118747,17 @@
       "reference": "keka:eloelo/2529a96e-6553-4589-8ddc-3352d52978cf"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Eloelo",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://eloelo.keka.com/careers/api/embedjobs/default/active/2529a96e-6553-4589-8ddc-3352d52978cf"
-    }
+    },
+    "companyDomain": "eloelo.in"
   },
   "flowdynamics-48de1226-1119-4dad-afdd-fefa3a93973": {
-    "name": "Flowdynamics 48De1226 1119 4Dad Afdd Fefa3A93973",
+    "name": "Flow Dynamics India",
     "ats": "keka",
     "token": "flowdynamics/48de1226-1119-4dad-afdd-fefa3a93973e",
     "sourceUrl": "https://flowdynamics.keka.com/careers/api/embedjobs/default/active/48de1226-1119-4dad-afdd-fefa3a93973e",
@@ -118827,16 +118766,17 @@
       "reference": "keka:flowdynamics/48de1226-1119-4dad-afdd-fefa3a93973e"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Flow Dynamics India",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://flowdynamics.keka.com/careers/api/embedjobs/default/active/48de1226-1119-4dad-afdd-fefa3a93973e"
-    }
+    },
+    "companyDomain": "flowdynamics.in"
   },
   "fourtyseven-810927f8-e0b9-46dd-9775-0b3e79468643": {
-    "name": "Fourtyseven 810927F8 E0B9 46Dd 9775 0B3E79468643",
+    "name": "47Billion",
     "ats": "keka",
     "token": "fourtyseven/810927f8-e0b9-46dd-9775-0b3e79468643",
     "sourceUrl": "https://fourtyseven.keka.com/careers/api/embedjobs/default/active/810927f8-e0b9-46dd-9775-0b3e79468643",
@@ -118845,16 +118785,17 @@
       "reference": "keka:fourtyseven/810927f8-e0b9-46dd-9775-0b3e79468643"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "47Billion",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://fourtyseven.keka.com/careers/api/embedjobs/default/active/810927f8-e0b9-46dd-9775-0b3e79468643"
-    }
+    },
+    "companyDomain": "47billion.com"
   },
   "fynd-994962a9-671d-44ed-9bd3-40c42bdb124d": {
-    "name": "Fynd 994962A9 671D 44Ed 9Bd3 40C42Bdb124D",
+    "name": "Fynd",
     "ats": "keka",
     "token": "fynd/994962a9-671d-44ed-9bd3-40c42bdb124d",
     "sourceUrl": "https://fynd.keka.com/careers/api/embedjobs/default/active/994962a9-671d-44ed-9bd3-40c42bdb124d",
@@ -118863,16 +118804,17 @@
       "reference": "keka:fynd/994962a9-671d-44ed-9bd3-40c42bdb124d"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Fynd",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://fynd.keka.com/careers/api/embedjobs/default/active/994962a9-671d-44ed-9bd3-40c42bdb124d"
-    }
+    },
+    "companyDomain": "fynd.com"
   },
   "getvisitapp-85097cae-5db7-4bf2-84d3-01d1b059a9b9": {
-    "name": "Getvisitapp 85097Cae 5Db7 4Bf2 84D3 01D1B059A9B9",
+    "name": "Visit Health",
     "ats": "keka",
     "token": "getvisitapp/85097cae-5db7-4bf2-84d3-01d1b059a9b9",
     "sourceUrl": "https://getvisitapp.keka.com/careers/api/embedjobs/default/active/85097cae-5db7-4bf2-84d3-01d1b059a9b9",
@@ -118881,16 +118823,17 @@
       "reference": "keka:getvisitapp/85097cae-5db7-4bf2-84d3-01d1b059a9b9"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Visit Health",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://getvisitapp.keka.com/careers/api/embedjobs/default/active/85097cae-5db7-4bf2-84d3-01d1b059a9b9"
-    }
+    },
+    "companyDomain": "getvisitapp.com"
   },
   "grexa-0e4b3bbc-4e37-457e-bd2a-86041dc87433": {
-    "name": "Grexa 0E4B3Bbc 4E37 457E Bd2A 86041Dc87433",
+    "name": "Grexa",
     "ats": "keka",
     "token": "grexa/0e4b3bbc-4e37-457e-bd2a-86041dc87433",
     "sourceUrl": "https://grexa.keka.com/careers/api/embedjobs/default/active/0e4b3bbc-4e37-457e-bd2a-86041dc87433",
@@ -118899,16 +118842,17 @@
       "reference": "keka:grexa/0e4b3bbc-4e37-457e-bd2a-86041dc87433"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Grexa",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://grexa.keka.com/careers/api/embedjobs/default/active/0e4b3bbc-4e37-457e-bd2a-86041dc87433"
-    }
+    },
+    "companyDomain": "grexa.ai"
   },
   "gurully-474607bd-b386-4e85-9f7f-9678c578bdbf": {
-    "name": "Gurully 474607Bd B386 4E85 9F7F 9678C578Bdbf",
+    "name": "Gurully",
     "ats": "keka",
     "token": "gurully/474607bd-b386-4e85-9f7f-9678c578bdbf",
     "sourceUrl": "https://gurully.keka.com/careers/api/embedjobs/default/active/474607bd-b386-4e85-9f7f-9678c578bdbf",
@@ -118917,16 +118861,17 @@
       "reference": "keka:gurully/474607bd-b386-4e85-9f7f-9678c578bdbf"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Gurully",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://gurully.keka.com/careers/api/embedjobs/default/active/474607bd-b386-4e85-9f7f-9678c578bdbf"
-    }
+    },
+    "companyDomain": "gurully.com"
   },
   "hasel-5a5f38d0-412a-4bda-afe6-2a363115fc36": {
-    "name": "Hasel 5A5F38D0 412A 4Bda Afe6 2A363115Fc36",
+    "name": "HB+",
     "ats": "keka",
     "token": "hasel/5a5f38d0-412a-4bda-afe6-2a363115fc36",
     "sourceUrl": "https://hasel.keka.com/careers/api/embedjobs/default/active/5a5f38d0-412a-4bda-afe6-2a363115fc36",
@@ -118935,16 +118880,17 @@
       "reference": "keka:hasel/5a5f38d0-412a-4bda-afe6-2a363115fc36"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "HB+",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://hasel.keka.com/careers/api/embedjobs/default/active/5a5f38d0-412a-4bda-afe6-2a363115fc36"
-    }
+    },
+    "companyDomain": "hbplus.fit"
   },
   "hr-24040a7e-a7c5-47a5-9cd5-019962c66385": {
-    "name": "Hr 24040A7E A7C5 47A5 9Cd5 019962C66385",
+    "name": "Keka",
     "ats": "keka",
     "token": "hr/24040a7e-a7c5-47a5-9cd5-019962c66385",
     "sourceUrl": "https://hr.keka.com/careers/api/embedjobs/default/active/24040a7e-a7c5-47a5-9cd5-019962c66385",
@@ -118953,16 +118899,17 @@
       "reference": "keka:hr/24040a7e-a7c5-47a5-9cd5-019962c66385"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Keka",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://hr.keka.com/careers/api/embedjobs/default/active/24040a7e-a7c5-47a5-9cd5-019962c66385"
-    }
+    },
+    "companyDomain": "keka.com"
   },
   "icmcapital-df138756-e49d-4c4d-8eb5-6dc350798093": {
-    "name": "Icmcapital Df138756 E49D 4C4D 8Eb5 6Dc350798093",
+    "name": "ICM Capital",
     "ats": "keka",
     "token": "icmcapital/df138756-e49d-4c4d-8eb5-6dc350798093",
     "sourceUrl": "https://icmcapital.keka.com/careers/api/embedjobs/default/active/df138756-e49d-4c4d-8eb5-6dc350798093",
@@ -118971,16 +118918,17 @@
       "reference": "keka:icmcapital/df138756-e49d-4c4d-8eb5-6dc350798093"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "ICM Capital",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://icmcapital.keka.com/careers/api/embedjobs/default/active/df138756-e49d-4c4d-8eb5-6dc350798093"
-    }
+    },
+    "companyDomain": "icm.com"
   },
   "icreativeaktiv-9555436d-52b6-4b97-9c76-4cd50c874": {
-    "name": "Icreativeaktiv 9555436D 52B6 4B97 9C76 4Cd50C874",
+    "name": "iCreative Technologies & Aktiv Software",
     "ats": "keka",
     "token": "icreativeaktiv/9555436d-52b6-4b97-9c76-4cd50c8740f4",
     "sourceUrl": "https://icreativeaktiv.keka.com/careers/api/embedjobs/default/active/9555436d-52b6-4b97-9c76-4cd50c8740f4",
@@ -118989,16 +118937,17 @@
       "reference": "keka:icreativeaktiv/9555436d-52b6-4b97-9c76-4cd50c8740f4"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "iCreative Technologies & Aktiv Software",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://icreativeaktiv.keka.com/careers/api/embedjobs/default/active/9555436d-52b6-4b97-9c76-4cd50c8740f4"
-    }
+    },
+    "companyDomain": "icreativetechnologies.com"
   },
   "inkey-430eec69-7cfe-4012-b681-5bf62782e911": {
-    "name": "Inkey 430Eec69 7Cfe 4012 B681 5Bf62782E911",
+    "name": "Inkey Solutions",
     "ats": "keka",
     "token": "inkey/430eec69-7cfe-4012-b681-5bf62782e911",
     "sourceUrl": "https://inkey.keka.com/careers/api/embedjobs/default/active/430eec69-7cfe-4012-b681-5bf62782e911",
@@ -119007,16 +118956,17 @@
       "reference": "keka:inkey/430eec69-7cfe-4012-b681-5bf62782e911"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Inkey Solutions",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://inkey.keka.com/careers/api/embedjobs/default/active/430eec69-7cfe-4012-b681-5bf62782e911"
-    }
+    },
+    "companyDomain": "inkeysolutions.com"
   },
   "insidea-8d51987d-afb6-4331-88b6-7b307e30c191": {
-    "name": "Insidea 8D51987D Afb6 4331 88B6 7B307E30C191",
+    "name": "INSIDEA",
     "ats": "keka",
     "token": "insidea/8d51987d-afb6-4331-88b6-7b307e30c191",
     "sourceUrl": "https://insidea.keka.com/careers/api/embedjobs/8d51987d-afb6-4331-88b6-7b307e30c191",
@@ -119025,16 +118975,17 @@
       "reference": "keka:insidea/8d51987d-afb6-4331-88b6-7b307e30c191"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "INSIDEA",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://insidea.keka.com/careers/api/embedjobs/8d51987d-afb6-4331-88b6-7b307e30c191"
-    }
+    },
+    "companyDomain": "insidea.com"
   },
   "isdm-3b50500a-5547-408e-a5b5-76e81c096166": {
-    "name": "Isdm 3B50500A 5547 408E A5B5 76E81C096166",
+    "name": "ISDM",
     "ats": "keka",
     "token": "isdm/3b50500a-5547-408e-a5b5-76e81c096166",
     "sourceUrl": "https://isdm.keka.com/careers/api/embedjobs/default/active/3b50500a-5547-408e-a5b5-76e81c096166",
@@ -119043,16 +118994,17 @@
       "reference": "keka:isdm/3b50500a-5547-408e-a5b5-76e81c096166"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "ISDM",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://isdm.keka.com/careers/api/embedjobs/default/active/3b50500a-5547-408e-a5b5-76e81c096166"
-    }
+    },
+    "companyDomain": "isdm.org.in"
   },
   "iteachschools-7650aa3c-662c-4ed0-970e-0602243fef": {
-    "name": "Iteachschools 7650Aa3C 662C 4Ed0 970E 0602243Fef",
+    "name": "iTeach Schools",
     "ats": "keka",
     "token": "iteachschools/7650aa3c-662c-4ed0-970e-0602243fef1a",
     "sourceUrl": "https://iteachschools.keka.com/careers/api/embedjobs/default/active/7650aa3c-662c-4ed0-970e-0602243fef1a",
@@ -119061,16 +119013,17 @@
       "reference": "keka:iteachschools/7650aa3c-662c-4ed0-970e-0602243fef1a"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "iTeach Schools",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://iteachschools.keka.com/careers/api/embedjobs/default/active/7650aa3c-662c-4ed0-970e-0602243fef1a"
-    }
+    },
+    "companyDomain": "iteachschools.org"
   },
   "jupiter-b5279857-cf81-4dde-a215-fc48957ee2b5": {
-    "name": "Jupiter B5279857 Cf81 4Dde A215 Fc48957Ee2B5",
+    "name": "Jupiter",
     "ats": "keka",
     "token": "jupiter/b5279857-cf81-4dde-a215-fc48957ee2b5",
     "sourceUrl": "https://jupiter.keka.com/careers/api/embedjobs/default/active/b5279857-cf81-4dde-a215-fc48957ee2b5",
@@ -119079,16 +119032,17 @@
       "reference": "keka:jupiter/b5279857-cf81-4dde-a215-fc48957ee2b5"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Jupiter",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://jupiter.keka.com/careers/api/embedjobs/default/active/b5279857-cf81-4dde-a215-fc48957ee2b5"
-    }
+    },
+    "companyDomain": "jupiter.money"
   },
   "justopulse-775b9cae-bf29-4cd0-b99b-3fae09908e19": {
-    "name": "Justopulse 775B9Cae Bf29 4Cd0 B99B 3Fae09908E19",
+    "name": "Justo",
     "ats": "keka",
     "token": "justopulse/775b9cae-bf29-4cd0-b99b-3fae09908e19",
     "sourceUrl": "https://justopulse.keka.com/careers/api/embedjobs/default/active/775b9cae-bf29-4cd0-b99b-3fae09908e19",
@@ -119097,16 +119051,17 @@
       "reference": "keka:justopulse/775b9cae-bf29-4cd0-b99b-3fae09908e19"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Justo",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://justopulse.keka.com/careers/api/embedjobs/default/active/775b9cae-bf29-4cd0-b99b-3fae09908e19"
-    }
+    },
+    "companyDomain": "justo.co.in"
   },
   "kpgroup-0e329376-fd32-40b6-afd2-d8fcbcd44435": {
-    "name": "Kpgroup 0E329376 Fd32 40B6 Afd2 D8Fcbcd44435",
+    "name": "KP Group",
     "ats": "keka",
     "token": "kpgroup/0e329376-fd32-40b6-afd2-d8fcbcd44435",
     "sourceUrl": "https://kpgroup.keka.com/careers/api/embedjobs/default/active/0e329376-fd32-40b6-afd2-d8fcbcd44435",
@@ -119115,16 +119070,17 @@
       "reference": "keka:kpgroup/0e329376-fd32-40b6-afd2-d8fcbcd44435"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "KP Group",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://kpgroup.keka.com/careers/api/embedjobs/default/active/0e329376-fd32-40b6-afd2-d8fcbcd44435"
-    }
+    },
+    "companyDomain": "kpgroup.co"
   },
   "krisala-71b09ae1-3632-4928-be1d-c19423d165ff": {
-    "name": "Krisala 71B09Ae1 3632 4928 Be1D C19423D165Ff",
+    "name": "Krisala Developers",
     "ats": "keka",
     "token": "krisala/71b09ae1-3632-4928-be1d-c19423d165ff",
     "sourceUrl": "https://krisala.keka.com/careers/api/embedjobs/71b09ae1-3632-4928-be1d-c19423d165ff",
@@ -119133,16 +119089,17 @@
       "reference": "keka:krisala/71b09ae1-3632-4928-be1d-c19423d165ff"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Krisala Developers",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://krisala.keka.com/careers/api/embedjobs/71b09ae1-3632-4928-be1d-c19423d165ff"
-    }
+    },
+    "companyDomain": "krisala.com"
   },
   "kukufm-5362872d-daba-45b9-9d81-a0512a324b2c": {
-    "name": "Kukufm 5362872D Daba 45B9 9D81 A0512A324B2C",
+    "name": "Kuku FM",
     "ats": "keka",
     "token": "kukufm/5362872d-daba-45b9-9d81-a0512a324b2c",
     "sourceUrl": "https://kukufm.keka.com/careers/api/embedjobs/5362872d-daba-45b9-9d81-a0512a324b2c",
@@ -119151,16 +119108,17 @@
       "reference": "keka:kukufm/5362872d-daba-45b9-9d81-a0512a324b2c"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Kuku FM",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://kukufm.keka.com/careers/api/embedjobs/5362872d-daba-45b9-9d81-a0512a324b2c"
-    }
+    },
+    "companyDomain": "kukufm.com"
   },
   "kunskapsskolan-03455af1-bb39-4e60-ae7d-392ba81c6": {
-    "name": "Kunskapsskolan 03455Af1 Bb39 4E60 Ae7D 392Ba81C6",
+    "name": "Kunskapsskolan India",
     "ats": "keka",
     "token": "kunskapsskolan/03455af1-bb39-4e60-ae7d-392ba81c6152",
     "sourceUrl": "https://kunskapsskolan.keka.com/careers/api/embedjobs/03455af1-bb39-4e60-ae7d-392ba81c6152",
@@ -119169,16 +119127,17 @@
       "reference": "keka:kunskapsskolan/03455af1-bb39-4e60-ae7d-392ba81c6152"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Kunskapsskolan India",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://kunskapsskolan.keka.com/careers/api/embedjobs/03455af1-bb39-4e60-ae7d-392ba81c6152"
-    }
+    },
+    "companyDomain": "ked.edu.in"
   },
   "latentbridge-20cb7d0d-300f-4fa4-8924-1e50af7a58d": {
-    "name": "Latentbridge 20Cb7D0D 300F 4Fa4 8924 1E50Af7A58D",
+    "name": "LatentBridge",
     "ats": "keka",
     "token": "latentbridge/20cb7d0d-300f-4fa4-8924-1e50af7a58dc",
     "sourceUrl": "https://latentbridge.keka.com/careers/api/embedjobs/20cb7d0d-300f-4fa4-8924-1e50af7a58dc",
@@ -119187,16 +119146,17 @@
       "reference": "keka:latentbridge/20cb7d0d-300f-4fa4-8924-1e50af7a58dc"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "LatentBridge",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://latentbridge.keka.com/careers/api/embedjobs/20cb7d0d-300f-4fa4-8924-1e50af7a58dc"
-    }
+    },
+    "companyDomain": "latentbridge.com"
   },
   "learningcenter-017b6041-9229-4760-8efd-12240fda0": {
-    "name": "Learningcenter 017B6041 9229 4760 8Efd 12240Fda0",
+    "name": "Saturday Art Class",
     "ats": "keka",
     "token": "learningcenter/017b6041-9229-4760-8efd-12240fda06be",
     "sourceUrl": "https://learningcenter.keka.com/careers/api/embedjobs/default/active/017b6041-9229-4760-8efd-12240fda06be",
@@ -119205,16 +119165,17 @@
       "reference": "keka:learningcenter/017b6041-9229-4760-8efd-12240fda06be"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Saturday Art Class",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://learningcenter.keka.com/careers/api/embedjobs/default/active/017b6041-9229-4760-8efd-12240fda06be"
-    }
+    },
+    "companyDomain": "saturdayartclass.org"
   },
   "loop-3c648902-7075-4758-8ad3-c077e36641f4": {
-    "name": "Loop 3C648902 7075 4758 8Ad3 C077E36641F4",
+    "name": "Loop Health",
     "ats": "keka",
     "token": "loop/3c648902-7075-4758-8ad3-c077e36641f4",
     "sourceUrl": "https://loop.keka.com/careers/api/embedjobs/default/active/3c648902-7075-4758-8ad3-c077e36641f4",
@@ -119223,16 +119184,17 @@
       "reference": "keka:loop/3c648902-7075-4758-8ad3-c077e36641f4"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Loop Health",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://loop.keka.com/careers/api/embedjobs/default/active/3c648902-7075-4758-8ad3-c077e36641f4"
-    }
+    },
+    "companyDomain": "loophealth.com"
   },
   "metayb-c7f3951a-6709-4b6b-a5d3-1e58ba9ae906": {
-    "name": "Metayb C7F3951A 6709 4B6B A5D3 1E58Ba9Ae906",
+    "name": "Metayb",
     "ats": "keka",
     "token": "metayb/c7f3951a-6709-4b6b-a5d3-1e58ba9ae906",
     "sourceUrl": "https://metayb.keka.com/careers/api/embedjobs/c7f3951a-6709-4b6b-a5d3-1e58ba9ae906",
@@ -119241,16 +119203,17 @@
       "reference": "keka:metayb/c7f3951a-6709-4b6b-a5d3-1e58ba9ae906"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Metayb",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://metayb.keka.com/careers/api/embedjobs/c7f3951a-6709-4b6b-a5d3-1e58ba9ae906"
-    }
+    },
+    "companyDomain": "metayb.ai"
   },
   "mihup-a098d8b7-d7c6-4bf6-af8d-51a49826e4f9": {
-    "name": "Mihup A098D8B7 D7C6 4Bf6 Af8D 51A49826E4F9",
+    "name": "Mihup",
     "ats": "keka",
     "token": "mihup/a098d8b7-d7c6-4bf6-af8d-51a49826e4f9",
     "sourceUrl": "https://mihup.keka.com/careers/api/embedjobs/default/active/a098d8b7-d7c6-4bf6-af8d-51a49826e4f9",
@@ -119259,16 +119222,17 @@
       "reference": "keka:mihup/a098d8b7-d7c6-4bf6-af8d-51a49826e4f9"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Mihup",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://mihup.keka.com/careers/api/embedjobs/default/active/a098d8b7-d7c6-4bf6-af8d-51a49826e4f9"
-    }
+    },
+    "companyDomain": "mihup.ai"
   },
   "mittalgroup-2bc429c4-5707-443d-859f-1c0b86345569": {
-    "name": "Mittalgroup 2Bc429C4 5707 443D 859F 1C0B86345569",
+    "name": "Mittal Group",
     "ats": "keka",
     "token": "mittalgroup/2bc429c4-5707-443d-859f-1c0b86345569",
     "sourceUrl": "https://mittalgroup.keka.com/careers/api/embedjobs/default/active/2bc429c4-5707-443d-859f-1c0b86345569",
@@ -119277,16 +119241,17 @@
       "reference": "keka:mittalgroup/2bc429c4-5707-443d-859f-1c0b86345569"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Mittal Group",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://mittalgroup.keka.com/careers/api/embedjobs/default/active/2bc429c4-5707-443d-859f-1c0b86345569"
-    }
+    },
+    "companyDomain": "mittalbuilders.com"
   },
   "motiveminds-397882c8-bbf9-48b3-894d-a459ef1f76ec": {
-    "name": "Motiveminds 397882C8 Bbf9 48B3 894D A459Ef1F76Ec",
+    "name": "Motiveminds",
     "ats": "keka",
     "token": "motiveminds/397882c8-bbf9-48b3-894d-a459ef1f76ec",
     "sourceUrl": "https://motiveminds.keka.com/careers/api/embedjobs/default/active/397882c8-bbf9-48b3-894d-a459ef1f76ec",
@@ -119295,16 +119260,17 @@
       "reference": "keka:motiveminds/397882c8-bbf9-48b3-894d-a459ef1f76ec"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Motiveminds",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://motiveminds.keka.com/careers/api/embedjobs/default/active/397882c8-bbf9-48b3-894d-a459ef1f76ec"
-    }
+    },
+    "companyDomain": "motiveminds.ai"
   },
   "mozilortech-39eb439e-4104-4109-aff0-190b7b152108": {
-    "name": "Mozilortech 39Eb439E 4104 4109 Aff0 190B7B152108",
+    "name": "Mozilor",
     "ats": "keka",
     "token": "mozilortech/39eb439e-4104-4109-aff0-190b7b152108",
     "sourceUrl": "https://mozilortech.keka.com/careers/api/embedjobs/default/active/39eb439e-4104-4109-aff0-190b7b152108",
@@ -119313,16 +119279,17 @@
       "reference": "keka:mozilortech/39eb439e-4104-4109-aff0-190b7b152108"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Mozilor",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://mozilortech.keka.com/careers/api/embedjobs/default/active/39eb439e-4104-4109-aff0-190b7b152108"
-    }
+    },
+    "companyDomain": "mozilor.com"
   },
   "msclinical-7e998107-8540-43f0-9d65-d369bf831aa3": {
-    "name": "Msclinical 7E998107 8540 43F0 9D65 D369Bf831Aa3",
+    "name": "MS Clinical Research",
     "ats": "keka",
     "token": "msclinical/7e998107-8540-43f0-9d65-d369bf831aa3",
     "sourceUrl": "https://msclinical.keka.com/careers/api/embedjobs/7e998107-8540-43f0-9d65-d369bf831aa3",
@@ -119331,16 +119298,17 @@
       "reference": "keka:msclinical/7e998107-8540-43f0-9d65-d369bf831aa3"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "MS Clinical Research",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://msclinical.keka.com/careers/api/embedjobs/7e998107-8540-43f0-9d65-d369bf831aa3"
-    }
+    },
+    "companyDomain": "msclinical.com"
   },
   "netwayindia-f47717de-0a92-45dd-b984-8bed6c256a61": {
-    "name": "Netwayindia F47717De 0A92 45Dd B984 8Bed6C256A61",
+    "name": "Astroyogi",
     "ats": "keka",
     "token": "netwayindia/f47717de-0a92-45dd-b984-8bed6c256a61",
     "sourceUrl": "https://netwayindia.keka.com/careers/api/embedjobs/default/active/f47717de-0a92-45dd-b984-8bed6c256a61",
@@ -119349,13 +119317,14 @@
       "reference": "keka:netwayindia/f47717de-0a92-45dd-b984-8bed6c256a61"
     },
     "verification": {
-      "observedCompanyName": "",
-      "identityEvidence": "provider_board",
+      "observedCompanyName": "Astroyogi",
+      "identityEvidence": "named_by_review",
       "payloadVersion": "keka:directory",
       "jobCount": 0,
       "checkedAt": "2026-10-06T12:36:33.903798+00:00",
       "canonicalSourceUrl": "https://netwayindia.keka.com/careers/api/embedjobs/default/active/f47717de-0a92-45dd-b984-8bed6c256a61"
-    }
+    },
+    "companyDomain": "astroyogi.com"
   },
   "bb": {
     "name": "Bb",
@@ -136086,25 +136055,6 @@
       "jobCount": 25,
       "checkedAt": "2026-09-20T18:01:15.464Z",
       "canonicalSourceUrl": "https://dayalgroup.keka.com/careers/api/embedjobs/fbaa59d0-b067-46a5-bdc7-9be663779896"
-    }
-  },
-  "denken": {
-    "name": "Denken Solutions India Pvt Ltd",
-    "ats": "keka",
-    "token": "denken/a2025046-76f1-49b8-abfb-9b2553a751c6",
-    "sourceUrl": "https://denken.keka.com/careers/api/embedjobs/a2025046-76f1-49b8-abfb-9b2553a751c6",
-    "discoveredFrom": {
-      "channel": "provider_directory",
-      "reference": "https://denken.keka.com/careers"
-    },
-    "verification": {
-      "observedCompanyName": "Denken Solutions India Pvt Ltd",
-      "identityEvidence": "provider_board",
-      "contentType": "application/json; charset=utf-8",
-      "payloadVersion": "keka-embedjobs:v1",
-      "jobCount": 13,
-      "checkedAt": "2026-09-20T18:01:15.840Z",
-      "canonicalSourceUrl": "https://denken.keka.com/careers/api/embedjobs/a2025046-76f1-49b8-abfb-9b2553a751c6"
     }
   },
   "digimantra": {

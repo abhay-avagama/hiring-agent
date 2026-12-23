@@ -166,3 +166,15 @@ test("--require-country keeps a board only when one of its jobs is eligible ther
   expect(again.selected).toBe(0);
   expect(again.skipped.coolingDown).toBe(1);
 });
+
+test("an id is never a name: hex runs with a digit are caught, real words are not", async () => {
+  const { looksLikeIdName } = await import("../src/board-verification.ts");
+  for (const name of ["10Decoders 8A08095F 29Fa 4856 Ac19 F693Dcf00Ad1", "Deaa6ad2 D184 436b B69e 17f761da1d94", "Acme 4cd2b1aa"]) expect(looksLikeIdName(name)).toBe(true);
+  for (const name of ["Deadbeef Labs", "Accenture", "1Password", "Fynd", "84.51", "Group Bayport", "Cafebabe"]) expect(looksLikeIdName(name)).toBe(false);
+});
+
+test("the shipped catalog has no board named by an id", async () => {
+  const { looksLikeIdName } = await import("../src/board-verification.ts");
+  const catalog = await Bun.file(new URL("../data/companies.json", import.meta.url)).json() as Record<string, { name: string }>;
+  expect(Object.entries(catalog).filter(([, entry]) => looksLikeIdName(entry.name)).map(([slug]) => slug)).toEqual([]);
+});

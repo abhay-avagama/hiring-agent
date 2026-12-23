@@ -48,7 +48,7 @@ export interface BoardVerificationReport {
   skipped: { inCatalog: number; coolingDown: number; unsupported: number; deferred: number; excluded: number };
   verified: number;
   added: string[];
-  rejected: Array<{ sourceKey: string; reason: "unreachable" | "invalid_payload" | "empty_board" | "duplicate_slug" | "no_country_jobs"; detail: string }>;
+  rejected: Array<{ sourceKey: string; reason: "unreachable" | "invalid_payload" | "empty_board" | "duplicate_slug" | "no_country_jobs" | "unnamed"; detail: string }>;
   catalogSize: number;
 }
 
@@ -98,6 +98,8 @@ export async function verifyBoards(registryPath: string, catalogPath: string, op
         try {
           const probe = await probeBoard(lead, fetcher, timeoutMs);
           const name = probe.providerName || lead.companyMatches[0]?.companyName || humanize(lead.token);
+          // A name that is an id is no name: "Deaa6ad2 D184 436b" went out in a public post (Dec 2026).
+          if (!name || looksLikeIdName(name)) throw new BoardError("unnamed", `No employer name, only an id: ${name}`);
           const source = resolveSource(lead.sourceUrl)!;
           // A board that answers is not yet a board worth crawling: most Common Crawl leads are small boards with no
           // India or US role, and each one costs the crawl a request every cycle. The probe reads only the listing,
@@ -150,7 +152,7 @@ export function looksLikeTestBoard(token: string): boolean {
 }
 
 class BoardError extends Error {
-  constructor(readonly reason: "unreachable" | "invalid_payload" | "empty_board" | "no_country_jobs", message: string) { super(message); }
+  constructor(readonly reason: "unreachable" | "invalid_payload" | "empty_board" | "no_country_jobs" | "unnamed", message: string) { super(message); }
 }
 
 async function probeBoard(lead: EnrichmentLead, fetcher: Fetch, timeoutMs: number): Promise<{ providerName: string; contentType: string; payloadVersion: string; jobCount: number }> {
@@ -198,6 +200,12 @@ function uniqueSlug(lead: EnrichmentLead, used: Set<string>): string | null {
 }
 
 /** "acme-corp" -> "Acme Corp". Used only when the provider exposes no company name. */
+/** A hex run of 8 or more with at least one digit: a UUID or hash piece, never a word ("Deadbeef" has no digit). */
+const ID_RUN = /\b(?=[0-9a-f]*\d)[0-9a-f]{8,}\b/i;
+export function looksLikeIdName(name: string): boolean {
+  return ID_RUN.test(name);
+}
+
 export function humanize(token: string): string {
   return token.split(/[-_.]+/).filter(Boolean).map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
 }
