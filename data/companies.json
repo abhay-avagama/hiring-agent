@@ -134944,34 +134944,6 @@
       "canonicalSourceUrl": "https://apply.workable.com/zyte/"
     }
   },
-  "amneal": {
-    "name": "Amneal",
-    "ats": "oraclecloud",
-    "token": "hcfa.fa.us2.oraclecloud.com/CX_5001",
-    "cohorts": [
-      "IN"
-    ],
-    "companyDomain": "amneal.com",
-    "sourceUrl": "https://hcfa.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_5001/requisitions",
-    "discoveredFrom": {
-      "channel": "career_page",
-      "reference": "https://india.amneal.com/careers/search-our-career-opportunities/"
-    },
-    "domainEvidence": {
-      "kind": "company_page_link",
-      "reference": "https://india.amneal.com/careers/search-our-career-opportunities/"
-    },
-    "verification": {
-      "observedCompanyName": "Amneal",
-      "providerLinksDomain": false,
-      "identityEvidence": "company_page_link",
-      "contentType": "application/vnd.oracle.adf.resourcecollection+json",
-      "payloadVersion": "oracle-recruiting-ce:v1",
-      "jobCount": 118,
-      "checkedAt": "2026-11-25T18:07:39.686Z",
-      "canonicalSourceUrl": "https://hcfa.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_5001/requisitions"
-    }
-  },
   "dbs": {
     "name": "DBS Bank",
     "ats": "workday",

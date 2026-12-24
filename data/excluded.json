@@ -393,6 +393,7 @@
     {"ats": "oraclecloud", "token": "fa-evlf-saasfaprod1.fa.ocs.oraclecloud.com/CX_1", "name": "Hertz", "reason": "terms", "detail": "Terms bar automated access: 'Use any robot, spider, site search/retrieval application, or other manual or automatic device or process'", "excludedAt": "2026-12-23"},
     {"ats": "oraclecloud", "token": "fa-evlf-saasfaprod1.fa.ocs.oraclecloud.com/CX_2001", "name": "Oro Mobility (Fleet Mobility Solutions, LLC)", "reason": "terms", "detail": "Terms could not be read (403/blocked): https://www.oromobility.com/", "excludedAt": "2026-12-23"},
     {"ats": "oraclecloud", "token": "fa-erqf-saasfaprod1.fa.ocs.oraclecloud.com/CX_1", "name": "Artech", "reason": "staffing", "detail": "artech.com describes IT staff augmentation, direct hire, contract-to-hire and RPO services: staffing firm.", "excludedAt": "2026-12-23"},
-    {"ats": "oraclecloud", "token": "ibqhjb.fa.ocs.oraclecloud.com/MNPS", "name": "Metro Nashville Public Schools", "reason": "terms", "detail": "Terms could not be read (403/blocked): https://www.mnps.org/", "excludedAt": "2026-12-23"}
+    {"ats": "oraclecloud", "token": "ibqhjb.fa.ocs.oraclecloud.com/MNPS", "name": "Metro Nashville Public Schools", "reason": "terms", "detail": "Terms could not be read (403/blocked): https://www.mnps.org/", "excludedAt": "2026-12-23"},
+    {"ats": "oraclecloud", "token": "hcfa.fa.us2.oraclecloud.com/CX_5001", "name": "Amneal", "reason": "duplicate", "detail": "All 137 of its roles are also on hcfa.fa.us2.oraclecloud.com/AmnealCareers (316 roles, India and US), admitted as `amneal-careers` on 24 Dec 2026.", "excludedAt": "2026-12-24"}
   ]
 }
