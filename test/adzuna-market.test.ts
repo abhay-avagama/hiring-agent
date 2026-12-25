@@ -50,3 +50,14 @@ test("two-letter tenants match through aliases, and terms-excluded employers are
   const barred = marketCoverage(citi, { citi: { name: "Citi", token: "citi.wd5.myworkdayjobs.com/citi/2" } }, 50, [{ name: "Citi", token: "citi.wd5.myworkdayjobs.com/citi/2" }]);
   expect(barred).toEqual(expect.objectContaining({ coveredEmployers: 0, excludedEmployers: 1 }));
 });
+
+test("a passing Adzuna server error on the first page is retried, not fatal", async () => {
+  const statePath = join(await mkdtemp(join(tmpdir(), "openings-market-")), "market.json");
+  let calls = 0; const waits: number[] = [];
+  const flaky = async () => (++calls === 1 ? new Response("bad gateway", { status: 502 }) : Response.json({ count: 10, results: [{ id: "a1", company: { display_name: "Acme India" }, created: "2026-12-24T00:00:00Z" }] }));
+  const run = await sampleAdzunaMarket("id", "key", statePath, { fetcher: flaky, sleep: async (ms) => { waits.push(ms); }, now: () => new Date("2026-12-24T12:00:00Z") });
+  expect(run.newPostings).toBe(1);
+  expect(waits).toEqual([30_000]);
+  const down = async () => new Response("bad gateway", { status: 502 });
+  await expect(sampleAdzunaMarket("id", "key", statePath, { fetcher: down, sleep: async () => undefined })).rejects.toThrow("Adzuna HTTP 502");
+});

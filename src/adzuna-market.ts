@@ -23,7 +23,9 @@ export async function sampleAdzunaMarket(appId: string, appKey: string, statePat
   const search = async (page: number) => {
     const url = new URL(`https://api.adzuna.com/v1/api/jobs/${country}/search/${page}`);
     for (const [key, value] of Object.entries({ app_id: appId, app_key: appKey, results_per_page: "50", "content-type": "application/json", max_days_old: "1", sort_by: "date" })) url.searchParams.set(key, value);
-    const response = await fetcher(url.href, { signal: AbortSignal.timeout(30_000) });
+    let response = await fetcher(url.href, { signal: AbortSignal.timeout(30_000) });
+    // A single Adzuna 502 on page 1 cost the 24 Dec 2026 reading: retry server errors twice, 30 s apart.
+    for (let retry = 0; retry < 2 && response.status >= 500; retry += 1) { await sleep(30_000); response = await fetcher(url.href, { signal: AbortSignal.timeout(30_000) }); }
     if (response.status === 429) throw new Error("Adzuna allowance reached");
     if (!response.ok) throw new Error(`Adzuna HTTP ${response.status}`);
     return await response.json() as { count?: number; results?: Array<Record<string, unknown>> };
