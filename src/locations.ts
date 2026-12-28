@@ -122,7 +122,29 @@ const US_COUNTRY_STATE_PREFIX = /^US\s*-\s*([A-Z]{2})\s*-\s*(?=[A-Za-z0-9])/;
 const US_STATE_NAMES = /\b(Jersey City|Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming)\b/g;
 const US_METROS = /\b(San Francisco|SF Bay Area|Bay Area|Silicon Valley|New York City|NYC|Brooklyn|Manhattan|Boston|Seattle|Chicago|Los Angeles|San Diego|Palo Alto|Mountain View|Sunnyvale|Menlo Park|Redwood City|Santa Clara|Cupertino|Austin|Denver|Atlanta|Philadelphia|Pittsburgh|Miami|Dallas|Houston|Phoenix|Salt Lake City|Nashville|Raleigh|Minneapolis|Detroit)\b/i;
 
+/**
+ * First-level regions of countries whose ISO code is also a US state code, for "City, Region, XX" strings. "Hamburg,
+ * Hamburg, DE" and "Toronto, Ontario, CA" were filed under the US (Delaware, California): about 3,900 live roles,
+ * 28 Dec 2026. US three-part strings put a city or county in the middle ("Concord, Charlotte, NC"), never these.
+ * ponytail: the four codes with volume; add Israel (IL), Morocco (MA) and the rest when they show up in live data.
+ */
+const FOREIGN_REGIONS: Record<string, Set<string>> = Object.fromEntries(Object.entries({
+  DE: "baden-wurttemberg|bayern|bavaria|berlin|brandenburg|bremen|hamburg|hessen|hesse|mecklenburg-vorpommern|mecklenburg-western pomerania|niedersachsen|lower saxony|nordrhein-westfalen|north rhine-westphalia|rheinland-pfalz|rhineland-palatinate|saarland|sachsen|saxony|sachsen-anhalt|saxony-anhalt|schleswig-holstein|thuringen|thuringia",
+  CA: "ontario|quebec|british columbia|colombie-britannique|alberta|manitoba|saskatchewan|nova scotia|nouvelle-ecosse|new brunswick|nouveau-brunswick|nouveau brunswick|newfoundland and labrador|terre-neuve-et-labrador|prince edward island|ile-du-prince-edouard|northwest territories|yukon|nunavut",
+  CO: "antioquia|distrito capital de bogota|bogota d.c.|bogota dc|bogota|cundinamarca|valle del cauca|atlantico|santander|norte de santander|bolivar|risaralda|caldas|quindio|tolima|huila|boyaca|narino|cordoba|magdalena|cauca|meta|cesar|sucre|la guajira|casanare",
+  ID: "jakarta|dki jakarta|jakarta raya|jawa barat|west java|jawa tengah|central java|jawa timur|east java|banten|bali|yogyakarta|di yogyakarta|sumatera utara|north sumatra|riau|kepulauan riau|riau islands|kalimantan timur|east kalimantan|sulawesi selatan|south sulawesi",
+}).map(([code, names]) => [code, new Set(names.split("|"))]));
+const REGION_THEN_CODE = /,\s*([^,]+?)\s*,\s*([A-Z]{2})\s*$/;
+function foreignRegionCountry(location: string): string | undefined {
+  const match = REGION_THEN_CODE.exec(location);
+  if (!match) return undefined;
+  const region = match[1]!.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  return FOREIGN_REGIONS[match[2]!]?.has(region) ? match[2] : undefined;
+}
+
 function detectCountries(location: string): string[] {
+  const foreign = foreignRegionCountry(location);
+  if (foreign) return [foreign];
   const byName: string[] = [];
   const byCode: string[] = [];
   // "New Mexico", "New Jersey" and Jersey City are American, not Mexico and Jersey: country names are read with them taken out.

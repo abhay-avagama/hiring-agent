@@ -35,6 +35,17 @@ test("US state codes in City, ST locations are states, not countries", () => {
   expect(classifyJob(job("IN-Maharashtra-Pune-7th-Floor")).eligibleCountries).toEqual(["IN"]);
 });
 
+test("City, Region, XX with a foreign region is that country, not a US state (28 Dec 2026)", () => {
+  const cases: Array<[string, string]> = [
+    ["Bad Segeberg, Brandenburg, DE", "DE"], ["Hamburg, Hamburg, DE", "DE"], ["Köln, Nordrhein-Westfalen, DE", "DE"], ["Stuttgart, Baden-Württemberg, DE", "DE"],
+    ["Toronto, Ontario, CA", "CA"], ["Montréal, Québec, CA", "CA"], ["Moncton, Nouveau Brunswick, CA", "CA"],
+    ["Bogotá, Bogotá D.C., CO", "CO"], ["Medellín, Antioquia, CO", "CO"], ["Jakarta, Jakarta, ID", "ID"],
+    ["Wilmington, DE", "US"], ["Newark, New Castle, DE", "US"], ["Concord, Charlotte, NC", "US"], ["San Jose, CA", "US"],
+    ["Austin, TX, US", "US"], ["Dover, Delaware, US", "US"], ["Indianapolis, IN", "US"], ["Pune, Maharashtra, IN", "IN"],
+  ];
+  for (const [location, country] of cases) expect([location, classifyJob(job(location)).eligibleCountries]).toEqual([location, [country]]);
+});
+
 test("Indian state codes beside a named India are states, not countries", () => {
   for (const location of ["Hyderabad, TG, India", "Bengaluru, KA, India", "Mumbai, MH, India", "Panaji, GA, India"]) {
     expect(classifyJob(job(location)).eligibleCountries).toEqual(["IN"]);
