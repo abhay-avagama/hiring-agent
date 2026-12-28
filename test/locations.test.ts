@@ -98,3 +98,14 @@ test("a two-letter code inside a hyphenated place name is not a country", () => 
   for (const location of ["IN - Pune", "Pune-IN", "IN-Pune", "Pune, IN"]) expect(classifyJob(job(location)).eligibleCountries).toContain("IN");
   expect(classifyJob(job("Berlin-DE")).eligibleCountries).toContain("DE");
 });
+
+test("a (m/w/d) title is German-speaking: Munich, DE is Germany, an Austrian or Swiss read stays (28 Dec 2026)", () => {
+  const titled = (title: string, location: string) => classifyJob({ ...job(location), title }).eligibleCountries;
+  expect(titled("Serviceberater (m/w/d)", "Munich, DE")).toEqual(["DE"]);
+  expect(titled("Werkstudent (w/m/d)", "Hamburg, DE")).toEqual(["DE"]);
+  expect(titled("Projektleiter (m/w/d)", "Wien, Austria")).toEqual(["AT"]);
+  expect(titled("Entwickler (m/w/d)", "Zürich, Switzerland")).toEqual(["CH"]);
+  expect(titled("Engineer (m/f/d)", "Indianapolis, IN")).toEqual(["DE"]); // a bare code under a DACH title is not the US
+  expect(titled("Engineer (m/w/d)", "Remote, United States")).toEqual(["US"]); // a named country is kept
+  expect(titled("Engineer", "Wilmington, DE")).toEqual(["US"]); // no marker: Delaware as before
+});

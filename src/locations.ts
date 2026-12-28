@@ -37,11 +37,21 @@ export function isExplicitlyIndiaEligible(job: Job): boolean {
   return INDIA_INCLUSIVE_REGION_PATTERN.test(job.location) || INDIA_ELIGIBILITY_PATTERN.test(job.description);
 }
 
+const DACH = new Set(["DE", "AT", "CH"]);
+const DACH_TITLE = /\((?:[mwfdx]\s*[\/|,]\s*){1,3}[mwfdx]\)|\(gn\)|\(all genders?\)/i;
+const NAMED_US_OR_INDIA = /\b(united states|usa|india)\b/i;
+
 export function classifyJob(job: Job): Job {
   const workMode = inferWorkMode(job.location, job.workMode);
   const evidence = `${job.location}\n${job.description}`;
   const excludedCountries = detectExcludedCountries(evidence);
-  const eligibleCountries = detectCountries(job.location);
+  let eligibleCountries = detectCountries(job.location);
+  // "(m/w/d)" titles are German-language law (Germany, Austria, Switzerland): "Munich, DE" with one is Germany, not
+  // Delaware (753 live roles, 28 Dec 2026). A DACH country already read stays; a US or India read from a bare code goes.
+  if (DACH_TITLE.test(job.title) && eligibleCountries.some((code) => code === "US" || code === "IN") && !NAMED_US_OR_INDIA.test(job.location)) {
+    eligibleCountries = eligibleCountries.filter((code) => code !== "US" && code !== "IN");
+    if (!eligibleCountries.some((code) => DACH.has(code))) eligibleCountries.push("DE");
+  }
   if (workMode === "remote") eligibleCountries.push(...detectEligibleCountries(job.description));
   const uniqueEligibleCountries = [...new Set(eligibleCountries)].filter((code) => !excludedCountries.includes(code));
   const eligibleRegions = workMode === "remote" ? detectRegions(job.location, job.description) : [];
