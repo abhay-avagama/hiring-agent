@@ -50609,25 +50609,6 @@
       "canonicalSourceUrl": "https://dentsuaegis.wd3.myworkdayjobs.com/en-US/DAN_GLOBAL"
     }
   },
-  "denver": {
-    "name": "Denver",
-    "ats": "workday",
-    "token": "denver.wd1.myworkdayjobs.com/denver/Internal-Postings",
-    "sourceUrl": "https://denver.wd1.myworkdayjobs.com/en-US/Internal-Postings",
-    "discoveredFrom": {
-      "channel": "dataset",
-      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-30-index"
-    },
-    "verification": {
-      "observedCompanyName": "Denver",
-      "identityEvidence": "provider_board",
-      "contentType": "application/json",
-      "payloadVersion": "workday-cxs:v1",
-      "jobCount": 82,
-      "checkedAt": "2026-09-07T13:53:46.445Z",
-      "canonicalSourceUrl": "https://denver.wd1.myworkdayjobs.com/en-US/Internal-Postings"
-    }
-  },
   "denverhealth": {
     "name": "Denverhealth",
     "ats": "workday",
@@ -90781,7 +90762,7 @@
     }
   },
   "ngc": {
-    "name": "Ngc",
+    "name": "Northrop Grumman",
     "ats": "workday",
     "token": "ngc.wd1.myworkdayjobs.com/ngc/Northrop_Grumman_External_Site",
     "sourceUrl": "https://ngc.wd1.myworkdayjobs.com/en-US/Northrop_Grumman_External_Site",
@@ -139476,6 +139457,47 @@
       "contentType": "application/json",
       "payloadVersion": "oracle-recruiting-ce:v1",
       "jobCount": 141
+    }
+  },
+  "sonymusicentertainment": {
+    "name": "Sony Music",
+    "ats": "greenhouse",
+    "token": "sonymusicentertainment",
+    "sourceUrl": "https://job-boards.greenhouse.io/sonymusicentertainment",
+    "cohorts": [
+      "IN"
+    ],
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2026-43/cc-index-table"
+    },
+    "verification": {
+      "observedCompanyName": "Sony Music Global Job Board",
+      "identityEvidence": "provider_board",
+      "contentType": "application/json",
+      "payloadVersion": "greenhouse-job-board:v1",
+      "jobCount": 97,
+      "checkedAt": "2026-12-18T07:43:52.180Z",
+      "canonicalSourceUrl": "https://job-boards.greenhouse.io/sonymusicentertainment"
+    }
+  },
+  "mojorank": {
+    "name": "MojoRank",
+    "ats": "greenhouse",
+    "token": "mojorank",
+    "sourceUrl": "https://job-boards.greenhouse.io/mojorank",
+    "discoveredFrom": {
+      "channel": "dataset",
+      "reference": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2026-47/cc-index-table"
+    },
+    "verification": {
+      "observedCompanyName": "Job Board for MojoRank",
+      "identityEvidence": "provider_board",
+      "contentType": "application/json",
+      "payloadVersion": "greenhouse-job-board:v1",
+      "jobCount": 55,
+      "checkedAt": "2026-12-18T07:37:19.875Z",
+      "canonicalSourceUrl": "https://job-boards.greenhouse.io/mojorank"
     }
   }
 }

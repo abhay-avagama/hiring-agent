@@ -122,7 +122,7 @@ test("every excluded entry states why it is excluded", async () => {
   for (const entry of data.entries) {
     expect(typeof entry.ats).toBe("string");
     expect(entry.token.length).toBeGreaterThan(0);
-    expect(["terms", "staffing", "duplicate"]).toContain(entry.reason);
+    expect(["terms", "staffing", "duplicate", "internal"]).toContain(entry.reason);
   }
   expect(exclusionReason("oraclecloud", "ejwl.fa.us2.oraclecloud.com/CX")).toBe("terms");
   expect(exclusionReason("workable", "a-company-we-happily-crawl")).toBeUndefined();
@@ -177,4 +177,13 @@ test("the shipped catalog has no board named by an id", async () => {
   const { looksLikeIdName } = await import("../src/board-verification.ts");
   const catalog = await Bun.file(new URL("../data/companies.json", import.meta.url)).json() as Record<string, { name: string }>;
   expect(Object.entries(catalog).filter(([, entry]) => looksLikeIdName(entry.name)).map(([slug]) => slug)).toEqual([]);
+});
+
+test("employees-only and private boards are never admitted: an outside candidate cannot apply (28 Dec 2026)", async () => {
+  const { looksInternal } = await import("../src/board-verification.ts");
+  for (const [name, token] of [["Coupang Internal", "coupanginternal"], ["Home Chef (Internal Employees)", "homechefinternalemployees"], ["Internal Job Board", "internaljobsatlush"],
+    ["SanMar-Internal", "sanmaremployeeopenings"], ["Vital Farms - Current Crew Members", "vitalfarmsinternalcrew"], ["Private Job Board", "privatejobs"], ["Campus Private Job Board", "private_board"],
+    ["Spgi", "spgi.wd5.myworkdayjobs.com/spgi/SPGI_Internal"], ["Denver", "denver.wd1.myworkdayjobs.com/denver/Internal-Postings"]]) expect([name, looksInternal(name!, token!)]).toEqual([name, true]);
+  for (const [name, token] of [["Internal Medicine Associates", "internalmedicineassociates"], ["Sony Music", "sonymusicentertainment"], ["PrivatePay", "privatepay"], ["Stripe", "stripe"],
+    ["S&P Global", "spgi.wd5.myworkdayjobs.com/spgi/SPGI_Careers"]]) expect([name, looksInternal(name!, token!)]).toEqual([name, false]);
 });

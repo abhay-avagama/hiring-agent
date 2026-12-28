@@ -48,7 +48,7 @@ export interface BoardVerificationReport {
   skipped: { inCatalog: number; coolingDown: number; unsupported: number; deferred: number; excluded: number };
   verified: number;
   added: string[];
-  rejected: Array<{ sourceKey: string; reason: "unreachable" | "invalid_payload" | "empty_board" | "duplicate_slug" | "no_country_jobs" | "unnamed"; detail: string }>;
+  rejected: Array<{ sourceKey: string; reason: "unreachable" | "invalid_payload" | "empty_board" | "duplicate_slug" | "no_country_jobs" | "unnamed" | "internal"; detail: string }>;
   catalogSize: number;
 }
 
@@ -100,6 +100,7 @@ export async function verifyBoards(registryPath: string, catalogPath: string, op
           const name = probe.providerName || lead.companyMatches[0]?.companyName || humanize(lead.token);
           // A name that is an id is no name: "Deaa6ad2 D184 436b" went out in a public post (Dec 2026).
           if (!name || looksLikeIdName(name)) throw new BoardError("unnamed", `No employer name, only an id: ${name}`);
+          if (looksInternal(name, lead.token)) throw new BoardError("internal", `An employees-only or private board: ${name} (${lead.token})`);
           const source = resolveSource(lead.sourceUrl)!;
           // A board that answers is not yet a board worth crawling: most Common Crawl leads are small boards with no
           // India or US role, and each one costs the crawl a request every cycle. The probe reads only the listing,
@@ -152,7 +153,7 @@ export function looksLikeTestBoard(token: string): boolean {
 }
 
 class BoardError extends Error {
-  constructor(readonly reason: "unreachable" | "invalid_payload" | "empty_board" | "no_country_jobs" | "unnamed", message: string) { super(message); }
+  constructor(readonly reason: "unreachable" | "invalid_payload" | "empty_board" | "no_country_jobs" | "unnamed" | "internal", message: string) { super(message); }
 }
 
 async function probeBoard(lead: EnrichmentLead, fetcher: Fetch, timeoutMs: number): Promise<{ providerName: string; contentType: string; payloadVersion: string; jobCount: number }> {
@@ -204,6 +205,17 @@ function uniqueSlug(lead: EnrichmentLead, used: Set<string>): string | null {
 const ID_RUN = /\b(?=[0-9a-f]*\d)[0-9a-f]{8,}\b/i;
 export function looksLikeIdName(name: string): boolean {
   return ID_RUN.test(name);
+}
+
+/**
+ * Boards for current employees or a private audience: an outside candidate cannot apply. Coupang Internal (427 roles),
+ * Home Chef (Internal Employees) and "Private Job Board" were live on 28 Dec 2026 through the Common Crawl gate.
+ * Read from the name and the token (Workday site names: SPGI_Internal, Internal-Postings).
+ */
+const INTERNAL = /\binternal\b(?! medicine)|internal(?:employees|crew|jobs|applications|postings)|^internal(?! ?medicine)|employees? only|current (?:crew|employees|staff)|\bprivate ?(?:job ?)?board\b|^private ?jobs$|employee ?openings/i;
+export function looksInternal(name: string, token: string): boolean {
+  const words = (value: string) => value.replace(/[_-]+/g, " ");
+  return INTERNAL.test(words(name)) || INTERNAL.test(words(token.split("/").pop() ?? token));
 }
 
 export function humanize(token: string): string {
