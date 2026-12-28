@@ -159,3 +159,18 @@ function makeJob(overrides: Partial<Job> = {}): Job {
     description: "", ...overrides,
   };
 }
+
+test("no description, no verdict: empty and stub descriptions refuse with a paste-the-ad message (28 Dec 2026)", async () => {
+  const resume = { content: "Skills\nJava\nExperience\nBackend Engineer — Acme", format: "text" as const };
+  // Real stubs from the live index (all 672 descriptions under 50 characters looked like these).
+  for (const description of ["", "   ", ".", "<p>-</p>", "ok", "NA", "<p>Description here</p>", "JD", "Bangalore\n\nKarnātaka\n\nIndia", "Management Trainee - Operations"]) {
+    const job = makeJob({ company: "EY", url: "https://careers.ey.com/job/1", description });
+    const failure = await createJobFitAnalyzer({ getJob: async () => job }).analyze({ jobId: job.id, resume }).then(() => null, (error) => error);
+    expect([description, failure?.code]).toEqual([description, "no_description"]);
+    expect(failure.message).toContain("EY does not publish the full job text");
+    expect(failure.message).toContain("https://careers.ey.com/job/1");
+  }
+  // A short description that names a requirement is still a description.
+  const job = makeJob({ description: "Java is required." });
+  expect((await createJobFitAnalyzer({ getJob: async () => job }).analyze({ jobId: job.id, resume })).supported.map((item) => item.requirement)).toEqual(["Java"]);
+});

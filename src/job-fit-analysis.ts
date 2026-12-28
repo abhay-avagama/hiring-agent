@@ -3,7 +3,7 @@ import { matchJobs, type CandidateIntent, type JobMatch, type SupportedRequireme
 import { assertKnownKeys, isRecord, validateCandidateIntent } from "./intent-validation.ts";
 import type { Job } from "./types.ts";
 import { evaluateScreeningRequirements, type ScreeningRequirement } from "./screening-requirements.ts";
-import { isRequirementTerm } from "./requirement-vocabulary.ts";
+import { detectRequirementTerms, isRequirementTerm } from "./requirement-vocabulary.ts";
 
 export interface AnalyzeJobFitInput { jobId: string; resume: ResumeInput; intent?: CandidateIntent }
 export interface JobFitReason {
@@ -30,8 +30,11 @@ export interface AnalyzeJobFitResult {
 export interface JobFitAnalyzerOptions { getJob(id: string): Promise<Job | null> }
 
 export class JobFitAnalysisError extends Error {
-  constructor(readonly code: "invalid_job_fit_input" | "job_not_found", message: string, readonly field?: string) { super(message); }
+  constructor(readonly code: "invalid_job_fit_input" | "job_not_found" | "no_description", message: string, readonly field?: string) { super(message); }
 }
+
+/** Below this many characters, text that names no requirement is a stub, not a job description. */
+const MIN_DESCRIPTION = 50;
 
 export function createJobFitAnalyzer(options: JobFitAnalyzerOptions) {
   return {
@@ -40,6 +43,13 @@ export function createJobFitAnalyzer(options: JobFitAnalyzerOptions) {
       const profile = parseCandidateProfile(input.resume);
       const job = await options.getJob(input.jobId);
       if (!job) throw new JobFitAnalysisError("job_not_found", `Unknown job: ${input.jobId}`, "jobId");
+      // No text, no verdict: an empty EY description scored "stretch" with nothing supported and nothing missing (28 Dec
+      // 2026). EY, Wipro and many Workday boards publish no description in their feed. A stub is the same: all 672 live
+      // descriptions under 50 characters were ".", "ok", "NA", "<p>Description here</p>"; none names a requirement.
+      const text = job.description.replace(/<[^>]*>/g, " ").replace(/&nbsp;|\s+/g, " ").trim();
+      if (!text || (text.length < MIN_DESCRIPTION && detectRequirementTerms(text).length === 0)) {
+        throw new JobFitAnalysisError("no_description", `${job.company} does not publish the full job text in its feed, so there is nothing to check this resume against. Open the posting${job.url ? ` (${job.url})` : ""}, copy the job description, and paste it to check fit.`, "jobId");
+      }
       // One job the candidate chose: its age is not a reason to refuse it. Search's 30-day default used to filter the
       // job out of its own analysis and crash (42% of a random live sample, 15 Dec). An explicit maxAgeDays still applies.
       const intent: CandidateIntent = { maxAgeDays: 0, ...(input.intent ?? {}) };
