@@ -109,3 +109,16 @@ test("a (m/w/d) title is German-speaking: Munich, DE is Germany, an Austrian or 
   expect(titled("Engineer (m/w/d)", "Remote, United States")).toEqual(["US"]); // a named country is kept
   expect(titled("Engineer", "Wilmington, DE")).toEqual(["US"]); // no marker: Delaware as before
 });
+
+test("a bare US beside remote, HQ or a state code is the United States; a US highway is not (30 Dec 2026)", () => {
+  for (const location of ["US Remote", "Remote US", "US Based - Remote", "US-Based", "US (Remote)", "Virtual US", "Remote in US", "US Telecommuter",
+                          "US Anywhere", "US CA Remote", "US TX Remote", "US FL JAX 347", "Hoboken US HQ", "US Headquarters", "Remote (US Timezones)",
+                          "US Territory Field based", "U.S. Remote", "USA Remote"]) {
+    expect([location, classifyJob(job(location)).eligibleCountries]).toEqual([location, ["US"]]);
+  }
+  for (const location of ["US Hwy 27", "US Highway 60", "US 60", "Join us remotely", "Remote", "Remote - Outside of US"]) {
+    expect([location, classifyJob(job(location)).eligibleCountries]).toEqual([location, []]);
+  }
+  expect(classifyJob(job("Plano, TX: US Hwy 75/E 15th St. (Collin Creek)")).eligibleCountries).not.toContain("IN");
+  expect(classifyJob(job("Remote, India")).eligibleCountries).toEqual(["IN"]); // a named country still wins
+});

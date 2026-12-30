@@ -176,8 +176,18 @@ function detectCountries(location: string): string[] {
   // "Hyderabad, TG, India": a bare code next to a named India is an Indian state (TG Telangana, KA Karnataka), not Togo or Kazakhstan.
   if (byName.includes("IN") || INDIA_PATTERN.test(location)) return [...new Set([...byName, ...byCode.filter((code) => !INDIA_STATE_CODES.has(code))])];
   if (byName.length === 0 && byCode.length === 0 && (namesUsState || US_METROS.test(location))) return ["US"];
+  // "US Remote", "Remote US", "US Based - Remote", "US TX Remote": a bare US token beside a remote/HQ word or a state
+  // code is the country; 2,519 live roles like these had none (30 Dec). "US Hwy 27" and "US 60" are roads, not this.
+  const unroaded = location.replace(US_ROAD, " ");
+  if (byName.length === 0 && byCode.length === 0 && US_TOKEN.test(unroaded) && !/\boutside\s+(?:of\s+)?(?:the\s+)?U\.?S\b/i.test(unroaded)
+      && (US_TOKEN_CONTEXT.test(unroaded) || [...unroaded.matchAll(/\b([A-Z]{2})\b/g)].some((match) => match[1] !== "US" && US_STATE_CODES.has(match[1]!)))) return ["US"];
   return [...new Set([...byName, ...byCode])];
 }
+
+// Case-sensitive: "us" is a word. A road ("US Hwy 27", "US-95") is taken out first.
+const US_TOKEN = /(?<![A-Za-z.])(?:US|U\.S\.(?:A\.?)?|USA)(?![A-Za-z])(?!\s*-?\s*\d)/;
+const US_ROAD = /\bU\.?S\.?\s*(?:hwy|highway|route|rte|rt)\b\.?/gi;
+const US_TOKEN_CONTEXT = /\b(?:remote|virtual|telecommut\w*|anywhere|hq|headquarters|based|nationwide|territory|field|timezones?)\b/i;
 
 const INDIA_STATE_CODES = new Set(["AP", "AR", "AS", "BR", "CG", "CT", "GA", "GJ", "HR", "HP", "JH", "KA", "KL", "MP", "MH", "MN", "ML", "MZ", "NL", "OD", "OR", "PB", "RJ", "SK", "TN", "TG", "TS", "TR", "UP", "UK", "UT", "WB", "AN", "CH", "DN", "DD", "DL", "JK", "LA", "LD", "PY"]);
 
