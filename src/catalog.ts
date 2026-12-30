@@ -574,6 +574,17 @@ function normalizeLever(company: Company, job: LeverJob): Job {
   });
 }
 
+/**
+ * Greenhouse's own job URL when the feed links to the employer's careers site ("stripe.com/jobs/search?gh_jid=…").
+ * The aggregator keeps only links on the provider's host, so 162 boards (Stripe, Airbnb, Databricks, Coinbase…) never
+ * reached search (found 30 Dec 2026). Greenhouse redirects this URL to the employer's posting, so the candidate lands
+ * where they would have.
+ */
+function greenhouseUrl(company: Company, job: GreenhouseJob): string {
+  try { if (/(^|\.)greenhouse\.io$/i.test(new URL(job.absolute_url).hostname)) return job.absolute_url; } catch { /* fall through */ }
+  return `https://job-boards.greenhouse.io/${encodeURIComponent(company.token)}/jobs/${job.id}`;
+}
+
 function normalizeGreenhouse(company: Company, job: GreenhouseJob): Job {
   const location = job.location?.name ?? "Unspecified";
   return classifyJob({
@@ -587,7 +598,7 @@ function normalizeGreenhouse(company: Company, job: GreenhouseJob): Job {
     excludedCountries: [],
     eligibleRegions: [],
     eligibilityConfidence: "unknown",
-    url: job.absolute_url,
+    url: greenhouseUrl(company, job),
     updatedAt: job.first_published ?? job.updated_at,
     description: stripHtml(job.content ?? ""),
   });

@@ -239,7 +239,8 @@ describe("job catalog", () => {
     });
 
     expect(await catalog.get("greenhouse:acme:42")).toEqual(expect.objectContaining({
-      description: "Build & ship.", url: "https://acme.test/42",
+      // An employer-site link becomes Greenhouse's own URL, which redirects there: the aggregator keeps only provider-host links.
+      description: "Build & ship.", url: "https://job-boards.greenhouse.io/acme/jobs/42",
     }));
     expect(await catalog.get("lever:missing:nope")).toBeNull();
     expect(calls).toBe(1);
@@ -439,4 +440,12 @@ test("board requests carry the crawler's user agent unless the caller set one", 
   await f("https://x.test/b", { headers: { accept: "application/json" } });
   await f("https://x.test/c", { headers: { "User-Agent": "custom" } });
   expect(seen).toEqual([CRAWLER_USER_AGENT, CRAWLER_USER_AGENT, "custom"]);
+});
+
+test("a Greenhouse-hosted job URL is kept as the feed gives it (30 Dec 2026)", async () => {
+  const catalog = createCatalog({
+    companies: [{ slug: "acme", name: "Acme", ats: "greenhouse", token: "acme" }],
+    fetch: async () => Response.json({ jobs: [{ id: 7, title: "Engineer", location: { name: "Remote" }, absolute_url: "https://job-boards.greenhouse.io/acme/jobs/7?gh_src=x", content: "Build." }] }),
+  });
+  expect((await catalog.get("greenhouse:acme:7"))?.url).toBe("https://job-boards.greenhouse.io/acme/jobs/7?gh_src=x");
 });
