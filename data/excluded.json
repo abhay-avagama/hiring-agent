@@ -156,6 +156,7 @@
       "excludedAt": "2026-10-07"
     },
     { "ats": "greenhouse", "token": "pinterestjobadvertisements", "name": "Pinterest Job Advertisements", "reason": "duplicate", "detail": "An empty side board (0 roles on 30 Dec 2026); Pinterest posts on Greenhouse `pinterest`, admitted that day.", "excludedAt": "2026-12-30" },
+    { "ats": "lever", "token": "linkedin", "name": "LinkedIn (test board)", "reason": "internal", "detail": "A sandbox board with test requisitions (\"Anirban jobReq 3 - public\"), not LinkedIn's hiring; found 30 Dec 2026.", "excludedAt": "2026-12-30" },
     { "ats": "workable", "token": "rentokil-initial", "name": "Rentokil Initial", "reason": "duplicate", "detail": "Already crawled on SmartRecruiters as `rentokilinitial1`.", "excludedAt": "2026-10-07" },
     {
       "ats": "workday",
