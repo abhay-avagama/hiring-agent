@@ -73906,25 +73906,6 @@
       "canonicalSourceUrl": "https://ic-automation.breezy.hr"
     }
   },
-  "icanpr-zohorecruit-com": {
-    "name": "CTY TNHH ICAN PR",
-    "ats": "zohorecruit",
-    "token": "icanpr.zohorecruit.com",
-    "sourceUrl": "https://icanpr.zohorecruit.com/jobs/Careers",
-    "discoveredFrom": {
-      "channel": "dataset",
-      "reference": "https://index.commoncrawl.org/CC-MAIN-2026-21-index"
-    },
-    "verification": {
-      "observedCompanyName": "CTY TNHH ICAN PR",
-      "identityEvidence": "provider_board",
-      "contentType": "application/rss+xml;charset=utf-8",
-      "payloadVersion": "zohorecruit-rss:v1",
-      "jobCount": 137,
-      "checkedAt": "2026-09-08T09:48:13.927Z",
-      "canonicalSourceUrl": "https://icanpr.zohorecruit.com/jobs/Careers"
-    }
-  },
   "icarda": {
     "name": "ICARDA",
     "ats": "workable",
