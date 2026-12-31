@@ -581,7 +581,8 @@ function normalizeLever(company: Company, job: LeverJob): Job {
  * where they would have.
  */
 function greenhouseUrl(company: Company, job: GreenhouseJob): string {
-  try { if (/(^|\.)greenhouse\.io$/i.test(new URL(job.absolute_url).hostname)) return job.absolute_url; } catch { /* fall through */ }
+  // An http:// Greenhouse link (Vox Media's) is upgraded: the aggregator keeps https links only.
+  try { const url = new URL(job.absolute_url); if (/(^|\.)greenhouse\.io$/i.test(url.hostname)) { url.protocol = "https:"; return url.toString(); } } catch { /* fall through */ }
   return `https://job-boards.greenhouse.io/${encodeURIComponent(company.token)}/jobs/${job.id}`;
 }
 

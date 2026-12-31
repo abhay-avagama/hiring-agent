@@ -448,4 +448,9 @@ test("a Greenhouse-hosted job URL is kept as the feed gives it (30 Dec 2026)", a
     fetch: async () => Response.json({ jobs: [{ id: 7, title: "Engineer", location: { name: "Remote" }, absolute_url: "https://job-boards.greenhouse.io/acme/jobs/7?gh_src=x", content: "Build." }] }),
   });
   expect((await catalog.get("greenhouse:acme:7"))?.url).toBe("https://job-boards.greenhouse.io/acme/jobs/7?gh_src=x");
+  const plain = createCatalog({
+    companies: [{ slug: "vox", name: "Vox", ats: "greenhouse", token: "vox" }],
+    fetch: async () => Response.json({ jobs: [{ id: 8, title: "Editor", location: { name: "Remote" }, absolute_url: "http://boards.greenhouse.io/vox/jobs/8?gh_jid=8", content: "Edit." }] }),
+  });
+  expect((await plain.get("greenhouse:vox:8"))?.url).toBe("https://boards.greenhouse.io/vox/jobs/8?gh_jid=8");
 });
