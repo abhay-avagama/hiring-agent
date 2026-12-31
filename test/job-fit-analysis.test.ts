@@ -174,3 +174,13 @@ test("no description, no verdict: empty and stub descriptions refuse with a past
   const job = makeJob({ description: "Java is required." });
   expect((await createJobFitAnalyzer({ getJob: async () => job }).analyze({ jobId: job.id, resume })).supported.map((item) => item.requirement)).toEqual(["Java"]);
 });
+
+test("a resume pasted with no section headings is still read (31 Dec 2026)", async () => {
+  const posting = "Senior Backend Engineer. We need 5+ years building backend services in Go or Python, experience with PostgreSQL, Kafka, Kubernetes and AWS. You will design APIs, own reliability and mentor engineers.";
+  const job = { id: "pasted:web", company: "", title: "Senior Backend Engineer", location: "", remote: false, workMode: "unknown", eligibleCountries: [], excludedCountries: [], eligibleRegions: [], eligibilityConfidence: "unknown", url: "", description: posting } as Job;
+  const analyze = (content: string) => createJobFitAnalyzer({ getJob: async () => job }).analyze({ jobId: job.id, resume: { content, format: "text" } } as never);
+  const full = await analyze("Backend engineer, 6 years of experience. Built payment ledger services in Go and Python on AWS, backed by PostgreSQL and Kafka event pipelines. Ran production Kubernetes clusters and on-call rotations.");
+  expect(full.supported.map((item) => item.requirement).sort()).toEqual(["AWS", "Go", "Kafka", "Kubernetes", "PostgreSQL", "Python"]);
+  const partial = await analyze("Backend engineer, 6 years of experience. Built payment ledger services in Go and Python on AWS, backed by PostgreSQL. Ran production Kubernetes clusters and on-call rotations.");
+  expect(partial.unsupported).toContain("Kafka"); // a skill the text never names is still a gap
+});

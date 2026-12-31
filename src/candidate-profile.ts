@@ -197,19 +197,30 @@ function extractFacts(text: string): CandidateFact[] {
   const facts: CandidateFact[] = [];
   let section: ResumeSection | undefined;
   let sectionLevel = 0;
+  let sawHeading = false;
   let lineStart = 0;
   for (const line of text.split("\n")) {
     const trimmed = line.trim();
     const markdownHeading = /^(#{1,6})\s+(.+)$/.exec(trimmed);
     const heading = (markdownHeading?.[2] ?? trimmed).replace(/:$/, "").trim().toLowerCase();
     const nextSection = sectionNames.get(heading);
-    if (nextSection) { section = nextSection; sectionLevel = markdownHeading?.[1]?.length ?? 0; }
+    if (nextSection) { section = nextSection; sectionLevel = markdownHeading?.[1]?.length ?? 0; sawHeading = true; }
     else if (section === "skills" && skillSubheadings.has(heading)) { /* category label, not a fact */ }
     else if (markdownHeading && section === "skills") section = undefined;
     else if (markdownHeading && section && (sectionLevel === 0 || markdownHeading[1]!.length <= sectionLevel)) section = undefined;
     else if (!markdownHeading && plainTextBoundaries.has(heading)) section = undefined;
     else if (section && trimmed) facts.push(...factsFromLine(section, line, lineStart, Boolean(markdownHeading && markdownHeading[1]!.length > sectionLevel)));
     lineStart += line.length + 1;
+  }
+  // A resume pasted with no section heading at all (a summary, LinkedIn text, one paragraph) read as nothing, and the
+  // fit check called a resume naming Go, Kafka and AWS "poor" with every skill a gap (31 Dec). With no heading to go
+  // by, every line is read as an experience line; a resume that has headings is read exactly as before.
+  if (!sawHeading) {
+    lineStart = 0;
+    for (const line of text.split("\n")) {
+      if (line.trim() && !plainTextBoundaries.has(line.trim().replace(/:$/, "").toLowerCase())) facts.push(...factsFromLine("experience", line, lineStart, false));
+      lineStart += line.length + 1;
+    }
   }
   return facts;
 }
