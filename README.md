@@ -83,6 +83,22 @@ CLI commands return JSON. Search refreshes a missing or stale index automaticall
 
 Discovery campaigns, source verification, corpus expansion, coverage reports, and lock recovery are documented in the [maintainer guide](docs/maintainer-guide.md).
 
+### Find US employers by job title
+
+The [Jobs API](https://thejobsapi.com/) can supply employer names for `sources resolve-employers`.
+The command saves only names, counts and run metadata. It leaves the catalog and job index alone.
+
+- **Try with free sample jobs** from 500 US postings refreshed daily at midnight UTC. No key is sent.
+- **Connect your account** by setting `THEJOBSAPI_KEY` and replacing `sample` with `account`.
+  Each call reads one page against your allowance (50 jobs by default, up to 100).
+
+```sh
+bun run src/cli.ts sources thejobsapi-signals sample --title engineer --limit 20
+```
+
+Review `.openings/thejobsapi-sample.json` (or `.openings/thejobsapi-account.json`) before resolving names.
+Counts describe the returned page only. Board verification still applies.
+
 ## Add a company
 
 Append a candidate to [`data/source-candidates.json`](data/source-candidates.json) and run verification. Never edit the generated catalog in `data/companies.json` by hand.

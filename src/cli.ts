@@ -25,6 +25,7 @@ import { probeJobPostingJsonLd } from "./jobposting-probe.ts";
 import { probeSites } from "./site-probe.ts";
 import { admitSites } from "./site-admission.ts";
 import { kekaTenantCandidates } from "./keka-tenants.ts";
+import { collectTheJobsApiSignals } from "./thejobsapi-signals.ts";
 import { collectJoobleSignals } from "./jooble-signals.ts";
 import { collectAdzunaSignals } from "./adzuna-signals.ts";
 import { resolveEmployers } from "./employer-resolver.ts";
@@ -54,6 +55,7 @@ Usage:
   openings sources probe-sites SEEDS.json [--sample N] [--limit N] [--concurrency N] [--max-pages N] [--delay-ms N] [--report FILE]
   openings sources admit-sites REPORT.json [--catalog FILE] [--min-postings N]
   openings sources keka-tenants HOSTS.txt [--output FILE] [--registry FILE] [--concurrency N]
+  openings sources thejobsapi-signals sample|account [--title TITLE] [--limit N] [--output FILE]   (US, account requires THEJOBSAPI_KEY)
   openings sources jooble-signals [--location PLACE] [--max-pages N] [--output FILE]   (key from JOOBLE_API_KEY)
   openings sources adzuna-signals [--country in] [--max-hits N] [--max-days-old N] [--output FILE]   (ADZUNA_APP_ID and ADZUNA_APP_KEY)
   openings sources adzuna-market [--country in] [--max-hits 75] [--state FILE] [--catalog FILE]   (daily sample of who is hiring; ADZUNA_APP_ID and ADZUNA_APP_KEY)
@@ -220,6 +222,28 @@ export async function run(args: string[]): Promise<number> {
       const report = await resolveEmployers(signalsPath, { catalogPath: value("--catalog") ?? "data/companies.json", registryPath: value("--registry"), reportPath: value("--report") ?? ".openings/employer-resolver.json", minJobs: value("--min-jobs") ? Number(value("--min-jobs")) : undefined, limit: value("--limit") ? Number(value("--limit")) : undefined, concurrency: value("--concurrency") ? Number(value("--concurrency")) : undefined });
       console.log(JSON.stringify({ ...report, leads: report.leads.slice(0, 20), unresolved: report.unresolved.length }, null, 2));
       return 0;
+    }
+    if (rest[0] === "thejobsapi-signals") {
+      const mode = rest[1];
+      if (mode !== "sample" && mode !== "account") return fail("Choose sample or account for thejobsapi-signals");
+      const flags = new Map<string, string>();
+      for (let i = 2; i < rest.length; i += 2) {
+        const flag = rest[i]!;
+        const value = rest[i + 1]?.trim();
+        if (!["--output", "--title", "--limit"].includes(flag) || !value || value.startsWith("--")) return fail(`Invalid option or missing value: ${flag}`);
+        flags.set(flag, value);
+      }
+      const output = flags.get("--output") ?? `.openings/thejobsapi-${mode}.json`;
+      try {
+        const report = await collectTheJobsApiSignals(mode, output, {
+          apiKey: mode === "account" ? process.env.THEJOBSAPI_KEY : undefined,
+          title: flags.get("--title"), limit: Number(flags.get("--limit") ?? 50),
+        });
+        console.log(JSON.stringify({ ...report, employers: report.employers.length, output }, null, 2));
+        return 0;
+      } catch (error) {
+        return fail(error instanceof Error ? error.message : "Could not collect employer signals");
+      }
     }
     if (rest[0] === "adzuna-signals") {
       const args = rest.slice(1);
